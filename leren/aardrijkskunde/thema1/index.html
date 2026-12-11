@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aardrijkskunde rondom ons · Leerhoek</title>
+  <meta name="description" content="Interactief oefenen voor aardrijkskunde thema 1: landschap, landschapsvormende lagen, soorten landschappen, oriënteren en situeren, kaart en schaal, het aardrijkskundig stappenplan. 1e middelbaar.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../leren.css">
+  <link rel="stylesheet" href="../../les.css">
+  <link rel="stylesheet" href="geo.css">
+</head>
+<body>
+  <a class="skip" href="#main">Naar de inhoud</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="dot">✎</span> Leerhoek</a>
+      <span class="crumbs">/ <a href="../../">Aardrijkskunde</a> / Thema 1</span>
+      <span class="score-pill" title="Sterren verdiend met oefenen"><span aria-hidden="true">⭐</span> <span id="stars">0</span></span>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="intro">
+      <h1>Aardrijkskunde rondom ons 🌍</h1>
+      <p class="lead">Thema 1 in 6 stukjes. Kies een onderwerp, <b>tik op de begrippen</b> en doe de opdracht. Daarna oefen je alles met flitskaarten, de examenquiz en het sorteerspel. Elke goede oefening levert ⭐ op!</p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Onderdelen">
+      <button class="tab" role="tab" id="tab-leren" aria-controls="p-leren" aria-selected="true" data-tab="leren">📖 Leren</button>
+      <button class="tab" role="tab" id="tab-kaarten" aria-controls="p-kaarten" aria-selected="false" data-tab="kaarten">🃏 Flitskaarten</button>
+      <button class="tab" role="tab" id="tab-quiz" aria-controls="p-quiz" aria-selected="false" data-tab="quiz">❓ Examenquiz</button>
+      <button class="tab" role="tab" id="tab-sorteer" aria-controls="p-sorteer" aria-selected="false" data-tab="sorteer">🧺 Sorteren</button>
+      <button class="tab" role="tab" id="tab-bronnen" aria-controls="p-bronnen" aria-selected="false" data-tab="bronnen">📚 Bronnen</button>
+    </nav>
+
+    <!-- LEREN -->
+    <section class="panel" id="p-leren" role="tabpanel" aria-labelledby="tab-leren">
+      <div class="topics" id="topics" aria-label="Onderwerpen"></div>
+      <article class="card topic" id="topic">
+        <div class="topic-head">
+          <span class="topic-nr" id="t-nr">1</span>
+          <div>
+            <h2 id="t-title"></h2>
+            <p class="muted" id="t-sub"></p>
+          </div>
+        </div>
+        <h3 class="sect">📌 Begrippen <span class="muted small">(tik om te leren)</span></h3>
+        <div class="chips" id="t-chips"></div>
+        <h3 class="sect">🎯 Doe het!</h3>
+        <div id="t-game"></div>
+        <div class="row topic-nav">
+          <button class="btn ghost" id="t-prev">← Vorig onderwerp</button>
+          <button class="btn" id="t-next">Volgend onderwerp →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- FLITSKAARTEN -->
+    <section class="panel" id="p-kaarten" role="tabpanel" aria-labelledby="tab-kaarten" hidden>
+      <div class="fc-top row">
+        <div>
+          <h2>Flitskaarten</h2>
+          <p class="muted">Lees het begrip, zeg de uitleg <b>hardop</b> en draai dan de kaart om. Eerlijk zijn! 😉</p>
+        </div>
+        <div class="fc-stats">
+          <span class="badge ok">✔ <span id="fc-known">0</span> gekend</span>
+          <span class="badge todo">↻ <span id="fc-left">0</span> te oefenen</span>
+        </div>
+      </div>
+      <div class="row fc-mode">
+        <label><input type="radio" name="fcmode" value="term" checked> Begrip → uitleg</label>
+        <label><input type="radio" name="fcmode" value="def"> Uitleg → begrip</label>
+        <label>Onderwerp:
+          <select id="fc-topic"><option value="">alle onderwerpen</option></select>
+        </label>
+      </div>
+      <div class="flashcard-stage">
+        <button class="flashcard" id="flashcard" aria-live="polite">
+          <span class="fc-face fc-front"><span class="fc-label">Begrip</span><span class="fc-text" id="fc-front"></span><span class="fc-hint">tik om om te draaien</span></span>
+          <span class="fc-face fc-back"><span class="fc-label">Uitleg</span><span class="fc-text" id="fc-back"></span></span>
+        </button>
+      </div>
+      <div class="row fc-actions">
+        <button class="btn red" id="fc-again">↻ Nog oefenen</button>
+        <button class="btn green" id="fc-ok">✔ Ik ken het!</button>
+        <button class="btn ghost" id="fc-reset">Opnieuw beginnen</button>
+      </div>
+      <div class="progress"><div class="bar" id="fc-bar"></div></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="card quiz-card">
+        <div id="quiz-start">
+          <h2>Examenquiz 📝</h2>
+          <p>Kies je examen: 10 snelle vragen of de grote 20. Na elke vraag zie je de uitleg.</p>
+          <p class="muted small">Beste score: <b id="quiz-best">nog geen</b></p>
+          <div class="row">
+            <button class="btn yellow" data-n="10">Start: 10 vragen</button>
+            <button class="btn" data-n="20">Proefexamen: 20 vragen</button>
+          </div>
+        </div>
+        <div id="quiz-run" hidden>
+          <div class="row quiz-head">
+            <span class="tag" id="quiz-count">Vraag 1/10</span>
+            <span class="tag green-tag" id="quiz-score">Score 0</span>
+          </div>
+          <div class="progress"><div class="bar" id="quiz-bar"></div></div>
+          <h3 id="quiz-q"></h3>
+          <div class="answers" id="quiz-answers"></div>
+          <div class="feedback" id="quiz-feedback" aria-live="polite"></div>
+          <button class="btn" id="quiz-next" hidden>Volgende →</button>
+        </div>
+        <div id="quiz-end" hidden>
+          <h2 id="quiz-end-title"></h2>
+          <p class="big-stars" id="quiz-end-stars"></p>
+          <p id="quiz-end-text"></p>
+          <div id="quiz-review"></div>
+          <button class="btn yellow" id="quiz-again">Nog een keer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SORTEREN -->
+    <section class="panel" id="p-sorteer" role="tabpanel" aria-labelledby="tab-sorteer" hidden>
+      <article class="card">
+        <h2>🧺 Sorteerspel</h2>
+        <p class="muted">Sleep elk kaartje naar de juiste mand, of tik eerst op een kaartje en dan op een mand.</p>
+        <div id="sort-big"></div>
+      </article>
+    </section>
+
+    <!-- BRONNEN -->
+    <section class="panel" id="p-bronnen" role="tabpanel" aria-labelledby="tab-bronnen" hidden>
+      <div class="card">
+        <h2>Waar komt de inhoud vandaan?</h2>
+        <p>De basis is de <b>samenvatting uit de les</b>. We hebben die nagekeken met Vlaamse bronnen: het leerplan van het GO! en de officiële eindtermen, met daarnaast documenten van Katholiek Onderwijs Vlaanderen. De voorbeelden en ezelsbruggetjes zijn extra uitleg om het makkelijker te onthouden.</p>
+        <p class="note">⚠️ <b>Je cursus, je woordenlijst (blz. 2–45) en je leerkracht hebben altijd het laatste woord.</b> Leer de woorden zoals ze in je cursus staan.</p>
+        <ol id="source-list" class="sources"></ol>
+      </div>
+    </section>
+
+    <footer class="foot">Leerhoek · Aardrijkskunde 1e middelbaar · Gemaakt om samen te oefenen voor het examen.</footer>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <form method="dialog" class="d-inner">
+      <button class="d-close" aria-label="Sluiten">✕</button>
+      <span class="tag" id="d-tag"></span>
+      <h2 id="d-title"></h2>
+      <p class="d-def" id="d-def"></p>
+      <div id="d-body"></div>
+      <p class="d-src small muted" id="d-src"></p>
+      <div class="row d-nav">
+        <button class="btn ghost" value="prev" id="d-prev">← Vorige</button>
+        <button class="btn" value="next" id="d-next">Volgende →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="geo.js"></script>
+</body>
+</html>

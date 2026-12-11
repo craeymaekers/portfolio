@@ -1,0 +1,217 @@
+/* Lesinhoud: Aardrijkskunde Thema 1 "Aardrijkskunde rondom ons" (1e middelbaar, GO!)
+   Gebaseerd op de samenvatting uit de les, nagekeken met Vlaamse leerplannen.
+   Alle tekst staat hier, zodat je ze makkelijk kan aanpassen. */
+
+window.GEO = {};
+
+GEO.bronnen = {
+  les: {
+    naam: "Samenvatting uit de les: ‘Aardrijkskunde Thema 1: Aardrijkskunde rondom ons’ (1e jaar, december 2026)",
+    url: "https://docs.google.com/presentation/d/1t0kDffpvmhBYpgdtee_td4y7imqXwbmuVmTanoySKU0/edit",
+    land: "LES"
+  },
+  golp: {
+    naam: "GO! onderwijs van de Vlaamse Gemeenschap: leerplan 1ste graad A-stroom, Basisvorming",
+    url: "https://pro.g-o.be/download/GOPRO-1830562155-27333/GO!%20SO%201ste%20graad%20A-stroom%20-%20leerplan%20Basisvorming",
+    land: "BE"
+  },
+  govisie: {
+    naam: "GO! Pedagogische begeleidingsdienst: Visietekst aardrijkskunde",
+    url: "https://pro.g-o.be/download/GOPRO-1830562155-29313/Visietekst%20aardrijkskunde",
+    land: "BE"
+  },
+  kovlp: {
+    naam: "Katholiek Onderwijs Vlaanderen: leerplan Aardrijkskunde 1ste graad A-stroom (I-Aar-a, 2024)",
+    url: "https://pro.katholiekonderwijs.vlaanderen/download/content/ddc95fb5-5729-4394-b2ee-98c1d4c3a0a0/attachments/I-Aar-a_oktober_24.pdf",
+    land: "BE"
+  },
+  kovdiff: {
+    naam: "Katholiek Onderwijs Vlaanderen: ‘Differentiatie: voorbeeld aardrijkskunde 1ste graad’ (doel: verschillen tussen landschappen verklaren vanuit relaties tussen landschapsvormende lagen)",
+    url: "https://pro.katholiekonderwijs.vlaanderen/download/content/8e94833f-883e-4363-9ab1-71eafed62ba6/attachments/Differentiatie_-_voorbeeld_aardr_1ste_graad.pdf",
+    land: "BE"
+  },
+  kovlpd: {
+    naam: "Katholiek Onderwijs Vlaanderen: toelichting bij leerplandoelen aardrijkskunde (vegetatie als landschapsvormende laag, verbonden met klimaat, bodem en reliëf)",
+    url: "https://pro.katholiekonderwijs.vlaanderen/download/content/1be10cfe-b1cb-4ea0-aff6-f826152088ab/attachments/LPD4.pdf",
+    land: "BE"
+  },
+  decreet: {
+    naam: "Vlaamse overheid: decreet onderwijsdoelen eerste graad secundair onderwijs (eindtermen)",
+    url: "https://themis.vlaanderen.be/files/1c4821b0-d653-11e9-99f3-0242ac1b0003/download",
+    land: "BE"
+  }
+};
+
+/* ---------- De 6 onderwerpen ---------- */
+GEO.onderwerpen = [
+  { id: "buiten", nr: 1, emoji: "👀", titel: "Wat zien we buiten rondom ons?", kort: "Landschap, natuurlijke en menselijke elementen",
+    begrippen: ["landschap", "natuurlijk", "menselijk", "observatie"], spel: "speurtocht" },
+  { id: "lagen", nr: 2, emoji: "🍰", titel: "Landschapsvormende lagen", kort: "Fysisch- en sociaal-geografische lagen en hun relaties",
+    begrippen: ["lagen", "fysisch", "sociaal", "wisselwerking", "verticaal", "horizontaal"], spel: "lagen" },
+  { id: "soorten", nr: 3, emoji: "🏞️", titel: "Soorten landschappen", kort: "Natuur, landelijk, stedelijk, industrieel",
+    begrippen: ["natuurlandschap", "landelijk", "stedelijk", "industrieel"], spel: "soorten" },
+  { id: "orient", nr: 4, emoji: "🧭", titel: "Oriënteren of situeren", kort: "Windrichtingen, kompas, wereldgradennet, ligging",
+    begrippen: ["orienteren", "windrichtingen", "zon", "kompas", "gnss", "situeren", "wereldgradennet", "parallel", "evenaar", "meridiaan", "nulmeridiaan", "keerkringen", "sterrenkundig", "relatief"], spel: "kompas" },
+  { id: "kaart", nr: 5, emoji: "🗺️", titel: "Kaart en schaal", kort: "Hulpbronnen, kaartonderdelen, breukschaal en lijnschaal",
+    begrippen: ["hulpbronnen", "gis", "atlas", "titel", "legende", "schaal", "orientatie", "hoogtelijnen", "breukschaal", "lijnschaal", "groteschaal"], spel: "kaart" },
+  { id: "stappen", nr: 6, emoji: "🪜", titel: "Het aardrijkskundig stappenplan", kort: "Vraag stellen, situeren, onderzoeken, besluiten",
+    begrippen: ["stappenplan", "stap1", "stap2", "stap3", "stap4"], spel: "stappen" }
+];
+
+/* ---------- Begrippen ---------- */
+GEO.begrippen = {
+  landschap: { titel: "Landschap", def: "Een landschap is het zichtbare deel van het aardoppervlak.", uitleg: "Alles wat je ziet als je buiten rondkijkt: heuvels, rivieren, bossen, maar ook huizen, wegen en fabrieken.", vb: ["het uitzicht vanaf een heuvel", "een foto van je straat"], tip: "Landschap = wat je ZIET.", bron: ["les", "kovlp"] },
+  natuurlijk: { titel: "Natuurlijke elementen", def: "Natuurlijke elementen zijn delen van het landschap die niet door de mens gemaakt zijn: reliëf, water, bodem en vegetatie.", uitleg: "Reliëf = de hoogteverschillen (heuvels, dalen). Vegetatie = de planten (bos, gras, heide).", vb: ["een heuvel", "een rivier", "een bos", "zandgrond"], tip: "Reliëf, Water, Bodem, Vegetatie: ‘Rode Wolven Bijten Vaak’.", bron: ["les", "kovlpd"] },
+  menselijk: { titel: "Menselijke elementen", def: "Menselijke elementen zijn delen van het landschap die door de mens gemaakt of veranderd zijn: gebouwen, wegen, landbouw en industrie.", uitleg: "Een akker is ook menselijk, want de boer heeft het land omgeploegd en ingezaaid!", vb: ["huizen", "een autosnelweg", "een maïsveld", "een fabriek"], tip: "Heeft een mens het gemaakt of aangelegd? Dan is het menselijk.", bron: ["les"] },
+  observatie: { titel: "Observatieprotocol", def: "Een observatieprotocol is een systematische beschrijving van het landschap: je kijkt volgens een vast plan.", uitleg: "Je werkt stap voor stap, bijvoorbeeld van voorgrond naar middengrond naar achtergrond, en je noteert eerst de natuurlijke en dan de menselijke elementen. Zo vergeet je niets.", vb: ["Voorgrond: een weide met koeien", "Middengrond: een dorp met kerk", "Achtergrond: beboste heuvels"], tip: "Systematisch = met een vaste volgorde.", bron: ["les"] },
+
+  lagen: { titel: "Landschapsvormende lagen", def: "Landschapsvormende lagen zijn de onderdelen die samen een landschap vormen. Je verdeelt ze in fysisch-geografische en sociaal-geografische lagen.", uitleg: "Stel je het landschap voor als een taart met laagjes. Elke laag kan je apart bestuderen, maar ze beïnvloeden elkaar.", vb: ["reliëf", "klimaat", "bewoning", "verkeer"], tip: "Fysisch = natuur, sociaal = mens.", bron: ["les", "kovdiff", "golp"] },
+  fysisch: { titel: "Fysisch-geografische lagen", def: "De natuurlijke lagen van het landschap: reliëf, bodem, water en klimaat (en de vegetatie die daarvan afhangt).", uitleg: "Deze lagen zijn er ook zonder de mens.", vb: ["reliëf: heuvels", "bodem: klei", "water: rivier", "klimaat: veel regen"], tip: "FYSISCH = de natuur (denk aan ‘fysica’).", bron: ["les", "kovlpd"] },
+  sociaal: { titel: "Sociaal-geografische lagen", def: "De menselijke lagen van het landschap: bewoning, verkeer, landbouw en industrie.", uitleg: "Ze tonen hoe mensen het land gebruiken: om te wonen, te reizen, voedsel te maken en te werken.", vb: ["bewoning: een dorp", "verkeer: een spoorlijn", "landbouw: weiden", "industrie: een fabriek"], tip: "SOCIAAL = samenleving = mensen.", bron: ["les"] },
+  wisselwerking: { titel: "Wisselwerking", def: "Wisselwerking betekent dat de landschapsvormende lagen elkaar voortdurend beïnvloeden.", uitleg: "Een rivier (water) trekt bewoning aan. Bewoning zorgt dan weer voor wegen (verkeer).", vb: ["vlak reliëf → makkelijk wegen aanleggen", "vruchtbare bodem → landbouw"], tip: "Wissel = heen en weer: lagen werken op elkaar in.", bron: ["les", "kovdiff"] },
+  verticaal: { titel: "Verticale relatie", def: "Een verticale relatie is een verband tussen verschillende lagen op dezelfde plaats.", uitleg: "Denk aan de taart: je snijdt recht naar beneden door de lagen op één plek.", vb: ["vruchtbare bodem zorgt voor akkerbouw", "steile hellingen → bos in plaats van akkers"], tip: "VERTICAAL = op dezelfde plaats, lagen boven elkaar ↕.", bron: ["les", "kovdiff"] },
+  horizontaal: { titel: "Horizontale relatie", def: "Een horizontale relatie is een verband tussen verschillende plaatsen: er is uitwisseling over een afstand.", uitleg: "Mensen, goederen of water verplaatsen zich van de ene plek naar de andere.", vb: ["pendelaars reizen naar de stad", "groenten van het platteland naar de supermarkt in de stad"], tip: "HORIZONTAAL = tussen plaatsen ↔ (zoals de horizon).", bron: ["les"] },
+
+  natuurlandschap: { titel: "Natuurlandschap", def: "Een natuurlandschap is een landschap zonder menselijke ingrepen.", uitleg: "In België bestaat er bijna geen echt natuurlandschap meer: bijna overal heeft de mens iets veranderd. Denk aan het regenwoud of de poolgebieden.", vb: ["tropisch regenwoud", "Antarctica", "hooggebergte"], tip: "Geen mens te bekennen!", bron: ["les"] },
+  landelijk: { titel: "Landelijk landschap", def: "In een landelijk landschap overheersen landbouw en natuur.", uitleg: "Weinig huizen, veel akkers, weiden en bossen. Ook ‘platteland’ genoemd.", vb: ["de Polders", "de Kempen met bossen en weiden", "een dorp tussen akkers"], tip: "Landelijk = landbouw.", bron: ["les"] },
+  stedelijk: { titel: "Stedelijk landschap", def: "Een stedelijk landschap heeft dichte bebouwing en veel diensten.", uitleg: "Diensten zijn bv. winkels, scholen, ziekenhuizen, banken. Veel mensen op een kleine oppervlakte.", vb: ["het centrum van Gent", "Brussel", "Antwerpen"], tip: "Stedelijk = stad.", bron: ["les"] },
+  industrieel: { titel: "Industrieel landschap", def: "In een industrieel landschap overheersen fabrieken, havens en transportwegen.", uitleg: "Grote gebouwen, schoorstenen, kranen, containers, spoorlijnen en brede wegen.", vb: ["de haven van Antwerpen", "een industriezone langs het Albertkanaal"], tip: "Industrieel = industrie = fabrieken.", bron: ["les"] },
+
+  orienteren: { titel: "Oriënteren", def: "Oriënteren is bepalen in welke richting (windrichting) iets ligt of hoe je moet gaan.", uitleg: "Je gebruikt windrichtingen, de zon, een kompas of GPS.", vb: ["‘De school ligt ten noorden van mijn huis.’"], tip: "Oriënteren = RICHTING.", bron: ["les", "golp"] },
+  windrichtingen: { titel: "Windrichtingen", def: "De hoofdwindstreken zijn noord (N), oost (O), zuid (Z) en west (W). Daartussen liggen de tussenstreken: NO, ZO, ZW en NW.", uitleg: "Kloksgewijs: N → O → Z → W. In het Nederlands schrijf je O voor oost (in het Engels E).", vb: ["NO = noordoost", "ZW = zuidwest"], tip: "‘Nooit Oefenen Zonder Woordenlijst’ = N, O, Z, W met de klok mee.", bron: ["les"] },
+  zon: { titel: "Oriënteren met de zon", def: "Om 12 uur zonnetijd staat de zon in het zuiden.", uitleg: "De zon komt op in het oosten en gaat onder in het westen. Zonnetijd is niet hetzelfde als de tijd op je klok: in België staat de zon pas rond 13u40 (zomertijd) of 12u40 (wintertijd) in het zuiden.", vb: ["’s ochtends: zon in het oosten", "’s middags: zon in het zuiden", "’s avonds: zon in het westen"], tip: "Oost = Opkomst, West = Weg.", bron: ["les"] },
+  kompas: { titel: "Kompas", def: "Een kompas heeft een magneetnaald die steeds naar het noorden wijst.", uitleg: "Draai het kompas tot de naald op de N staat, dan weet je alle andere richtingen.", vb: ["wandelen in het bos", "oriënteringsloop"], tip: "Houd een kompas weg van metaal en magneten.", bron: ["les"] },
+  gnss: { titel: "GPS / GNSS", def: "GPS of GNSS is plaatsbepaling via satellietnavigatie.", uitleg: "GNSS = Global Navigation Satellite System. GPS is het Amerikaanse systeem, Galileo het Europese. Je gsm ontvangt signalen van satellieten en berekent zo waar je bent.", vb: ["Google Maps op je gsm", "de gps in de auto"], tip: "GNSS = de algemene naam, GPS = één bekend systeem.", bron: ["les"] },
+  situeren: { titel: "Situeren", def: "Situeren is de ligging van een plaats aangeven. Dat kan sterrenkundig (met coördinaten) of relatief (ten opzichte van iets anders).", uitleg: "Situeren = zeggen WAAR iets ligt. Oriënteren = zeggen in welke RICHTING.", vb: ["Brussel: 50°51' NB, 4°21' OL", "Brussel ligt centraal in België"], tip: "Situeren = SITUATIE = ligging.", bron: ["les", "golp"] },
+  wereldgradennet: { titel: "Wereldgradennet", def: "Het wereldgradennet is een net van denkbeeldige lijnen rond de aarde: parallellen en meridianen.", uitleg: "Met dit net kan je elke plaats op aarde precies aanduiden met een breedtegraad en een lengtegraad.", vb: ["Brussel: 50°51' NB, 4°21' OL"], tip: "Zoals het rooster bij zeeslag: rij + kolom.", bron: ["les", "golp"] },
+  parallel: { titel: "Parallellen (breedtecirkels)", def: "Parallellen of breedtecirkels lopen van oost naar west rond de aarde.", uitleg: "Ze geven de breedtegraad: hoe ver een plaats ten noorden (NB) of ten zuiden (ZB) van de evenaar ligt, van 0° tot 90°.", vb: ["50° NB loopt door België"], tip: "Parallel = evenwijdig, ze raken elkaar nooit. Breedte = NB/ZB.", bron: ["les"] },
+  evenaar: { titel: "Evenaar (0°)", def: "De evenaar is de parallel van 0°. Ze verdeelt de aarde in het noordelijk en het zuidelijk halfrond.", uitleg: "De evenaar is de langste parallel, ongeveer 40 000 km.", vb: ["loopt door Ecuador, Kenia en Indonesië"], tip: "Evenaar = even ver van beide polen.", bron: ["les"] },
+  keerkringen: { titel: "Bijzondere parallellen", def: "Bijzondere parallellen zijn de Kreeftskeerkring (23°26' NB), de Steenbokskeerkring (23°26' ZB) en de poolcirkels (66°34' NB en ZB).", uitleg: "Tussen de keerkringen liggen de tropen.", vb: ["Kreeftskeerkring: door de Sahara", "Steenbokskeerkring: door Australië"], tip: "Alfabetisch van boven naar onder: K(reeft) komt vóór S(teenbok), dus Kreeft boven (noord), Steenbok onder (zuid).", bron: ["les"] },
+  meridiaan: { titel: "Meridianen (lengtelijnen)", def: "Meridianen of lengtelijnen lopen van de noordpool naar de zuidpool.", uitleg: "Ze geven de lengtegraad: hoe ver een plaats ten oosten (OL) of ten westen (WL) van de nulmeridiaan ligt, van 0° tot 180°.", vb: ["4° OL loopt door Brussel"], tip: "Meridianen zijn allemaal even lang, ze komen samen aan de polen. Lengte = OL/WL.", bron: ["les"] },
+  nulmeridiaan: { titel: "Nulmeridiaan (0°)", def: "De nulmeridiaan is de meridiaan van 0°. Ze verdeelt de aarde in het oostelijk en het westelijk halfrond.", uitleg: "Ze loopt door Greenwich bij Londen.", vb: ["Greenwich (Londen)"], tip: "Nul-meridiaan = start van de lengtegraden.", bron: ["les"] },
+  sterrenkundig: { titel: "Sterrenkundige ligging", def: "De sterrenkundige ligging geeft de exacte plaats met coördinaten op het wereldgradennet: breedtegraad (NB/ZB) en lengtegraad (OL/WL).", uitleg: "Je vertrekt van de evenaar en de nulmeridiaan. Eerst de breedte, dan de lengte.", vb: ["Brussel: 50°51' NB, 4°21' OL"], tip: "Sterrenkundig = met graden. Eerst breedte (NB/ZB), dan lengte (OL/WL).", bron: ["les"] },
+  relatief: { titel: "Relatieve ligging", def: "De relatieve ligging beschrijft waar iets ligt ten opzichte van andere referentiepunten, met windrichting, afstand en nabije elementen.", uitleg: "Referentiepunten kunnen zijn: een continent, land, regio, zee, rivier of reliëf.", vb: ["Brussel ligt centraal in België", "Oostende ligt aan de Noordzee", "Luik ligt aan de Maas"], tip: "Relatief = in RELATIE tot iets anders.", bron: ["les"] },
+
+  hulpbronnen: { titel: "Geografische hulpbronnen", def: "Geografische hulpbronnen zijn bronnen om informatie over de ruimte te vinden: kaarten, beeldmateriaal (luchtfoto’s, satellietbeelden) en de atlas.", uitleg: "Een luchtfoto wordt gemaakt vanuit een vliegtuig of drone, een satellietbeeld vanuit de ruimte.", vb: ["papieren kaart", "Google Earth", "atlas"], tip: "Kaart, beeld, atlas: KBA.", bron: ["les"] },
+  gis: { titel: "Digitale kaart (GIS)", def: "Een GIS (geografisch informatiesysteem) is een digitale kaart waarop je lagen met informatie aan of uit kan zetten.", uitleg: "In Vlaanderen kan je bv. Geopunt gebruiken. Je kan in- en uitzoomen en lagen tonen (wegen, rivieren, bodem…).", vb: ["Geopunt Vlaanderen", "Google Maps"], tip: "GIS = kaart met lagen, net als de landschapsvormende lagen!", bron: ["les"] },
+  atlas: { titel: "Atlas", def: "Een atlas is een boek met kaarten. Je zoekt erin met de inhoudstafel, het register en de kaartwijzer.", uitleg: "Inhoudstafel: kaarten per onderwerp/gebied met paginanummer. Register: alfabetische lijst van plaatsnamen met pagina en zoekvak. Kaartwijzer: overzichtskaart die toont op welke pagina een gebied staat.", vb: ["‘Luik’ opzoeken in het register"], tip: "Register = alfabetisch, achteraan in de atlas.", bron: ["les"] },
+  titel: { titel: "Titel", def: "De titel vertelt het onderwerp en het gebied van de kaart.", uitleg: "Bv. ‘België: bevolkingsdichtheid’: gebied = België, onderwerp = bevolkingsdichtheid.", vb: ["Europa: reliëf"], tip: "WAT en WAAR.", bron: ["les"] },
+  legende: { titel: "Legende", def: "De legende verklaart de kleuren en symbolen op de kaart.", uitleg: "Zonder legende weet je niet wat een blauwe lijn of een rood vierkantje betekent.", vb: ["blauw = water", "✈ = luchthaven"], tip: "Legende = de ‘vertaling’ van de kaart.", bron: ["les"] },
+  schaal: { titel: "Schaal", def: "De schaal is de verhouding tussen de afstand op de kaart en de afstand in werkelijkheid.", uitleg: "Er zijn twee soorten: de breukschaal (1 : 50 000) en de lijnschaal (een balkje met afstanden).", vb: ["1 : 50 000", "0 — 5 km"], tip: "Schaal = hoeveel keer kleiner.", bron: ["les"] },
+  orientatie: { titel: "Oriëntatie (noordpijl)", def: "De noordpijl toont de juiste richting: waar het noorden ligt op de kaart.", uitleg: "Meestal ligt het noorden bovenaan, maar niet altijd!", vb: ["een pijl met N"], tip: "Altijd eerst de noordpijl zoeken.", bron: ["les"] },
+  hoogtelijnen: { titel: "Hoogtelijnen", def: "Hoogtelijnen zijn lijnen die punten met dezelfde hoogte verbinden.", uitleg: "Liggen ze dicht bij elkaar, dan is het steil. Liggen ze ver uit elkaar, dan is het vlak.", vb: ["een heuvel ziet eruit als ringen in elkaar"], tip: "Dicht = steil, ver = vlak.", bron: ["les"] },
+  breukschaal: { titel: "Breukschaal", def: "Een breukschaal schrijf je als een breuk, bv. 1 : 50 000. 1 cm op de kaart = 50 000 cm in het echt.", uitleg: "50 000 cm = 500 m. Dus bij 1 : 50 000 is 1 cm op de kaart = 500 m in het echt. Reken: cm → m (÷ 100) → km (÷ 1000).", vb: ["1 : 50 000 → 1 cm = 500 m", "1 : 100 000 → 1 cm = 1 km"], tip: "Schrap 2 nullen = meter, schrap 5 nullen = kilometer.", bron: ["les"] },
+  lijnschaal: { titel: "Lijnschaal", def: "Een lijnschaal is een balkje op de kaart waarmee je afstanden direct kan meten met je meetlat.", uitleg: "Voordeel: als je de kaart vergroot of verkleint (kopie, scherm), blijft de lijnschaal juist, want ze verandert mee.", vb: ["0 — 5 km"], tip: "Lijnschaal = meten zonder rekenen.", bron: ["les"] },
+  groteschaal: { titel: "Grote vs. kleine schaal", def: "Een kaart op grote schaal toont een klein gebied met veel detail. Een kaart op kleine schaal toont een groot gebied met weinig detail.", uitleg: "Hoe kleiner het getal achter de 1 :, hoe groter de schaal. 1 : 10 000 (stadsplan) is een grotere schaal dan 1 : 10 000 000 (wereldkaart).", vb: ["grote schaal: stadsplan 1 : 10 000", "kleine schaal: wereldkaart 1 : 50 000 000"], tip: "GROTE schaal = GROTE details (maar klein gebied).", bron: ["les"] },
+
+  stappenplan: { titel: "Aardrijkskundig stappenplan", def: "Het aardrijkskundig stappenplan is een vaste werkwijze in 4 stappen om een aardrijkskundige vraag op te lossen: vraag stellen, situeren, onderzoeken, besluiten.", uitleg: "Zo werk je als een echte geograaf: van vraag naar antwoord.", vb: ["Waarom ligt er een haven in Antwerpen?"], tip: "V-S-O-B: ‘Vandaag Speel Ik Ook Buiten’… of ‘Vlieg Snel Over België’.", bron: ["les", "govisie"] },
+  stap1: { titel: "Stap 1: vraag stellen", def: "Je formuleert een aardrijkskundige onderzoeksvraag.", uitleg: "Goede vragen beginnen met Waar? Waarom daar? Hoe? Wat zijn de gevolgen?", vb: ["Waarom zijn er veel overstromingen langs de Dender?"], tip: "Een goede vraag gaat over een PLAATS.", bron: ["les"] },
+  stap2: { titel: "Stap 2: situeren", def: "Je bepaalt de plaats op verschillende schaalniveaus.", uitleg: "Van groot naar klein of omgekeerd: wereld → Europa → België → provincie → gemeente.", vb: ["De Dender: België → Oost-Vlaanderen → Ninove"], tip: "Gebruik je atlas!", bron: ["les"] },
+  stap3: { titel: "Stap 3: onderzoeken", def: "Je analyseert bronnen en zoekt relaties.", uitleg: "Je gebruikt kaarten, foto’s, grafieken, teksten en zoekt verticale en horizontale relaties tussen de lagen.", vb: ["reliëfkaart + neerslaggrafiek bekijken"], tip: "Bronnen + relaties.", bron: ["les"] },
+  stap4: { titel: "Stap 4: besluiten", def: "Je formuleert een antwoord op de onderzoeksvraag.", uitleg: "Kort en duidelijk, en je gebruikt wat je in stap 3 gevonden hebt.", vb: ["‘De Dender overstroomt vaak omdat …’"], tip: "Het besluit antwoordt op de vraag van stap 1.", bron: ["les"] }
+};
+
+/* ---------- Quiz ---------- */
+GEO.quiz = [
+  { q: "Wat is een landschap?", a: ["Het zichtbare deel van het aardoppervlak", "Alleen de natuur", "Een kaart van een gebied", "Alles onder de grond"], c: 0, e: "Landschap = zichtbaar deel van het aardoppervlak." },
+  { q: "Welk element is NATUURLIJK?", a: ["een rivier", "een autosnelweg", "een akker", "een kerk"], c: 0, e: "Een rivier is niet door de mens gemaakt. Een akker wel: de boer heeft die aangelegd." },
+  { q: "Een maïsveld is een natuurlijk element.", a: ["Juist", "Fout"], c: 1, e: "Fout: landbouw is een menselijk element." },
+  { q: "Wat is een observatieprotocol?", a: ["Een systematische beschrijving van het landschap", "Een soort kaart", "Een regel om te tekenen", "Een satellietfoto"], c: 0, e: "Je beschrijft het landschap volgens een vast plan." },
+  { q: "Welke laag is fysisch-geografisch?", a: ["klimaat", "verkeer", "bewoning", "industrie"], c: 0, e: "Reliëf, bodem, water en klimaat zijn fysisch-geografische lagen." },
+  { q: "Welke laag is sociaal-geografisch?", a: ["verkeer", "reliëf", "bodem", "water"], c: 0, e: "Bewoning, verkeer, landbouw en industrie zijn sociaal-geografisch (menselijk)." },
+  { q: "‘Vruchtbare bodem zorgt voor akkerbouw.’ Welke relatie is dit?", a: ["verticale relatie", "horizontale relatie"], c: 0, e: "Verticaal: verband tussen lagen op dezelfde plaats." },
+  { q: "‘Pendelaars reizen elke dag naar de stad.’ Welke relatie is dit?", a: ["horizontale relatie", "verticale relatie"], c: 0, e: "Horizontaal: uitwisseling tussen verschillende plaatsen." },
+  { q: "Wat betekent ‘wisselwerking’ tussen de lagen?", a: ["De lagen beïnvloeden elkaar voortdurend", "De lagen wisselen van plaats", "Er is maar één laag", "De lagen staan los van elkaar"], c: 0, e: "Lagen beïnvloeden elkaar voortdurend." },
+  { q: "Een landschap zonder menselijke ingrepen is een …", a: ["natuurlandschap", "landelijk landschap", "stedelijk landschap", "industrieel landschap"], c: 0, e: "Natuurlandschap: geen menselijke ingrepen." },
+  { q: "De haven van Antwerpen is een voorbeeld van een …", a: ["industrieel landschap", "natuurlandschap", "landelijk landschap"], c: 0, e: "Fabrieken, havens en transportwegen = industrieel." },
+  { q: "Dichte bebouwing en veel diensten: welk landschap?", a: ["stedelijk", "landelijk", "industrieel", "natuur"], c: 0, e: "Stedelijk landschap = stad." },
+  { q: "Welke windrichting ligt tegenover noordoost?", a: ["zuidwest", "zuidoost", "noordwest", "west"], c: 0, e: "Tegenover NO ligt ZW." },
+  { q: "Waar staat de zon om 12 uur zonnetijd?", a: ["in het zuiden", "in het noorden", "in het oosten", "in het westen"], c: 0, e: "Om 12u zonnetijd staat de zon in het zuiden." },
+  { q: "Waar komt de zon op?", a: ["in het oosten", "in het westen", "in het zuiden", "in het noorden"], c: 0, e: "Oost = Opkomst." },
+  { q: "Waarnaar wijst de magneetnaald van een kompas?", a: ["naar het noorden", "naar het zuiden", "naar de zon", "naar de evenaar"], c: 0, e: "De naald wijst steeds naar het noorden." },
+  { q: "Wat is GNSS?", a: ["Plaatsbepaling via satellietnavigatie", "Een soort kompas", "Een atlasregister", "Een schaal"], c: 0, e: "GNSS = Global Navigation Satellite System; GPS is er één van." },
+  { q: "Parallellen lopen …", a: ["van oost naar west", "van noordpool naar zuidpool", "schuin over de aarde", "alleen in Europa"], c: 0, e: "Parallellen (breedtecirkels) lopen oost-west." },
+  { q: "Meridianen lopen …", a: ["van noordpool naar zuidpool", "van oost naar west", "rond de evenaar", "alleen op zee"], c: 0, e: "Meridianen (lengtelijnen) lopen van pool tot pool." },
+  { q: "De evenaar verdeelt de aarde in …", a: ["een noordelijk en zuidelijk halfrond", "een oostelijk en westelijk halfrond", "vier delen", "land en zee"], c: 0, e: "Evenaar (0°): noordelijk en zuidelijk halfrond." },
+  { q: "De nulmeridiaan verdeelt de aarde in …", a: ["een oostelijk en westelijk halfrond", "een noordelijk en zuidelijk halfrond", "tropen en poolgebieden"], c: 0, e: "Nulmeridiaan (0°): oostelijk en westelijk halfrond. Ze loopt door Greenwich." },
+  { q: "Welke is GEEN bijzondere parallel?", a: ["nulmeridiaan", "Kreeftskeerkring", "Steenbokskeerkring", "noordpoolcirkel"], c: 0, e: "De nulmeridiaan is een meridiaan, geen parallel!" },
+  { q: "‘Brussel: 50°51' NB, 4°21' OL’ is een …", a: ["sterrenkundige ligging", "relatieve ligging"], c: 0, e: "Met coördinaten = sterrenkundig." },
+  { q: "‘Oostende ligt aan de Noordzee’ is een …", a: ["relatieve ligging", "sterrenkundige ligging"], c: 0, e: "Ten opzichte van een referentiepunt (de zee) = relatief." },
+  { q: "NB en ZB horen bij de …", a: ["breedtegraad", "lengtegraad"], c: 0, e: "Noorder- en Zuiderbreedte = breedtegraad (parallellen)." },
+  { q: "Welke 5 kaartonderdelen leer je?", a: ["titel, legende, schaal, oriëntatie, hoogtelijnen", "titel, register, prijs, kleur, schaal", "legende, kompas, zon, GPS, atlas", "titel, auteur, datum, schaal, bladzijde"], c: 0, e: "Titel, legende, schaal, oriëntatie (noordpijl) en hoogtelijnen." },
+  { q: "Wat verklaart de kleuren en symbolen op een kaart?", a: ["de legende", "de titel", "de schaal", "de noordpijl"], c: 0, e: "De legende." },
+  { q: "Hoogtelijnen liggen heel dicht bij elkaar. Het terrein is daar …", a: ["steil", "vlak", "nat", "bebost"], c: 0, e: "Dicht bij elkaar = steil." },
+  { q: "In de atlas zoek je een plaatsnaam alfabetisch op in …", a: ["het register", "de inhoudstafel", "de legende", "de kaartwijzer"], c: 0, e: "Het register is een alfabetische lijst met plaatsnamen." },
+  { q: "Schaal 1 : 50 000. 1 cm op de kaart is in het echt …", a: ["500 m", "50 m", "5 km", "50 km"], c: 0, e: "50 000 cm = 500 m." },
+  { q: "Schaal 1 : 100 000. 4 cm op de kaart is in het echt …", a: ["4 km", "40 km", "400 m", "40 m"], c: 0, e: "1 cm = 100 000 cm = 1 km, dus 4 cm = 4 km." },
+  { q: "Welke kaart heeft de GROOTSTE schaal?", a: ["1 : 10 000", "1 : 100 000", "1 : 1 000 000", "1 : 50 000 000"], c: 0, e: "Kleinste getal achter de 1 : = grootste schaal = meeste detail." },
+  { q: "Een kaart op grote schaal toont …", a: ["een klein gebied met veel detail", "een groot gebied met weinig detail", "de hele wereld", "alleen hoogtelijnen"], c: 0, e: "Grote schaal = veel detail." },
+  { q: "Wat is het voordeel van een lijnschaal?", a: ["Ze blijft juist als je de kaart vergroot of verkleint", "Je hoeft geen meetlat te gebruiken", "Ze toont de hoogte", "Ze toont het noorden"], c: 0, e: "De lijnschaal groeit en krimpt mee met de kaart." },
+  { q: "Wat is stap 2 van het aardrijkskundig stappenplan?", a: ["situeren", "vraag stellen", "onderzoeken", "besluiten"], c: 0, e: "1 vraag stellen, 2 situeren, 3 onderzoeken, 4 besluiten." },
+  { q: "In welke stap analyseer je bronnen en relaties?", a: ["onderzoeken", "besluiten", "situeren", "vraag stellen"], c: 0, e: "Stap 3: onderzoeken." },
+  { q: "Wat doe je in de laatste stap van het stappenplan?", a: ["Een antwoord formuleren op de vraag", "Een nieuwe kaart tekenen", "De plaats bepalen", "Een vraag bedenken"], c: 0, e: "Stap 4: besluiten = antwoord op de onderzoeksvraag." }
+];
+
+/* ---------- Sorteerspel ---------- */
+GEO.sorteer = {
+  natmens: {
+    label: "Natuurlijk of menselijk?",
+    manden: [{ id: "n", naam: "Natuurlijk", emoji: "🌳" }, { id: "m", naam: "Menselijk", emoji: "🏘️" }],
+    items: [["heuvel", "n"], ["rivier", "n"], ["zandbodem", "n"], ["loofbos", "n"], ["meer", "n"], ["duinen", "n"], ["berg", "n"],
+      ["autosnelweg", "m"], ["maïsveld", "m"], ["fabriek", "m"], ["kerk", "m"], ["spoorlijn", "m"], ["kanaal", "m"], ["weide met koeien", "m"], ["haven", "m"]],
+    uitleg: { n: "Niet door de mens gemaakt.", m: "Door de mens gemaakt of aangelegd." }
+  },
+  lagen: {
+    label: "Fysisch of sociaal?",
+    manden: [{ id: "f", naam: "Fysisch-geografisch", emoji: "⛰️" }, { id: "s", naam: "Sociaal-geografisch", emoji: "🚗" }],
+    items: [["reliëf", "f"], ["bodem", "f"], ["water", "f"], ["klimaat", "f"], ["neerslag", "f"], ["temperatuur", "f"],
+      ["bewoning", "s"], ["verkeer", "s"], ["landbouw", "s"], ["industrie", "s"], ["winkels en diensten", "s"], ["toerisme", "s"]],
+    uitleg: { f: "De natuurlijke lagen.", s: "De menselijke lagen." }
+  },
+  relaties: {
+    label: "Verticale of horizontale relatie?",
+    manden: [{ id: "v", naam: "Verticaal ↕", emoji: "🍰" }, { id: "h", naam: "Horizontaal ↔", emoji: "🚆" }],
+    items: [
+      ["Vruchtbare bodem → akkerbouw", "v"], ["Steile helling → bos", "v"], ["Natte kleibodem → weiden", "v"], ["Veel regen → groen landschap", "v"], ["Vlak reliëf → veel wegen", "v"],
+      ["Pendelaars reizen naar de stad", "h"], ["Melk van de boerderij naar de fabriek", "h"], ["Toeristen trekken naar de kust", "h"], ["Containers van de haven naar Duitsland", "h"], ["Leerlingen fietsen naar school in het dorp", "h"]
+    ],
+    uitleg: { v: "Op dezelfde plaats, tussen lagen.", h: "Tussen verschillende plaatsen." }
+  },
+  soorten: {
+    label: "Welk soort landschap?",
+    manden: [{ id: "na", naam: "Natuur", emoji: "🌋" }, { id: "la", naam: "Landelijk", emoji: "🚜" }, { id: "st", naam: "Stedelijk", emoji: "🏙️" }, { id: "in", naam: "Industrieel", emoji: "🏭" }],
+    items: [
+      ["tropisch regenwoud", "na"], ["Antarctica", "na"], ["ongerepte berggletsjer", "na"],
+      ["akkers en weiden in de Polders", "la"], ["boerderij tussen velden", "la"], ["klein dorp met kerk tussen akkers", "la"],
+      ["winkelstraat met appartementen", "st"], ["stadscentrum met ziekenhuis en scholen", "st"], ["drukke stad met tram en metro", "st"],
+      ["haven met containerkranen", "in"], ["fabrieken met schoorstenen", "in"], ["industriezone langs een kanaal", "in"]
+    ],
+    uitleg: { na: "Geen menselijke ingrepen.", la: "Landbouw en natuur overheersen.", st: "Dichte bebouwing en diensten.", in: "Fabrieken, havens, transport." }
+  },
+  ligging: {
+    label: "Sterrenkundig of relatief?",
+    manden: [{ id: "s", naam: "Sterrenkundig", emoji: "🌐" }, { id: "r", naam: "Relatief", emoji: "📍" }],
+    items: [
+      ["50°51' NB, 4°21' OL", "s"], ["51° NB, 3° OL", "s"], ["0°, 78° WL", "s"], ["34° ZB, 151° OL", "s"], ["40° NB, 74° WL", "s"],
+      ["ligt centraal in België", "r"], ["ligt aan de Noordzee", "r"], ["ligt 50 km ten noorden van Brussel", "r"], ["ligt aan de Maas", "r"], ["ligt in het zuiden van Europa", "r"]
+    ],
+    uitleg: { s: "Met coördinaten op het wereldgradennet.", r: "Ten opzichte van andere referentiepunten." }
+  }
+};
+
+/* ---------- Wereldgradennet: steden ---------- */
+GEO.steden = [
+  { naam: "Brussel", lat: 51, lon: 4 }, { naam: "New York", lat: 41, lon: -74 }, { naam: "Rio de Janeiro", lat: -23, lon: -43 },
+  { naam: "Sydney", lat: -34, lon: 151 }, { naam: "Kaapstad", lat: -34, lon: 18 }, { naam: "Tokio", lat: 36, lon: 140 },
+  { naam: "Nairobi", lat: -1, lon: 37 }, { naam: "Lima", lat: -12, lon: -77 }, { naam: "Moskou", lat: 56, lon: 38 },
+  { naam: "Reykjavik", lat: 64, lon: -22 }, { naam: "Mumbai", lat: 19, lon: 73 }, { naam: "Los Angeles", lat: 34, lon: -118 },
+  { naam: "Kaïro", lat: 30, lon: 31 }, { naam: "Buenos Aires", lat: -35, lon: -58 }, { naam: "Singapore", lat: 1, lon: 104 }
+];
+
+/* ---------- Stappenplan voorbeeld ---------- */
+GEO.stappen = [
+  { naam: "Vraag stellen", uitleg: "Aardrijkskundige onderzoeksvraag formuleren.", vb: "Waarom ligt er een grote haven in Antwerpen?" },
+  { naam: "Situeren", uitleg: "Plaats bepalen op verschillende schaalniveaus.", vb: "Europa → België → provincie Antwerpen → aan de Schelde, ± 80 km van de Noordzee (51°13' NB, 4°24' OL)." },
+  { naam: "Onderzoeken", uitleg: "Bronnen en relaties analyseren.", vb: "Kaart: de Schelde verbindt Antwerpen met de zee (horizontale relatie). Vlak reliëf → ruimte voor dokken en fabrieken (verticale relatie). Wegen en spoorlijnen naar Duitsland en Frankrijk." },
+  { naam: "Besluiten", uitleg: "Antwoord formuleren op de vraag.", vb: "Antwerpen heeft een grote haven omdat het via de Schelde met de zee verbonden is, op vlak land ligt en goede verbindingen heeft met het binnenland van Europa." }
+];

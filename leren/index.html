@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leerhoek · samen leren en oefenen</title>
+  <meta name="description" content="Leerhoek: interactieve samenvattingen, flitskaarten en quizzen om te oefenen voor toetsen en examens (1e middelbaar).">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="leren.css">
+  <style>
+    .hero { padding: 40px 0 10px; }
+    .hero p { font-size: 1.15rem; max-width: 60ch; }
+    .subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; }
+    .subject h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .subject .emoji { font-size: 2.2rem; }
+    .lessons { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .lessons a, .lessons span {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+      text-decoration: none; color: var(--ink); font-weight: 700; border: 2px solid var(--ink);
+    }
+    .lessons a { background: var(--red-soft); box-shadow: 0 3px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+    .lessons a:hover { background: var(--yellow-soft); }
+    .lessons a:active { transform: translateY(3px); box-shadow: none; }
+    .lessons span { border-style: dashed; color: var(--muted); font-weight: 600; }
+    .lessons .go { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="dot">✎</span> Leerhoek</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <h1>Samen leren, slim oefenen ✨</h1>
+      <p>Hier verzamelen we de samenvattingen en oefeningen waar we thuis samen aan werken. Kies een vak en een les. Elke les heeft een klikbare samenvatting, flitskaarten, een quiz en spelletjes.</p>
+    </section>
+
+    <section class="subjects" aria-label="Vakken">
+      <article class="card subject">
+        <div class="emoji" aria-hidden="true">🔬</div>
+        <h2>Wetenschappen</h2>
+        <p class="muted small">Natuurwetenschappen · 1e middelbaar</p>
+        <ul class="lessons">
+          <li><a href="wetenschappen/materie/">⚛️ Materie &amp; het deeltjesmodel <span class="go">→</span></a></li>
+          <li><span>➕ Volgende les: binnenkort</span></li>
+        </ul>
+      </article>
+
+      <article class="card subject">
+        <div class="emoji" aria-hidden="true">📐</div>
+        <h2>Wiskunde</h2>
+        <p class="muted small">Nog leeg</p>
+        <ul class="lessons"><li><span>➕ Binnenkort</span></li></ul>
+      </article>
+
+      <article class="card subject">
+        <div class="emoji" aria-hidden="true">🇫🇷</div>
+        <h2>Frans</h2>
+        <p class="muted small">Nog leeg</p>
+        <ul class="lessons"><li><span>➕ Binnenkort</span></li></ul>
+      </article>
+    </section>
+
+    <footer class="foot">Gemaakt om samen te oefenen. Volg altijd ook je cursus en wat je leerkracht zegt.</footer>
+  </main>
+</body>
+</html>

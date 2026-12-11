@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materie &amp; het deeltjesmodel · Leerhoek</title>
+  <meta name="description" content="Interactieve samenvatting over materie, stoffen, mengsels, het deeltjesmodel en faseovergangen, met flitskaarten, een quiz en spelletjes. Natuurwetenschappen, 1e middelbaar.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../leren.css">
+  <link rel="stylesheet" href="materie.css">
+</head>
+<body>
+  <a class="skip" href="#main">Naar de inhoud</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="dot">✎</span> Leerhoek</a>
+      <span class="crumbs">/ <a href="../../">Wetenschappen</a> / Materie</span>
+      <span class="score-pill" title="Sterren verdiend met oefenen"><span aria-hidden="true">⭐</span> <span id="stars">0</span></span>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="intro">
+      <h1>Materie &amp; het deeltjesmodel</h1>
+      <p class="lead">Jouw schema uit je schrift, maar dan digitaal. <b>Tik op een vakje</b> om de uitleg te zien. Daarna oefen je met flitskaarten, een quiz en spelletjes. Elke goede oefening levert ⭐ op!</p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Onderdelen">
+      <button class="tab" role="tab" id="tab-kaart" aria-controls="p-kaart" aria-selected="true" data-tab="kaart">🗺️ Schema</button>
+      <button class="tab" role="tab" id="tab-kaarten" aria-controls="p-kaarten" aria-selected="false" data-tab="kaarten">🃏 Flitskaarten</button>
+      <button class="tab" role="tab" id="tab-quiz" aria-controls="p-quiz" aria-selected="false" data-tab="quiz">❓ Examenquiz</button>
+      <button class="tab" role="tab" id="tab-spel" aria-controls="p-spel" aria-selected="false" data-tab="spel">🎮 Spelletjes</button>
+      <button class="tab" role="tab" id="tab-bronnen" aria-controls="p-bronnen" aria-selected="false" data-tab="bronnen">📚 Bronnen</button>
+    </nav>
+
+    <!-- SCHEMA -->
+    <section class="panel" id="p-kaart" role="tabpanel" aria-labelledby="tab-kaart">
+      <div class="map-help row">
+        <span class="legend"><span class="chip"></span> uit je schrift</span>
+        <span class="legend"><span class="chip extra"></span> extra: goed om te weten</span>
+        <button class="btn ghost small-btn" id="tour-btn">▶ Rondleiding</button>
+      </div>
+      <div class="map-scroll">
+        <svg id="map" viewBox="0 0 1000 1080" role="group" aria-label="Schema materie"></svg>
+      </div>
+      <p class="muted small">Tip: op een gsm kan je het schema opzij schuiven. De rondleiding loopt het hele schema af in de juiste volgorde.</p>
+    </section>
+
+    <!-- FLITSKAARTEN -->
+    <section class="panel" id="p-kaarten" role="tabpanel" aria-labelledby="tab-kaarten" hidden>
+      <div class="fc-top row">
+        <div>
+          <h2>Flitskaarten</h2>
+          <p class="muted">Lees het begrip, zeg de uitleg <b>hardop</b> en draai dan de kaart om. Eerlijk zijn! 😉</p>
+        </div>
+        <div class="fc-stats">
+          <span class="badge ok">✔ <span id="fc-known">0</span> gekend</span>
+          <span class="badge todo">↻ <span id="fc-left">0</span> te oefenen</span>
+        </div>
+      </div>
+      <div class="row fc-mode">
+        <label><input type="radio" name="fcmode" value="term" checked> Begrip → uitleg</label>
+        <label><input type="radio" name="fcmode" value="def"> Uitleg → begrip</label>
+      </div>
+      <div class="flashcard-stage">
+        <button class="flashcard" id="flashcard" aria-live="polite">
+          <span class="fc-face fc-front"><span class="fc-label">Begrip</span><span class="fc-text" id="fc-front"></span><span class="fc-hint">tik om om te draaien</span></span>
+          <span class="fc-face fc-back"><span class="fc-label">Uitleg</span><span class="fc-text" id="fc-back"></span></span>
+        </button>
+      </div>
+      <div class="row fc-actions">
+        <button class="btn red" id="fc-again">↻ Nog oefenen</button>
+        <button class="btn green" id="fc-ok">✔ Ik ken het!</button>
+        <button class="btn ghost" id="fc-reset">Opnieuw beginnen</button>
+      </div>
+      <div class="progress"><div class="bar" id="fc-bar"></div></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="card quiz-card" id="quiz">
+        <div id="quiz-start">
+          <h2>Examenquiz 📝</h2>
+          <p>10 vragen, telkens anders gekozen. Na elke vraag zie je de uitleg. Haal je 10/10? Dan regent het sterren!</p>
+          <p class="muted small">Beste score: <b id="quiz-best">nog geen</b></p>
+          <button class="btn yellow" id="quiz-go">Start de quiz</button>
+        </div>
+        <div id="quiz-run" hidden>
+          <div class="row quiz-head">
+            <span class="tag" id="quiz-count">Vraag 1/10</span>
+            <span class="tag green-tag" id="quiz-score">Score 0</span>
+          </div>
+          <div class="progress"><div class="bar" id="quiz-bar"></div></div>
+          <h3 id="quiz-q"></h3>
+          <div class="answers" id="quiz-answers"></div>
+          <div class="feedback" id="quiz-feedback" aria-live="polite"></div>
+          <button class="btn" id="quiz-next" hidden>Volgende →</button>
+        </div>
+        <div id="quiz-end" hidden>
+          <h2 id="quiz-end-title"></h2>
+          <p class="big-stars" id="quiz-end-stars"></p>
+          <p id="quiz-end-text"></p>
+          <div id="quiz-review"></div>
+          <button class="btn yellow" id="quiz-again">Nog een keer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPELLETJES -->
+    <section class="panel" id="p-spel" role="tabpanel" aria-labelledby="tab-spel" hidden>
+      <div class="games">
+        <article class="card">
+          <h2>🧺 Sorteerspel</h2>
+          <p class="muted">Sleep elk kaartje naar de juiste mand, of tik eerst op een kaartje en dan op een mand.</p>
+          <div class="row sort-modes" role="radiogroup" aria-label="Kies een sorteerspel">
+            <button class="btn ghost small-btn" data-mode="zuiver" aria-pressed="true">Zuivere stof of mengsel?</button>
+            <button class="btn ghost small-btn" data-mode="ovs" aria-pressed="false">Organisme, voorwerp of stof?</button>
+            <button class="btn ghost small-btn" data-mode="homo" aria-pressed="false">Homogeen of heterogeen?</button>
+            <button class="btn ghost small-btn" data-mode="toestand" aria-pressed="false">Vast, vloeibaar of gas?</button>
+          </div>
+          <div class="sort-pool" id="sort-pool" aria-label="Kaartjes om te sorteren"></div>
+          <div class="sort-bins" id="sort-bins"></div>
+          <div class="feedback" id="sort-feedback" aria-live="polite"></div>
+          <button class="btn yellow" id="sort-restart">Nieuwe kaartjes</button>
+        </article>
+
+        <article class="card">
+          <h2>🔥 Deeltjeslab</h2>
+          <p class="muted">Verschuif de temperatuur en kijk wat de stofdeeltjes doen. Zo zie je afspraak 2, 3 en 4 van het deeltjesmodel in actie.</p>
+          <div class="lab">
+            <canvas id="lab" width="520" height="340" aria-label="Animatie van stofdeeltjes"></canvas>
+            <div class="lab-side">
+              <div class="thermo" aria-hidden="true"><div class="mercury" id="mercury"></div></div>
+              <div>
+                <label for="temp" class="hand big-label">Temperatuur: <b id="temp-val">20 °C</b></label>
+                <input type="range" id="temp" min="-40" max="160" value="-20" step="1">
+                <div class="state-box" id="state-box">
+                  <div class="state-name" id="state-name">Vaste stof</div>
+                  <ul id="state-facts"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="muted small">We doen alsof het water is: smeltpunt 0 °C, kookpunt 100 °C. Let op: deeltjes zelf worden niet groter of kleiner, alleen de afstand en de snelheid veranderen!</p>
+        </article>
+
+        <article class="card">
+          <h2>🔁 Pijlenspel: faseovergangen</h2>
+          <p class="muted">Welke faseovergang hoort bij de pijl? Klik het juiste woord.</p>
+          <div class="phase-game">
+            <div class="phase-q" id="phase-q"></div>
+            <div class="answers" id="phase-answers"></div>
+            <div class="feedback" id="phase-feedback" aria-live="polite"></div>
+            <p class="muted small">Reeks: <b id="phase-streak">0</b> 🔥 · Beste reeks: <b id="phase-best">0</b></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BRONNEN -->
+    <section class="panel" id="p-bronnen" role="tabpanel" aria-labelledby="tab-bronnen" hidden>
+      <div class="card">
+        <h2>Waar komen de definities vandaan?</h2>
+        <p>De uitleg volgt het schema uit je schrift. We hebben de definities nagekeken met Vlaamse leerplannen en lesmateriaal, en een paar Nederlandse lesbronnen als extra controle. Elk vakje in het schema toont welke bronnen het bevestigen.</p>
+        <p class="note">⚠️ <b>Je cursus en je leerkracht hebben altijd het laatste woord.</b> Elk handboek gebruikt soms net andere woorden, bijvoorbeeld <i>rijpen</i>, <i>desublimeren</i> of <i>uitkristalliseren</i> voor gas → vast. Leer de woorden die in je cursus staan.</p>
+        <ol id="source-list" class="sources"></ol>
+      </div>
+    </section>
+
+    <footer class="foot">Leerhoek · Natuurwetenschappen 1e middelbaar · Gemaakt om samen te oefenen voor het examen.</footer>
+  </main>
+
+  <!-- Detail dialog -->
+  <dialog id="detail" aria-labelledby="d-title">
+    <form method="dialog" class="d-inner">
+      <button class="d-close" aria-label="Sluiten">✕</button>
+      <span class="tag" id="d-tag"></span>
+      <h2 id="d-title"></h2>
+      <p class="d-def" id="d-def"></p>
+      <div id="d-body"></div>
+      <p class="d-src small muted" id="d-src"></p>
+      <div class="row d-nav">
+        <button class="btn ghost" value="prev" id="d-prev">← Vorige</button>
+        <button class="btn" value="next" id="d-next">Volgende →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="materie.js"></script>
+</body>
+</html>

@@ -294,3 +294,30 @@
 #bmap .stad.bxl .stad-dot { fill: #7c3aed; }
 #bmap .stad.found .stad-dot { fill: #16a34a; }
 #bmap.m-hst .prov { pointer-events: none; }
+
+/* Breedteligging */
+#br-svg .br-ln { stroke: #64748b; stroke-width: .8; stroke-dasharray: 4 3; }
+#br-svg .eq .br-ln { stroke: #d6334a; stroke-width: 1.6; stroke-dasharray: none; }
+#br-svg .br-hit { stroke: transparent; stroke-width: 12; pointer-events: none; }
+#br-svg.br-a .br-hit { pointer-events: stroke; cursor: pointer; }
+#br-svg.br-a .br-par:hover .br-ln { stroke: #2563eb; stroke-width: 2.5; stroke-dasharray: none; }
+#br-svg .br-par.good .br-ln { stroke: #16a34a; stroke-width: 3; stroke-dasharray: none; }
+#br-svg .br-par.bad .br-ln { stroke: #d6334a; stroke-width: 3; stroke-dasharray: none; }
+#br-svg .br-t { font: 700 8.5px var(--sans); fill: #334155; paint-order: stroke; stroke: #dbeafe; stroke-width: 2.5px; pointer-events: none; }
+#br-svg .eq .br-t { fill: #d6334a; }
+#br-svg .br-chit { fill: transparent; }
+#br-svg.br-b .br-city { cursor: pointer; }
+#br-svg.br-a .br-city { pointer-events: none; }
+#br-svg .br-cdot { fill: #d6334a; stroke: #fff; stroke-width: 2; }
+#br-svg .br-city.hide .br-cdot { fill: #23324a; }
+#br-svg .br-city.hide .br-cn { display: none; }
+#br-svg .br-city.wrong .br-cdot { fill: #94a3b8; }
+#br-svg .br-cn { font: 800 11px var(--sans); fill: #111827; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+
+/* Stappenplan (7 stappen) */
+.st-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0; padding: 8px 10px; background: var(--blue-soft); border-radius: 10px; }
+.st-nums .btn { min-width: 40px; padding: 6px 10px; }
+.st-nums .btn:disabled:not(.right) { opacity: .35; }
+.st-why { margin-top: 6px; min-height: 1.2em; }
+.st-why .good { color: var(--green); font-weight: 700; }
+.st-why .bad { color: var(--red); font-weight: 700; }

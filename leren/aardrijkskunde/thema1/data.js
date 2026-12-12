@@ -62,8 +62,8 @@ GEO.onderwerpen = [
     begrippen: ["hulpbronnen", "luchtfoto", "kaartbegrip", "vannaarkaart", "symbolen", "puntsymbool", "lijnsymbool", "vlaksymbool", "gis", "atlas", "register", "kaartvak"], spel: "naarkaart" },
   { id: "kaart", nr: 6, emoji: "🗺️", titel: "Kaart en schaal", kort: "Kaartonderdelen, breukschaal en lijnschaal",
     begrippen: ["titel", "legende", "schaal", "orientatie", "hoogtelijnen", "breukschaal", "lijnschaal", "groteschaal"], spel: "kaart" },
-  { id: "stappen", nr: 7, emoji: "🪜", titel: "Het aardrijkskundig stappenplan", kort: "Vraag stellen, situeren, onderzoeken, besluiten",
-    begrippen: ["stappenplan", "stap1", "stap2", "stap3", "stap4"], spel: "stappen" },
+  { id: "stappen", nr: 7, emoji: "🪜", titel: "Het aardrijkskundig stappenplan", kort: "Waarnemen, vraag, hypothese, verzamelen, verwerken, besluiten, controleren",
+    begrippen: ["stappenplan", "stap1", "stap2", "stap3", "stap4", "stap5", "stap6", "stap7"], spel: "stappen" },
   { id: "wereld", nr: 8, emoji: "🌍", titel: "De wereld in delen", kort: "Continenten, werelddelen en oceanen",
     begrippen: ["continent", "werelddeel", "contverschil", "oceaan"], spel: "wereld" },
   { id: "belgie", nr: 9, emoji: "🇧🇪", titel: "België in delen", kort: "Gewesten, provincies, provinciehoofdsteden en rivieren",
@@ -147,15 +147,23 @@ GEO.begrippen = {
   lijnschaal: { titel: "Lijnschaal", def: "Een lijnschaal is een balkje op de kaart waarmee je afstanden direct kan meten met je meetlat.", uitleg: "Voordeel: als je de kaart vergroot of verkleint (kopie, scherm), blijft de lijnschaal juist, want ze verandert mee.", vb: ["0 — 5 km"], tip: "Lijnschaal = meten zonder rekenen.", bron: ["les"] },
   groteschaal: { titel: "Grote vs. kleine schaal", def: "Een kaart op grote schaal toont een klein gebied met veel detail. Een kaart op kleine schaal toont een groot gebied met weinig detail.", uitleg: "Hoe kleiner het getal achter de 1 :, hoe groter de schaal. 1 : 10 000 (stadsplan) is een grotere schaal dan 1 : 10 000 000 (wereldkaart).", vb: ["grote schaal: stadsplan 1 : 10 000", "kleine schaal: wereldkaart 1 : 50 000 000"], tip: "GROTE schaal = GROTE details (maar klein gebied).", bron: ["les"] },
 
-  stappenplan: { titel: "Aardrijkskundig stappenplan", def: "Het aardrijkskundig stappenplan is een vaste werkwijze in 4 stappen om een aardrijkskundige vraag op te lossen: vraag stellen, situeren, onderzoeken, besluiten.", uitleg: "Zo werk je als een echte geograaf: van vraag naar antwoord.", vb: ["Waarom ligt er een haven in Antwerpen?"], tip: "V-S-O-B: ‘Vandaag Speel Ik Ook Buiten’… of ‘Vlieg Snel Over België’.", bron: ["les", "govisie"] },
-  stap1: { titel: "Stap 1: vraag stellen", def: "Je formuleert een aardrijkskundige onderzoeksvraag.", uitleg: "Goede vragen beginnen met Waar? Waarom daar? Hoe? Wat zijn de gevolgen?", vb: ["Waarom zijn er veel overstromingen langs de Dender?"], tip: "Een goede vraag gaat over een PLAATS.", bron: ["les"] },
-  stap2: { titel: "Stap 2: situeren", def: "Je bepaalt de plaats op verschillende schaalniveaus.", uitleg: "Van groot naar klein of omgekeerd: wereld → Europa → België → provincie → gemeente.", vb: ["De Dender: België → Oost-Vlaanderen → Ninove"], tip: "Gebruik je atlas!", bron: ["les"] },
-  stap3: { titel: "Stap 3: onderzoeken", def: "Je analyseert bronnen en zoekt relaties.", uitleg: "Je gebruikt kaarten, foto’s, grafieken, teksten en zoekt verticale en horizontale relaties tussen de lagen.", vb: ["reliëfkaart + neerslaggrafiek bekijken"], tip: "Bronnen + relaties.", bron: ["les"] },
-  stap4: { titel: "Stap 4: besluiten", def: "Je formuleert een antwoord op de onderzoeksvraag.", uitleg: "Kort en duidelijk, en je gebruikt wat je in stap 3 gevonden hebt.", vb: ["‘De Dender overstroomt vaak omdat …’"], tip: "Het besluit antwoordt op de vraag van stap 1.", bron: ["les"] }
+  stappenplan: { titel: "Aardrijkskundig stappenplan", def: "Het aardrijkskundig stappenplan is een vaste werkwijze in 7 stappen om een aardrijkskundig verschijnsel te onderzoeken: waarnemen, onderzoeksvraag, hypothese, informatie verzamelen, informatie verwerken, besluit, hypothese controleren.", uitleg: "Zo werk je als een echte geograaf: je ziet iets, stelt een vraag, gokt een antwoord, zoekt het uit en kijkt of je gok klopte.", vb: ["Waarom overstroomt de Dender zo vaak?", "Waarom ligt er een grote haven in Antwerpen?"], tip: "Zien → Vragen → Vermoeden → Zoeken → Verwerken → Besluiten → Controleren.", bron: ["les", "govisie"] },
+  stap1: { titel: "Stap 1: verschijnsel waarnemen", def: "Je neemt een aardrijkskundig verschijnsel waar: je merkt iets op in het landschap, in het nieuws, op een foto of kaart.", uitleg: "Een verschijnsel is iets wat je kunt zien of meten, zoals een overstroming, een file, een haven of een droge rivier.", vb: ["Je ziet op het nieuws dat de Dender buiten haar oevers is getreden."], tip: "Stap 1 = ZIEN: ‘Ik zie / ik merk op dat …’", bron: ["les"] },
+  stap2: { titel: "Stap 2: onderzoeksvraag opstellen", def: "Je zet wat je waarnam om in een duidelijke onderzoeksvraag.", uitleg: "Goede vragen beginnen met Waar? Waarom daar? Hoe? Wat zijn de gevolgen? Je kunt ze beantwoorden door onderzoek.", vb: ["Waarom overstroomt de Dender zo vaak?"], tip: "Stap 2 eindigt met een VRAAGTEKEN.", bron: ["les"] },
+  stap3: { titel: "Stap 3: hypothese formuleren", def: "Een hypothese is een voorlopig antwoord (een vermoeden) op je onderzoeksvraag.", uitleg: "Je bedenkt vóór je onderzoek wat het antwoord zou kunnen zijn. Later controleer je of het klopt.", vb: ["‘Ik denk dat de Dender overstroomt omdat het veel geregend heeft.’"], tip: "Hypothese = ‘Ik DENK dat … omdat …’", bron: ["les"] },
+  stap4: { titel: "Stap 4: informatie verzamelen", def: "Je zoekt bronnen die je helpen om de vraag te beantwoorden.", uitleg: "Bronnen zijn bv. kaarten en de atlas, luchtfoto’s, grafieken, tabellen, teksten, cijfers, interviews, tellingen en terreinwerk.", vb: ["een reliëfkaart en neerslagcijfers opzoeken", "auto’s tellen aan de schoolpoort"], tip: "Stap 4 = ZOEKEN en VERZAMELEN.", bron: ["les"] },
+  stap5: { titel: "Stap 5: informatie verwerken", def: "Je ordent en bekijkt de verzamelde informatie: je maakt tabellen, grafieken of kaarten en zoekt verbanden.", uitleg: "Je situeert het gebied op een kaart en zoekt relaties tussen de landschapsvormende lagen (verticaal en horizontaal).", vb: ["de neerslag in een grafiek zetten", "laaggelegen gebieden inkleuren op een kaart"], tip: "Stap 5 = ORDENEN: tabel, grafiek, kaart.", bron: ["les"] },
+  stap6: { titel: "Stap 6: besluit trekken", def: "Je formuleert een antwoord op de onderzoeksvraag op basis van de verwerkte informatie.", uitleg: "Kort en duidelijk, en je gebruikt wat je in stap 5 ontdekt hebt.", vb: ["‘De Dender overstroomt vaak omdat …’"], tip: "Het besluit antwoordt op de vraag van stap 2.", bron: ["les"] },
+  stap7: { titel: "Stap 7: hypothese controleren", def: "Je vergelijkt je besluit met je hypothese: klopte je vermoeden of niet?", uitleg: "Klopt het, dan is je hypothese bevestigd. Klopt het niet (helemaal), dan is ze weerlegd en leg je uit wat anders was.", vb: ["‘Mijn hypothese klopte: …’", "‘Mijn vermoeden was maar gedeeltelijk juist, want …’"], tip: "Stap 7 kijkt terug naar stap 3.", bron: ["les"] },
 };
 
 /* ---------- Quiz ---------- */
 GEO.quiz = [
+  { q: "Wat is stap 3 van het aardrijkskundig stappenplan?", a: ["een hypothese formuleren", "informatie verzamelen", "een onderzoeksvraag opstellen", "een besluit trekken"], c: 0, e: "1 waarnemen, 2 onderzoeksvraag, 3 hypothese, 4 verzamelen, 5 verwerken, 6 besluit, 7 hypothese controleren." },
+  { q: "Wat is een hypothese?", a: ["Een voorlopig antwoord (vermoeden) op de onderzoeksvraag", "Het definitieve antwoord", "Een kaart van het gebied", "Een vraag over een plaats"], c: 0, e: "Hypothese = ‘Ik denk dat … omdat …’ vóór het onderzoek." },
+  { q: "‘Je zet de neerslagcijfers in een grafiek.’ Welke stap is dat?", a: ["informatie verwerken", "informatie verzamelen", "een besluit trekken", "een verschijnsel waarnemen"], c: 0, e: "Ordenen in een tabel, grafiek of kaart = stap 5: informatie verwerken." },
+  { q: "Wat doe je in de laatste stap van het stappenplan?", a: ["Je controleert of je hypothese klopte", "Je stelt een onderzoeksvraag op", "Je verzamelt informatie", "Je neemt een verschijnsel waar"], c: 0, e: "Stap 7: hypothese controleren (bevestigd of weerlegd)." },
+  { q: "Met welke stap begint het aardrijkskundig stappenplan?", a: ["een aardrijkskundig verschijnsel waarnemen", "een hypothese formuleren", "informatie verzamelen", "een onderzoeksvraag opstellen"], c: 0, e: "Eerst zie je iets (waarnemen), daarna stel je er een vraag over." },
   { q: "Wat is een landschap?", a: ["Het zichtbare deel van het aardoppervlak", "Alleen de natuur", "Een kaart van een gebied", "Alles onder de grond"], c: 0, e: "Landschap = zichtbaar deel van het aardoppervlak." },
   { q: "Welk element is NATUURLIJK?", a: ["een rivier", "een autosnelweg", "een akker", "een kerk"], c: 0, e: "Een rivier is niet door de mens gemaakt. Een akker wel: de boer heeft die aangelegd." },
   { q: "Een maïsveld is een natuurlijk element.", a: ["Juist", "Fout"], c: 1, e: "Fout: landbouw is een menselijk element." },
@@ -207,9 +215,6 @@ GEO.quiz = [
   { q: "Welke kaart heeft de GROOTSTE schaal?", a: ["1 : 10 000", "1 : 100 000", "1 : 1 000 000", "1 : 50 000 000"], c: 0, e: "Kleinste getal achter de 1 : = grootste schaal = meeste detail." },
   { q: "Een kaart op grote schaal toont …", a: ["een klein gebied met veel detail", "een groot gebied met weinig detail", "de hele wereld", "alleen hoogtelijnen"], c: 0, e: "Grote schaal = veel detail." },
   { q: "Wat is het voordeel van een lijnschaal?", a: ["Ze blijft juist als je de kaart vergroot of verkleint", "Je hoeft geen meetlat te gebruiken", "Ze toont de hoogte", "Ze toont het noorden"], c: 0, e: "De lijnschaal groeit en krimpt mee met de kaart." },
-  { q: "Wat is stap 2 van het aardrijkskundig stappenplan?", a: ["situeren", "vraag stellen", "onderzoeken", "besluiten"], c: 0, e: "1 vraag stellen, 2 situeren, 3 onderzoeken, 4 besluiten." },
-  { q: "In welke stap analyseer je bronnen en relaties?", a: ["onderzoeken", "besluiten", "situeren", "vraag stellen"], c: 0, e: "Stap 3: onderzoeken." },
-  { q: "Wat doe je in de laatste stap van het stappenplan?", a: ["Een antwoord formuleren op de vraag", "Een nieuwe kaart tekenen", "De plaats bepalen", "Een vraag bedenken"], c: 0, e: "Stap 4: besluiten = antwoord op de onderzoeksvraag." }
 ];
 
 /* ---------- Sorteerspel ---------- */
@@ -305,15 +310,58 @@ GEO.steden = [
   { naam: "Sydney", lat: -34, lon: 151 }, { naam: "Kaapstad", lat: -34, lon: 18 }, { naam: "Tokio", lat: 36, lon: 140 },
   { naam: "Nairobi", lat: -1, lon: 37 }, { naam: "Lima", lat: -12, lon: -77 }, { naam: "Moskou", lat: 56, lon: 38 },
   { naam: "Reykjavik", lat: 64, lon: -22 }, { naam: "Mumbai", lat: 19, lon: 73 }, { naam: "Los Angeles", lat: 34, lon: -118 },
-  { naam: "Kaïro", lat: 30, lon: 31 }, { naam: "Buenos Aires", lat: -35, lon: -58 }, { naam: "Singapore", lat: 1, lon: 104 }
+  { naam: "Kaïro", lat: 30, lon: 31 }, { naam: "Buenos Aires", lat: -35, lon: -58 }, { naam: "Singapore", lat: 1, lon: 104 },
+  { naam: "Oslo", lat: 60, lon: 11 }, { naam: "Madrid", lat: 40, lon: -4 }, { naam: "Mexico-Stad", lat: 19, lon: -99 },
+  { naam: "Peking", lat: 40, lon: 116 }, { naam: "Kinshasa", lat: -4, lon: 15 }, { naam: "Jakarta", lat: -6, lon: 107 },
+  { naam: "Perth", lat: -32, lon: 116 }, { naam: "Anchorage", lat: 61, lon: -150 }, { naam: "Lagos", lat: 6, lon: 3 },
+  { naam: "Santiago", lat: -33, lon: -71 }, { naam: "Wellington", lat: -41, lon: 175 }, { naam: "Bangkok", lat: 14, lon: 100 },
+  { naam: "Dakar", lat: 15, lon: -17 }, { naam: "Rome", lat: 42, lon: 12 }, { naam: "Ushuaia", lat: -55, lon: -68 },
+  { naam: "Moermansk", lat: 69, lon: 33 }
 ];
 
-/* ---------- Stappenplan voorbeeld ---------- */
+/* ---------- Stappenplan: 7 stappen + volledige onderzoeken (zin per stap) ---------- */
 GEO.stappen = [
-  { naam: "Vraag stellen", uitleg: "Aardrijkskundige onderzoeksvraag formuleren.", vb: "Waarom ligt er een grote haven in Antwerpen?" },
-  { naam: "Situeren", uitleg: "Plaats bepalen op verschillende schaalniveaus.", vb: "Europa → België → provincie Antwerpen → aan de Schelde, ± 80 km van de Noordzee (51°13' NB, 4°24' OL)." },
-  { naam: "Onderzoeken", uitleg: "Bronnen en relaties analyseren.", vb: "Kaart: de Schelde verbindt Antwerpen met de zee (horizontale relatie). Vlak reliëf → ruimte voor dokken en fabrieken (verticale relatie). Wegen en spoorlijnen naar Duitsland en Frankrijk." },
-  { naam: "Besluiten", uitleg: "Antwoord formuleren op de vraag.", vb: "Antwerpen heeft een grote haven omdat het via de Schelde met de zee verbonden is, op vlak land ligt en goede verbindingen heeft met het binnenland van Europa." }
+  { naam: "Verschijnsel waarnemen", uitleg: "Je merkt iets op." },
+  { naam: "Onderzoeksvraag opstellen", uitleg: "Je stelt er een vraag over." },
+  { naam: "Hypothese formuleren", uitleg: "Je bedenkt een voorlopig antwoord." },
+  { naam: "Informatie verzamelen", uitleg: "Je zoekt bronnen." },
+  { naam: "Informatie verwerken", uitleg: "Je ordent: tabel, grafiek, kaart." },
+  { naam: "Besluit trekken", uitleg: "Je beantwoordt de vraag." },
+  { naam: "Hypothese controleren", uitleg: "Klopte je vermoeden?" }
+];
+GEO.onderzoeken = [
+  { titel: "🌊 Overstromingen langs de Dender", zinnen: [
+    "Op het nieuws zie je dat de Dender in Geraardsbergen buiten haar oevers is getreden.",
+    "Waarom overstroomt de Dender zo vaak?",
+    "Ik denk dat de Dender overstroomt omdat het veel geregend heeft.",
+    "Je zoekt een reliëfkaart, neerslagcijfers van het KMI en krantenartikels over vroegere overstromingen.",
+    "Je zet de neerslag in een grafiek en kleurt op de kaart de laaggelegen gebieden langs de rivier in.",
+    "De Dender overstroomt vaak na veel regen, omdat het water uit een groot gebied naar een smalle, laaggelegen vallei stroomt.",
+    "Mijn vermoeden was maar gedeeltelijk juist: niet alleen de regen, maar ook het lage reliëf speelt mee." ] },
+  { titel: "🚢 De haven van Antwerpen", zinnen: [
+    "Tijdens een uitstap zie je in Antwerpen enorme containerschepen en kranen.",
+    "Waarom ligt er een grote haven in Antwerpen?",
+    "Ik vermoed dat Antwerpen een haven heeft omdat het aan de Schelde ligt, niet ver van de zee.",
+    "Je bekijkt een atlaskaart en een luchtfoto van de haven en zoekt cijfers over het aantal schepen.",
+    "Je duidt op een kaart de Schelde, de dokken en de wegen en spoorlijnen naar het binnenland aan.",
+    "Antwerpen heeft een grote haven omdat het via de Schelde met de zee verbonden is, op vlak land ligt en goede verbindingen met het binnenland heeft.",
+    "Mijn hypothese klopte: de ligging aan de Schelde is belangrijk. Maar ook de verbindingen met het binnenland bleken belangrijk." ] },
+  { titel: "🚗 File aan de schoolpoort", zinnen: [
+    "Elke ochtend zie je een lange rij auto’s voor de schoolpoort.",
+    "Waarom staat er elke ochtend file aan onze school?",
+    "Ik denk dat er file staat omdat veel ouders hun kinderen met de auto brengen.",
+    "Je telt een week lang ’s ochtends de auto’s, fietsers en bussen en je doet een enquête bij de leerlingen.",
+    "Je zet je tellingen in een tabel en maakt er een staafdiagram van.",
+    "Er staat file omdat 6 op de 10 leerlingen met de auto komen en bijna alle auto’s tussen 8.15 en 8.30 uur aankomen.",
+    "Mijn hypothese was juist: de meeste leerlingen worden met de auto gebracht." ] },
+  { titel: "🏜️ Droge zomers", zinnen: [
+    "Je merkt dat het gras in het park in de zomer helemaal bruin ziet en de beek bijna droog staat.",
+    "Waarom staat de beek in onze gemeente in de zomer bijna droog?",
+    "Ik vermoed dat de beek droog staat omdat het in de zomer weinig regent.",
+    "Je zoekt neerslag- en temperatuurcijfers op en bekijkt een kaart met de verharde oppervlakken in je gemeente.",
+    "Je maakt een klimatogram en vergelijkt de kaart van vroeger met die van nu: er kwamen veel wegen en gebouwen bij.",
+    "De beek staat droog door weinig regen en hoge temperaturen, maar ook omdat regenwater op verharde grond snel wegloopt en niet in de bodem zakt.",
+    "Mijn hypothese was niet helemaal juist: ik was de verharde grond vergeten." ] }
 ];
 
 /* ---------- Oriënteren: "X ligt ten ___ van Y" ----------

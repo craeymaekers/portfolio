@@ -247,8 +247,8 @@
         <div class="ask" id="grid-q"></div><div class="answers grid-ans" id="grid-a"></div><p class="small muted">Juist: <b id="grid-n">0</b>/5</p></div>
     </div>`));
     let roseOk = 0, gridOk = 0, roseDone = false, gridDone = false;
-    let oriDoneRef = () => false, extraDoneRef = () => false;
-    const check = el => { if (roseDone && gridDone && oriDoneRef() && extraDoneRef()) finish(el); };
+    let oriDoneRef = () => false, extraDoneRef = () => false, brDoneRef = () => false;
+    const check = el => { if (roseDone && gridDone && oriDoneRef() && brDoneRef() && extraDoneRef()) finish(el); };
 
     // Windroos
     const rose = $("#rose", box);
@@ -351,6 +351,81 @@
       });
     }
     nextCity();
+
+    // Breedteligging: stad → NB/ZB en NB/ZB → stad
+    box.appendChild(h(`<div class="card sub" style="margin-top:16px"><h3>📏 Breedteligging: NB of ZB?</h3>
+      <p class="muted small">Breedtecirkels liggen om de 10°. Boven de evenaar = <b>noorderbreedte (NB)</b>, eronder = <b>zuiderbreedte (ZB)</b>. 8 juist = ✔</p>
+      <div class="row sort-modes" id="br-m"><button class="btn ghost small-btn" data-m="mix" aria-pressed="true">🔀 Gemengd</button><button class="btn ghost small-btn" data-m="a" aria-pressed="false">🏙️ Stad → breedte</button><button class="btn ghost small-btn" data-m="b" aria-pressed="false">📏 Breedte → stad</button></div>
+      <div class="ask" id="br-q"></div>
+      <div class="mg-wrap"><svg id="br-svg" class="mg-svg" viewBox="0 0 720 336" aria-label="Wereldkaart met breedtecirkels"></svg></div>
+      <div class="feedback" id="br-f" aria-live="polite"></div><p class="small muted">Juist: <b id="br-n">0</b>/8 · Reeks: <b id="br-s">0</b> 🔥</p></div>`));
+    let brOk = 0, brDone = false, brStreak = 0, brMode = "mix", bq = null, brLock = false; brDoneRef = () => brDone;
+    const bsv = $("#br-svg", box), BXp = lon => (lon + 180) * 2, BYp = lat => (84 - lat) * 2;
+    const brTxt = l => l === 0 ? "0° (evenaar)" : `${Math.abs(l)}° ${l > 0 ? "NB" : "ZB"}`;
+    sv("rect", { x: 0, y: 0, width: 720, height: 336, fill: "#dbeafe" }, bsv);
+    window.KAARTEN.wereld.land.forEach(l => sv("path", { d: l.d, fill: "#e7e5e4", stroke: "#a8a29e", "stroke-width": .35 }, bsv));
+    const brLines = sv("g", { class: "br-lines" }, bsv);
+    for (let l = 80; l >= -80; l -= 10) {
+      const y = BYp(l), g = sv("g", { class: "br-par" + (l === 0 ? " eq" : ""), "data-lat": l }, brLines);
+      sv("line", { x1: 0, x2: 720, y1: y, y2: y, class: "br-ln" }, g);
+      sv("line", { x1: 0, x2: 720, y1: y, y2: y, class: "br-hit" }, g);
+      sv("text", { x: 4, y: y - 2, class: "br-t" }, g).textContent = brTxt(l).replace(" (evenaar)", " evenaar");
+      sv("text", { x: 716, y: y - 2, class: "br-t", "text-anchor": "end" }, g).textContent = brTxt(l).replace(" (evenaar)", "");
+    }
+    const brCities = sv("g", { class: "br-cities" }, bsv);
+    function brDot(c, cls) {
+      const g = sv("g", { class: "br-city " + cls, "data-n": c.naam }, brCities);
+      sv("circle", { cx: BXp(c.lon), cy: BYp(c.lat), r: 12, class: "br-chit" }, g);
+      sv("circle", { cx: BXp(c.lon), cy: BYp(c.lat), r: 5.5, class: "br-cdot" }, g);
+      const t = sv("text", { x: BXp(c.lon) + (c.lon > 120 ? -9 : 9), y: BYp(c.lat) + 4, class: "br-cn", "text-anchor": c.lon > 120 ? "end" : "start" }, g); t.textContent = c.naam;
+      return g;
+    }
+    let brLast = null;
+    function brNext() {
+      brLock = false; brCities.innerHTML = ""; $("#br-f", box).textContent = "";
+      $$(".br-par", bsv).forEach(p => p.classList.remove("good", "bad"));
+      let c; do { c = pick(GEO.steden); } while (c === brLast); brLast = c;
+      const type = brMode === "mix" ? pick(["a", "b"]) : brMode;
+      bsv.setAttribute("class", "mg-svg br-" + type);
+      if (type === "a") {
+        bq = { type, c }; brDot(c, "show");
+        $("#br-q", box).innerHTML = `Op welke breedte ligt <b>${c.naam}</b>? Tik op de breedtecirkel die het dichtst bij de stad ligt.`;
+      } else {
+        const others = shuffle(GEO.steden.filter(x => x !== c && Math.abs(x.lat - c.lat) >= 8));
+        const mirror = others.find(x => Math.abs(x.lat + c.lat) <= 4 && Math.abs(c.lat) > 6);
+        const picked = [c];
+        for (const x of [...(mirror ? [mirror] : []), ...others]) { if (picked.length >= 6) break; if (!picked.includes(x) && picked.every(y => Math.hypot(x.lat - y.lat, x.lon - y.lon) >= 18)) picked.push(x); }
+        const opts = shuffle(picked);
+        bq = { type, c }; opts.forEach(o => brDot(o, "hide"));
+        $("#br-q", box).innerHTML = `Welke stad ligt op <b>${brTxt(c.lat)}</b>? Tik op de juiste stip.`;
+      }
+    }
+    function brGood(el, msg) {
+      brLock = true; brOk++; brStreak++; addStars(1, el); $("#br-n", box).textContent = Math.min(brOk, 8); $("#br-s", box).textContent = brStreak;
+      $("#br-f", box).innerHTML = `<span class="good">✔ Juist!</span> ${msg}`;
+      $$(".br-city", bsv).forEach(x => x.classList.replace("hide", "show"));
+      if (brOk >= 8 && !brDone) { brDone = true; check(el); }
+      setTimeout(brNext, 2200);
+    }
+    function brBad(msg) { brStreak = 0; $("#br-s", box).textContent = 0; bump($("#br-q", box)); $("#br-f", box).innerHTML = `<span class="bad">✘ Nog niet.</span> ${msg}`; }
+    bsv.addEventListener("click", e => {
+      if (brLock || !bq) return;
+      if (bq.type === "a") {
+        const par = e.target.closest(".br-par"); if (!par) return;
+        const l = +par.dataset.lat, c = bq.c;
+        if (Math.abs(c.lat - l) <= 5) { par.classList.add("good"); brGood(par, `${c.naam} ligt op ongeveer ${brTxt(c.lat)}.`); }
+        else { par.classList.add("bad"); setTimeout(() => par.classList.remove("bad"), 700);
+          brBad((c.lat >= 0) !== (l >= 0) && l !== 0 ? `${c.naam} ligt ${c.lat >= 0 ? "boven" : "onder"} de evenaar, dus op ${c.lat >= 0 ? "noorderbreedte (NB)" : "zuiderbreedte (ZB)"}.` : `Zoek de breedtecirkel die het dichtst bij de stip van ${c.naam} ligt.`); }
+      } else {
+        const g = e.target.closest(".br-city"); if (!g) return;
+        const o = GEO.steden.find(x => x.naam === g.dataset.n);
+        if (o === bq.c) brGood(g, `${o.naam} ligt op ${brTxt(o.lat)}.`);
+        else { g.classList.replace("hide", "show"); g.classList.add("wrong");
+          brBad(`Dat is ${o.naam}, op ${brTxt(o.lat)}. ${(o.lat >= 0) !== (bq.c.lat >= 0) ? `Let op: ${bq.c.lat >= 0 ? "NB = boven" : "ZB = onder"} de evenaar!` : "Volg de breedtecirkel naar links of rechts."}`); }
+      }
+    });
+    $$("#br-m button", box).forEach(b => b.addEventListener("click", () => { brMode = b.dataset.m; $$("#br-m button", box).forEach(x => x.setAttribute("aria-pressed", x === b)); brNext(); }));
+    brNext();
 
     // Oriënteren: "X ligt ten ___ van Y"
     box.appendChild(h(`<div class="card sub" style="margin-top:16px"><h3>🗺️ Ligt het ten noorden, zuiden, oosten of westen?</h3>
@@ -1063,37 +1138,62 @@
 
   /* --- 6. Stappenplan --- */
   GAMES.stappen = (box, finish) => {
+    const S = GEO.stappen, N = S.length;
     box.appendChild(h(`<div>
-      <p>🪜 <b>Zet de stappen in de juiste volgorde:</b> klik ze aan van stap 1 tot stap 4.</p>
-      <div class="steps-slots" id="st-slots">${[1, 2, 3, 4].map(n => `<div class="slot"><span class="sn">${n}</span><span class="sv">?</span></div>`).join("")}</div>
+      <p>🪜 <b>Zet de ${N} stappen in de juiste volgorde:</b> klik ze aan van stap 1 tot stap ${N}.</p>
+      <div class="steps-slots" id="st-slots">${S.map((_, n) => `<div class="slot"><span class="sn">${n + 1}</span><span class="sv">?</span></div>`).join("")}</div>
       <div class="row" id="st-pool"></div>
       <div class="feedback" id="st-f" aria-live="polite"></div>
       <div id="st-ex" hidden>
-        <h3 class="sect">🔎 Voorbeeld: ‘Waarom ligt er een grote haven in Antwerpen?’</h3>
-        <p class="muted small">Bij welke stap hoort elk stukje? Klik de juiste stap.</p>
-        <div id="st-match"></div>
+        <h3 class="sect">🔎 Een volledig onderzoek</h3>
+        <p class="muted small">De zinnen van dit onderzoek staan door elkaar. Bij welke stap hoort elke zin? Klik het juiste nummer.</p>
+        <div class="row sort-modes" id="st-cases"></div>
+        <div class="st-legend small">${S.map((s, i) => `<span><b>${i + 1}</b> ${esc(s.naam)}</span>`).join("")}</div>
+        <div id="st-match"></div><div class="feedback" id="st-mf" aria-live="polite"></div>
       </div></div>`));
-    let next = 0;
+    let next = 0, caseDone = false;
     const pool = $("#st-pool", box);
-    shuffle(GEO.stappen.map((s, i) => ({ ...s, i }))).forEach(s => {
+    shuffle(S.map((s, i) => ({ ...s, i }))).forEach(s => {
       const b = document.createElement("button"); b.className = "btn ghost step-btn"; b.textContent = s.naam;
       b.addEventListener("click", () => {
         if (s.i === next) {
           const slot = $$(".slot", box)[next]; slot.classList.add("filled"); $(".sv", slot).innerHTML = `<b>${esc(s.naam)}</b><span class="small muted">${esc(s.uitleg)}</span>`;
           b.remove(); addStars(1, slot); next++;
-          if (next === 4) { $("#st-f", box).innerHTML = `<span class="good">✔ Perfect: vraag stellen → situeren → onderzoeken → besluiten!</span>`; $("#st-ex", box).hidden = false; startMatch(); }
+          if (next === N) { $("#st-f", box).innerHTML = `<span class="good">✔ Perfect! Zien → vragen → vermoeden → verzamelen → verwerken → besluiten → controleren.</span>`; $("#st-ex", box).hidden = false; showCase(0); }
           else $("#st-f", box).textContent = "";
-        } else { bump(b); $("#st-f", box).innerHTML = `<span class="bad">Nog niet.</span> Wat doe je in stap ${next + 1}?`; }
+        } else { bump(b); $("#st-f", box).innerHTML = `<span class="bad">Nog niet.</span> Wat doe je in stap ${next + 1}? ${next === 0 ? "Alles begint met iets wat je ziet." : `Na ‘${esc(S[next - 1].naam.toLowerCase())}’ komt…`}`; }
       });
       pool.appendChild(b);
     });
-    function startMatch() {
-      const mbox = $("#st-match", box); let left = 4;
-      shuffle(GEO.stappen.map((s, i) => ({ ...s, i }))).forEach(s => {
-        const row = h(`<div class="match-row"><p>“${esc(s.vb)}”</p><div class="row">${GEO.stappen.map((x, j) => `<button class="btn ghost small-btn" data-j="${j}">${j + 1}. ${esc(x.naam)}</button>`).join("")}</div></div>`);
+    const cases = $("#st-cases", box);
+    cases.innerHTML = GEO.onderzoeken.map((o, i) => `<button class="btn ghost small-btn" data-i="${i}">${esc(o.titel)}</button>`).join("");
+    $$("button", cases).forEach(b => b.addEventListener("click", () => showCase(+b.dataset.i)));
+    function hintStap(z) {
+      if (z.endsWith("?")) return "Een zin met een vraagteken…";
+      if (z.startsWith("Ik denk") || z.startsWith("Ik vermoed")) return "Een vermoeden vóór het onderzoek…";
+      if (z.startsWith("Mijn hypothese") || z.startsWith("Mijn vermoeden")) return "Hier kijk je terug naar je vermoeden…";
+      return "Tip: zie je iets, zoek je, orden je, of geef je al het antwoord?";
+    }
+    function showCase(ci) {
+      const o = GEO.onderzoeken[ci], mbox = $("#st-match", box); let left = N, errs = 0;
+      $$("button", cases).forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === ci));
+      mbox.innerHTML = ""; $("#st-mf", box).textContent = "";
+      shuffle(o.zinnen.map((z, i) => ({ z, i }))).forEach(({ z, i }) => {
+        const row = h(`<div class="match-row"><p>“${esc(z)}”</p><div class="row st-nums">${S.map((x, j) => `<button class="btn ghost small-btn" data-j="${j}" title="${esc(x.naam)}">${j + 1}</button>`).join("")}</div><div class="small st-why"></div></div>`);
         $$("button", row).forEach(b => b.addEventListener("click", () => {
-          if (+b.dataset.j === s.i) { $$("button", row).forEach(x => x.disabled = true); b.classList.add("right"); row.classList.add("ok"); addStars(1, b); left--; if (!left) { $("#st-f", box).innerHTML = `<span class="good">🏆 Je werkt nu als een echte geograaf!</span>`; finish(b); } }
-          else { bump(b); }
+          const j = +b.dataset.j;
+          if (j === i) {
+            $$("button", row).forEach(x => x.disabled = true); b.classList.add("right"); row.classList.add("ok"); addStars(1, b);
+            $(".st-why", row).innerHTML = `<span class="good">✔ Stap ${i + 1}: ${esc(S[i].naam)}</span>`; left--;
+            if (!left) {
+              $("#st-mf", box).innerHTML = `<span class="good">🏆 Onderzoek opgelost${errs ? ` (${errs} fout${errs > 1 ? "en" : ""})` : " zonder fouten! +3 ⭐"}.</span> Kies hierboven een ander onderzoek om verder te oefenen.`;
+              if (!errs) { addStars(3); confetti(30); }
+              if (!caseDone) { caseDone = true; finish(b); }
+            }
+          } else {
+            errs++; bump(b); b.disabled = true;
+            $(".st-why", row).innerHTML = `<span class="bad">Niet stap ${j + 1} (${esc(S[j].naam.toLowerCase())}).</span> ${esc(hintStap(z))}`;
+          }
         }));
         mbox.appendChild(row);
       });

@@ -195,15 +195,16 @@
   /* --- 2. Lagentaart + relaties --- */
   GAMES.lagen = (box, finish) => {
     const lagen = [
-      ["industrie", "s", "#9ca3af", "Fabrieken en bedrijven.", "🏭"], ["verkeer", "s", "#6b7280", "Wegen, spoorlijnen, kanalen, luchthavens.", "🚗"],
-      ["landbouw", "s", "#eab308", "Akkers en weiden.", "🚜"], ["bewoning", "s", "#f97316", "Huizen, dorpen en steden.", "🏠"],
-      ["klimaat", "f", "#38bdf8", "Temperatuur en neerslag. (De plantengroei, de vegetatie, hangt sterk af van klimaat, bodem en reliëf.)", "🌦️"],
-      ["water", "f", "#2563eb", "Rivieren, beken, meren, zee.", "💧"], ["reliëf", "f", "#65a30d", "Hoogteverschillen: heuvels, dalen, vlaktes.", "⛰️"], ["bodem", "f", "#92400e", "Zand, leem, klei…", "🟫"]
+      ["industrie", "s", "#9ca3af", "Fabrieken en bedrijven.", "🏭"], ["landbouw", "s", "#eab308", "Akkers en weiden.", "🚜"],
+      ["infrastructuur", "s", "#6b7280", "Wegen, spoorwegen, kanalen, bruggen, havens, leidingen: alles wat plaatsen verbindt.", "🛣️"], ["bebouwing", "s", "#f97316", "Huizen en andere gebouwen: dorpen en steden.", "🏠"],
+      ["vegetatie", "f", "#16a34a", "De plantengroei: bossen, grasland, heide. Ze hangt sterk af van bodem en reliëf.", "🌳"],
+      ["reliëf", "f", "#65a30d", "Hoogteverschillen: heuvels, dalen, vlaktes.", "⛰️"], ["bodem", "f", "#92400e", "De bovenste laag waarin planten wortelen: zand, leem, klei…", "🟫"],
+      ["ondergrond", "f", "#57534e", "Het gesteente onder de bodem: zand, klei, krijt, leisteen…", "🪨"]
     ];
     box.appendChild(h(`<div class="lagen-wrap">
       <div><p>🍰 <b>De landschapstaart:</b> tik op elke laag.</p>
         <div class="cake" id="cake">${lagen.map(([n, t, c, , e]) => `<button class="slab ${t}" style="--c:${c}" data-n="${n}">${e} ${n}</button>`).join("")}</div>
-        <div class="cake-legend"><span class="sw s"></span> sociaal-geografisch (mens) <span class="sw f"></span> fysisch-geografisch (natuur)</div>
+        <div class="cake-legend"><span class="sw s"></span> landgebruik door de mens <span class="sw f"></span> fysische laag (natuur)</div>
       </div>
       <div class="cake-info card" id="cake-info"><b>Tik op een laag</b> om te zien wat erin zit.<br><br>↕ <b>Verticale relatie</b> = verband tussen lagen <i>op dezelfde plaats</i>.<br>↔ <b>Horizontale relatie</b> = uitwisseling <i>tussen plaatsen</i>.</div>
     </div>`));
@@ -211,7 +212,7 @@
     $$(".slab", box).forEach(b => b.addEventListener("click", () => {
       const l = lagen.find(x => x[0] === b.dataset.n); opened.add(l[0]);
       $$(".slab", box).forEach(x => x.classList.toggle("on", x === b));
-      $("#cake-info", box).innerHTML = `<div class="hand" style="font-size:1.8rem;color:${l[2]}">${l[4]} ${esc(l[0])}</div><span class="tag">${l[1] === "f" ? "fysisch-geografisch" : "sociaal-geografisch"}</span><p style="margin-top:8px">${esc(l[3])}</p><p class="muted small">${opened.size}/8 lagen bekeken</p>`;
+      $("#cake-info", box).innerHTML = `<div class="hand" style="font-size:1.8rem;color:${l[2]}">${l[4]} ${esc(l[0])}</div><span class="tag">${l[1] === "f" ? "fysische laag" : "landgebruik door de mens"}</span><p style="margin-top:8px">${esc(l[3])}</p><p class="muted small">${opened.size}/8 lagen bekeken</p>`;
     }));
     box.appendChild(h(`<p style="margin-top:18px">🧩 <b>Opdracht:</b> sorteer de voorbeelden. Is het een verticale of een horizontale relatie?</p>`));
     const sb = document.createElement("div"); box.appendChild(sb);
@@ -220,12 +221,18 @@
 
   /* --- 3. Soorten landschappen --- */
   GAMES.soorten = (box, finish) => {
-    const kaarten = [["natuurlandschap", "🏔️🌲🦌🌲", "#dcfce7"], ["landelijk", "🌾🚜🐄🏡", "#fef9c3"], ["stedelijk", "🏢🏬🚋🏥", "#e0e7ff"], ["industrieel", "🏭🏗️🚢🚛", "#e5e7eb"]];
-    box.appendChild(h(`<div><p>🖼️ Tik op een kaart om het soort landschap te bekijken.</p><div class="scapes">${kaarten.map(([k, e, c]) => `<button class="scape" style="--bg:${c}" data-k="${k}"><span class="se">${e}</span><b>${esc(B[k].titel)}</b><span class="small muted">${esc(B[k].def)}</span></button>`).join("")}</div>
-      <p style="margin-top:18px">🧩 <b>Opdracht:</b> welk soort landschap is dit?</p></div>`));
+    const kaarten = [["natuurlandschap", "🏔️🌲🦌🌲", "#dcfce7"], ["cultuurlandschap", "🏘️🛣️🌾", "#fde68a"], ["landelijk", "🌾🚜🐄🏡", "#fef9c3"], ["stedelijk", "🏢🏬🚋🏥", "#e0e7ff"], ["industrieel", "🏭🏗️🚢🚛", "#e5e7eb"]];
+    const card = ([k, e, c]) => `<button class="scape" style="--bg:${c}" data-k="${k}"><span class="se">${e}</span><b>${esc(B[k].titel)}</b><span class="small muted">${esc(B[k].def)}</span></button>`;
+    box.appendChild(h(`<div><p>🖼️ Tik op een kaart om het soort landschap te bekijken.</p>
+      <div class="scape-tree"><div class="scape-col">${card(kaarten[0])}</div>
+        <div class="scape-col cult">${card(kaarten[1])}<div class="scape-sub">${kaarten.slice(2).map(card).join("")}</div></div></div>
+      <p style="margin-top:18px">🧩 <b>Opdracht 1:</b> natuur- of cultuurlandschap?</p><div id="sort-nc"></div>
+      <p style="margin-top:18px">🧩 <b>Opdracht 2:</b> welk soort landschap is dit?</p></div>`));
+    let ncDone = false, sDone = false;
+    mountSort($("#sort-nc", box), ["natcult"], el => { ncDone = true; if (sDone) finish(el); }, 8);
     $$(".scape", box).forEach(b => b.addEventListener("click", () => openDetail(b.dataset.k, kaarten.map(x => x[0]))));
     const sb = document.createElement("div"); box.appendChild(sb);
-    mountSort(sb, ["soorten"], el => finish(el), 8);
+    mountSort(sb, ["soorten"], el => { sDone = true; if (ncDone) finish(el); }, 8);
   };
 
   /* --- 4. Kompas + wereldgradennet --- */

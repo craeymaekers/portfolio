@@ -40,6 +40,7 @@ GEO.bronnen = {
     url: "https://www.plantyn.com",
     land: "BE"
   },
+  ne: { naam: "Natural Earth: vrije kaartgegevens (publiek domein), gebruikt voor de kaarten van de wereld en België", url: "https://www.naturalearthdata.com", land: "INT" },
   decreet: {
     naam: "Vlaamse overheid: decreet onderwijsdoelen eerste graad secundair onderwijs (eindtermen)",
     url: "https://themis.vlaanderen.be/files/1c4821b0-d653-11e9-99f3-0242ac1b0003/download",
@@ -62,11 +63,24 @@ GEO.onderwerpen = [
   { id: "kaart", nr: 6, emoji: "🗺️", titel: "Kaart en schaal", kort: "Kaartonderdelen, breukschaal en lijnschaal",
     begrippen: ["titel", "legende", "schaal", "orientatie", "hoogtelijnen", "breukschaal", "lijnschaal", "groteschaal"], spel: "kaart" },
   { id: "stappen", nr: 7, emoji: "🪜", titel: "Het aardrijkskundig stappenplan", kort: "Vraag stellen, situeren, onderzoeken, besluiten",
-    begrippen: ["stappenplan", "stap1", "stap2", "stap3", "stap4"], spel: "stappen" }
+    begrippen: ["stappenplan", "stap1", "stap2", "stap3", "stap4"], spel: "stappen" },
+  { id: "wereld", nr: 8, emoji: "🌍", titel: "De wereld in delen", kort: "Continenten, werelddelen en oceanen",
+    begrippen: ["continent", "werelddeel", "contverschil", "oceaan"], spel: "wereld" },
+  { id: "belgie", nr: 9, emoji: "🇧🇪", titel: "België in delen", kort: "Gewesten, provincies, provinciehoofdsteden en rivieren",
+    begrippen: ["gewest", "provincie", "provhoofdstad", "schelde", "maas"], spel: "belgie" }
 ];
 
 /* ---------- Begrippen ---------- */
 GEO.begrippen = {
+  continent: { titel: "Continent", def: "Een continent is een groot, aaneengesloten deel van het aardoppervlak (land).", uitleg: "De continenten zijn Eurazië, Afrika, Amerika, Australië en Antarctica. Afrika hangt bij Suez en Noord- en Zuid-Amerika hangen bij Panama maar met een smalle strook aan elkaar vast. Daarom tellen sommige boeken ze apart.", vb: ["Eurazië = Europa + Azië samen", "Amerika = Noord- + Zuid-Amerika"], tip: "Continent = land dat aan elkaar HANGT (zoals ‘continu’).", bron: ["les"] },
+  werelddeel: { titel: "Werelddeel", def: "Een werelddeel is een politieke, culturele en historische onderverdeling van de wereld.", uitleg: "Er zijn 7 werelddelen: Europa, Azië, Afrika, Noord-Amerika, Zuid-Amerika, Oceanië en Antarctica. Europa en Azië liggen op hetzelfde continent. De grens tussen beide is een afspraak: het Oeralgebergte, de Oeralrivier, de Kaspische Zee, de Kaukasus en de Bosporus.", vb: ["Europa en Azië: 2 werelddelen, 1 continent", "Oceanië = Australië + Nieuw-Zeeland + de eilanden in de Stille Oceaan"], tip: "Werelddeel = door MENSEN afgesproken.", bron: ["les"] },
+  contverschil: { titel: "Continent of werelddeel?", def: "Een continent bepaal je met de natuur (aaneengesloten land), een werelddeel met politiek, cultuur en geschiedenis.", uitleg: "Daarom is Eurazië één continent maar zijn Europa en Azië twee werelddelen. Australië is een continent, Oceanië een werelddeel (met ook Nieuw-Zeeland en vele eilanden).", vb: ["continent: Eurazië", "werelddelen: Europa en Azië"], tip: "Continent = NATUUR, werelddeel = MENS.", bron: ["les"] },
+  oceaan: { titel: "Oceanen", def: "Een oceaan is een zeer grote watermassa tussen de continenten. Er zijn 5 oceanen: de Stille Oceaan, de Atlantische Oceaan, de Indische Oceaan, de Noordelijke IJszee en de Zuidelijke Oceaan.", uitleg: "De Stille Oceaan is de grootste, tussen Azië/Australië en Amerika. De Atlantische Oceaan ligt tussen Europa/Afrika en Amerika. De Indische Oceaan ligt tussen Afrika, Azië en Australië. De Noordelijke IJszee ligt rond de Noordpool, de Zuidelijke Oceaan rond Antarctica.", vb: ["België ligt aan de Noordzee, een deel van de Atlantische Oceaan"], tip: "Van groot naar klein: Stille, Atlantische, Indische, Zuidelijke, IJszee.", bron: ["les"] },
+  gewest: { titel: "Gewesten", def: "België is verdeeld in 3 gewesten: het Vlaams Gewest, het Waals Gewest en het Brussels Hoofdstedelijk Gewest.", uitleg: "Een gewest regelt zaken die met het grondgebied te maken hebben, zoals wegen, ruimtelijke ordening en milieu. Het Vlaams Gewest heeft 5 provincies, het Waals Gewest ook. Het Brussels Hoofdstedelijk Gewest heeft geen provincies. Brussel is de hoofdstad van België en van Vlaanderen; Namen is de hoofdstad van Wallonië.", vb: ["Vlaams Gewest (noorden)", "Waals Gewest (zuiden)", "Brussels Hoofdstedelijk Gewest (19 gemeenten)"], tip: "3 gewesten, 10 provincies, 1 Brussel zonder provincie.", bron: ["les"] },
+  provincie: { titel: "Provincies", def: "België telt 10 provincies: 5 in het Vlaams Gewest en 5 in het Waals Gewest.", uitleg: "Vlaanderen: West-Vlaanderen, Oost-Vlaanderen, Antwerpen, Limburg en Vlaams-Brabant. Wallonië: Henegouwen, Waals-Brabant, Namen, Luik en Luxemburg. Brussel hoort bij geen enkele provincie.", vb: ["Limburg ligt in het oosten van Vlaanderen", "Luxemburg is de grootste provincie"], tip: "Let op: de provincie Luxemburg is niet hetzelfde als het land Luxemburg!", bron: ["les"] },
+  provhoofdstad: { titel: "Provinciehoofdsteden", def: "Elke provincie heeft een hoofdstad waar het provinciebestuur zit.", uitleg: "West-Vlaanderen → Brugge · Oost-Vlaanderen → Gent · Antwerpen → Antwerpen · Limburg → Hasselt · Vlaams-Brabant → Leuven · Waals-Brabant → Waver · Henegouwen → Bergen · Namen → Namen · Luik → Luik · Luxemburg → Aarlen.", vb: ["Waver (Fr. Wavre)", "Bergen (Fr. Mons)", "Aarlen (Fr. Arlon)"], tip: "Antwerpen, Namen en Luik: provincie en hoofdstad hebben dezelfde naam.", bron: ["les"] },
+  schelde: { titel: "Schelde en Leie", def: "De Schelde ontspringt in Frankrijk en stroomt via Doornik, Oudenaarde, Gent en Antwerpen naar de Noordzee. De Leie is een zijrivier die in Gent in de Schelde uitmondt.", uitleg: "Ook de Leie komt uit Frankrijk. Ze stroomt langs Kortrijk en Deinze naar Gent. Via de Westerschelde (in Nederland) kunnen zeeschepen de haven van Antwerpen bereiken.", vb: ["Gent: samenvloeiing van Leie en Schelde", "Antwerpen ligt aan de Schelde"], tip: "Leie + Schelde = Gent.", bron: ["les"] },
+  maas: { titel: "Maas en Samber", def: "De Maas ontspringt in Frankrijk en stroomt via Dinant, Namen en Luik naar Nederland. De Samber is een zijrivier die in Namen in de Maas uitmondt.", uitleg: "Ook de Samber komt uit Frankrijk. Ze stroomt langs Charleroi naar Namen. Na Luik vormt de Maas een stuk van de grens tussen Limburg en Nederland.", vb: ["Namen: samenvloeiing van Samber en Maas", "Luik ligt aan de Maas"], tip: "Samber + Maas = Namen.", bron: ["les"] },
   landschap: { titel: "Landschap", def: "Een landschap is het zichtbare deel van het aardoppervlak.", uitleg: "Alles wat je ziet als je buiten rondkijkt: heuvels, rivieren, bossen, maar ook huizen, wegen en fabrieken.", vb: ["het uitzicht vanaf een heuvel", "een foto van je straat"], tip: "Landschap = wat je ZIET.", bron: ["les", "kovlp"] },
   natuurlijk: { titel: "Natuurlijke elementen", def: "Natuurlijke elementen zijn delen van het landschap die niet door de mens gemaakt zijn: reliëf, water, bodem en vegetatie.", uitleg: "Reliëf = de hoogteverschillen (heuvels, dalen). Vegetatie = de planten (bos, gras, heide).", vb: ["een heuvel", "een rivier", "een bos", "zandgrond"], tip: "Reliëf, Water, Bodem, Vegetatie: ‘Rode Wolven Bijten Vaak’.", bron: ["les", "kovlpd"] },
   menselijk: { titel: "Menselijke elementen", def: "Menselijke elementen zijn delen van het landschap die door de mens gemaakt of veranderd zijn: gebouwen, wegen, landbouw en industrie.", uitleg: "Een akker is ook menselijk, want de boer heeft het land omgeploegd en ingezaaid!", vb: ["huizen", "een autosnelweg", "een maïsveld", "een fabriek"], tip: "Heeft een mens het gemaakt of aangelegd? Dan is het menselijk.", bron: ["les"] },
@@ -350,3 +364,25 @@ GEO.hulp = [
   { s: "Je plant thuis een treinreis naar Amsterdam en wilt de overstappen weten.", a: "r", w: "Vooraf je reis en overstappen plannen = routeplanner." },
   { s: "Je bent aan het mountainbiken en wilt op elk moment zien waar je precies bent op de route.", a: "g", w: "De gps toont via satellieten op elk moment je positie." }
 ];
+
+/* ---------- De wereld in delen (x = (lengte + 180) × 2, y = (84 − breedte) × 2) ---------- */
+GEO.wereldDelen = {
+  cont: [["ea", "Eurazië", 90, 52], ["af", "Afrika", 20, 5], ["am", "Amerika", -100, 42], ["au", "Australië", 134, -25], ["an", "Antarctica", 20, -76]],
+  wd: [["eu", "Europa", 18, 52], ["az", "Azië", 95, 48], ["af", "Afrika", 20, 5], ["na", "Noord-Amerika", -100, 45], ["za", "Zuid-Amerika", -60, -12], ["oc", "Oceanië", 140, -25], ["an", "Antarctica", 20, -76]],
+  oce: [["st", "Stille Oceaan", -140, 5], ["at", "Atlantische Oceaan", -38, 22], ["in", "Indische Oceaan", 78, -25], ["ij", "Noordelijke IJszee", 10, 76], ["zo", "Zuidelijke Oceaan", -120, -66]]
+};
+/* ---------- België in delen ---------- */
+GEO.provincies = [
+  { k: "wvl", n: "West-Vlaanderen", hst: "Brugge", g: "vl", lbl: [2.95, 51.0] },
+  { k: "ovl", n: "Oost-Vlaanderen", hst: "Gent", g: "vl", lbl: [3.85, 50.97] },
+  { k: "ant", n: "Antwerpen", hst: "Antwerpen", g: "vl", lbl: [4.75, 51.25] },
+  { k: "lim", n: "Limburg", hst: "Hasselt", g: "vl", lbl: [5.45, 51.05] },
+  { k: "vbr", n: "Vlaams-Brabant", hst: "Leuven", g: "vl", lbl: [4.85, 50.95] },
+  { k: "wbr", n: "Waals-Brabant", hst: "Waver", g: "wa", lbl: [4.6, 50.63] },
+  { k: "hen", n: "Henegouwen", hst: "Bergen", g: "wa", lbl: [3.85, 50.33] },
+  { k: "nam", n: "Namen", hst: "Namen", g: "wa", lbl: [4.85, 50.2] },
+  { k: "lui", n: "Luik", hst: "Luik", g: "wa", lbl: [5.85, 50.42] },
+  { k: "lux", n: "Luxemburg", hst: "Aarlen", g: "wa", lbl: [5.45, 49.95] }
+];
+GEO.gewesten = [["vl", "Vlaams Gewest", 4.0, 51.15], ["wa", "Waals Gewest", 4.9, 50.3], ["br", "Brussels Hoofdstedelijk Gewest", 4.37, 50.82]];
+GEO.rivieren = [["schelde", "Schelde", "stroomt via Gent en Antwerpen naar de Noordzee", 4.2, 51.2], ["leie", "Leie", "mondt in Gent uit in de Schelde", 3.2, 50.88], ["maas", "Maas", "stroomt via Namen en Luik naar Nederland", 5.62, 50.85], ["samber", "Samber", "mondt in Namen uit in de Maas", 4.3, 50.38]];

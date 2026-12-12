@@ -933,6 +933,134 @@
     mountSort(sb, ["symbolen"], el => { sortDone = true; check(el); }, 9);
   };
 
+  /* --- 8 & 9. Kaartspel: tik op de kaart --- */
+  // o: { svgId, w, h, draw(svg), modes: [{ id, naam, items: [[k, naam, x, y]], need, attr, vraag(it), wrong(el) }], explore(el) }
+  function mapGame(box, finish, o) {
+    box.appendChild(h(`<div class="card sub mg"><div class="row sort-modes mg-modes"></div>
+      <div class="ask mg-q" aria-live="polite"></div>
+      <div class="mg-wrap"><svg id="${o.svgId}" class="mg-svg" viewBox="0 0 ${o.w} ${o.h}" role="img" aria-label="Stomme kaart"></svg></div>
+      <div class="feedback mg-f" aria-live="polite"></div><div class="mg-prog small"></div></div>`));
+    const svg = $(".mg-svg", box), q = $(".mg-q", box), fb = $(".mg-f", box);
+    o.draw(svg);
+    const lbls = sv("g", { class: "mg-lbls" }, svg);
+    const st = {}; o.modes.forEach(m => st[m.id] = { ok: new Set(), deck: [] });
+    let mode = null, cur = null, lock = false, allDone = false;
+    const modeBtns = [{ id: "ver", naam: "🔍 Verkennen" }, ...o.modes];
+    $(".mg-modes", box).innerHTML = modeBtns.map(m => `<button class="btn ghost small-btn" data-m="${m.id}">${m.naam}</button>`).join("");
+    $$(".mg-modes button", box).forEach(b => b.addEventListener("click", () => setMode(b.dataset.m)));
+    function prog() {
+      $(".mg-prog", box).innerHTML = o.modes.map(m => `<span class="mg-pill${st[m.id].ok.size >= m.need ? " done" : ""}">${m.naam}: <b>${Math.min(st[m.id].ok.size, m.need)}</b>/${m.need}</span>`).join(" ");
+    }
+    function label(x, y, t, cls = "") { const e = sv("text", { x, y, class: "mg-l " + cls, "text-anchor": "middle" }, lbls); e.textContent = t; return e; }
+    function setMode(id) {
+      mode = id; svg.setAttribute("class", "mg-svg m-" + id);
+      $$(".mg-modes button", box).forEach(b => b.setAttribute("aria-pressed", b.dataset.m === id));
+      lbls.innerHTML = ""; $$(".found", svg).forEach(e => e.classList.remove("found")); fb.textContent = "";
+      if (id === "ver") { cur = null; q.innerHTML = "🔍 <b>Verkennen:</b> tik op de kaart om de namen te leren. Kies daarna een oefening hierboven."; return; }
+      st[id].deck = []; next();
+    }
+    function next() {
+      const m = o.modes.find(x => x.id === mode), s = st[mode];
+      if (!s.deck.length) { s.deck = shuffle(m.items); lbls.innerHTML = ""; $$(".found", svg).forEach(e => e.classList.remove("found")); }
+      cur = s.deck.pop(); lock = false;
+      q.innerHTML = m.vraag(cur); fb.textContent = "";
+    }
+    svg.addEventListener("click", e => {
+      const el = e.target.closest("[data-hit]"); if (!el) return;
+      if (mode === "ver") { fb.innerHTML = o.explore(el); el.classList.add("pulse"); setTimeout(() => el.classList.remove("pulse"), 500); return; }
+      if (lock || !cur) return;
+      const m = o.modes.find(x => x.id === mode), k = el.dataset[m.attr];
+      if (!k) { fb.innerHTML = `<span class="bad">✘</span> ${m.miss}`; return; }
+      if (k === cur[0]) {
+        lock = true; const s = st[mode], first = !s.ok.has(k); s.ok.add(k);
+        $$(`[data-${m.attr}="${k}"]`, svg).forEach(x => x.classList.add("found"));
+        label(cur[2], cur[3], cur[1]);
+        addStars(1, el.getBoundingClientRect ? el : svg);
+        fb.innerHTML = `<span class="good">✔ Juist!</span> ${m.uitleg ? m.uitleg(cur) : ""}`;
+        prog();
+        if (first && s.ok.size === m.need) { confetti(20); fb.innerHTML += ` <b>Alle ${m.need} gevonden!</b>`; }
+        if (!allDone && o.modes.every(x => st[x.id].ok.size >= x.need)) { allDone = true; finish(el); }
+        setTimeout(next, 1300);
+      } else {
+        bump(q); el.classList.add("miss"); setTimeout(() => el.classList.remove("miss"), 600);
+        fb.innerHTML = `<span class="bad">✘ Nee,</span> ${m.wrong(el, k)} Probeer opnieuw!`;
+      }
+    });
+    prog(); setMode(o.modes[0].id);
+  }
+
+  GAMES.wereld = (box, finish) => {
+    const W = window.KAARTEN.wereld, D = GEO.wereldDelen;
+    const P = (lon, lat) => [(lon + 180) * 2, (84 - lat) * 2];
+    const it = a => a.map(([k, n, lon, lat]) => [k, n, ...P(lon, lat)]);
+    const nm = (arr, k) => (arr.find(x => x[0] === k) || [, "?"])[1];
+    box.appendChild(h(`<p class="muted small">Leer eerst met <b>🔍 Verkennen</b>. Zoek daarna alle continenten, werelddelen en oceanen op de stomme kaart. Alles gevonden = ✔</p>`));
+    mapGame(box, finish, {
+      svgId: "wmap", w: W.w, h: W.h,
+      draw(svg) {
+        sv("rect", { x: 0, y: 0, width: W.w, height: W.h, class: "sea", "data-hit": 1, "data-o": "st" }, svg);
+        for (const k in W.oceans) sv("path", { d: W.oceans[k], class: "sea", "data-hit": 1, "data-o": k }, svg);
+        W.lakes.forEach(d => sv("path", { d, class: "lake", "data-hit": 1, "data-lake": 1 }, svg));
+        W.land.forEach(l => { const a = { d: l.d, class: "land w-" + l.w + " c-" + (l.c || "x"), "data-hit": 1, "data-w": l.w }; if (l.c) a["data-c"] = l.c; sv("path", a, svg); });
+      },
+      explore(el) {
+        const d = el.dataset;
+        if (d.o) return `🌊 <b>${nm(D.oce, d.o)}</b>`;
+        if (d.lake) return `🏞️ <b>Kaspische Zee / Aralmeer</b>: grote meren, geen oceaan.`;
+        return `Continent: <b>${d.c ? nm(D.cont, d.c) : "geen (eilanden van Oceanië)"}</b> · Werelddeel: <b>${nm(D.wd, d.w)}</b>`;
+      },
+      modes: [
+        { id: "cont", naam: "🌍 Continenten", items: it(D.cont), need: D.cont.length, attr: "c", miss: "Dat hoort bij geen continent. Tik op een groot stuk land.",
+          vraag: c => `Tik op het continent <b>${c[1]}</b>.`, wrong: (el, k) => `dat is <b>${nm(D.cont, k)}</b>.` },
+        { id: "wd", naam: "🗺️ Werelddelen", items: it(D.wd), need: D.wd.length, attr: "w", miss: "Tik op het land, niet op het water.",
+          vraag: c => `Tik op het werelddeel <b>${c[1]}</b>.`, wrong: (el, k) => `dat is <b>${nm(D.wd, k)}</b>.` },
+        { id: "oce", naam: "🌊 Oceanen", items: it(D.oce), need: D.oce.length, attr: "o", miss: "Dat is land (of een meer). Tik op het water.",
+          vraag: c => `Tik op de <b>${c[1]}</b>.`, wrong: (el, k) => `dat is de <b>${nm(D.oce, k)}</b>.` }
+      ]
+    });
+  };
+
+  GAMES.belgie = (box, finish) => {
+    const B = window.KAARTEN.belgie, PR = GEO.provincies, co = Math.cos(50.5 * Math.PI / 180);
+    const P = (lon, lat) => [(lon - 2.45) * 230 * co + 10, (51.58 - lat) * 230 + 10];
+    const prov = k => PR.find(p => p.k === k), gew = k => GEO.gewesten.find(g => g[0] === k);
+    const stadVan = s => PR.find(p => p.hst === s);
+    box.appendChild(h(`<p class="muted small">Leer eerst met <b>🔍 Verkennen</b>. Zoek daarna alle provincies, hoofdsteden, gewesten en rivieren. Alles gevonden = ✔</p>`));
+    mapGame(box, finish, {
+      svgId: "bmap", w: B.w, h: B.h,
+      draw(svg) {
+        sv("rect", { x: 0, y: 0, width: B.w, height: B.h, class: "bg" }, svg);
+        [...PR, { k: "bru", g: "br" }].forEach(p => sv("path", { d: B.prov[p.k], class: "prov g-" + p.g, "data-hit": 1, "data-p": p.k === "bru" ? "" : p.k, "data-g": p.g, "data-bru": p.k === "bru" ? 1 : "" }, svg));
+        GEO.rivieren.forEach(([k]) => {
+          sv("path", { d: B.riv[k], class: "riv", "data-r": k }, svg);
+          sv("path", { d: B.riv[k], class: "riv-hit", "data-hit": 1, "data-r": k }, svg);
+        });
+        for (const s in B.stad) {
+          const [x, y] = B.stad[s], p = stadVan(s);
+          const g = sv("g", { class: "stad" + (s === "Brussel" ? " bxl" : ""), "data-hit": 1, "data-s": p ? p.k : "", "data-naam": s }, svg);
+          sv("circle", { cx: x, cy: y, r: 13, class: "stad-hit" }, g); sv("circle", { cx: x, cy: y, r: 6, class: "stad-dot" }, g);
+        }
+      },
+      explore(el) {
+        const d = el.dataset;
+        if (d.r) { const r = GEO.rivieren.find(x => x[0] === d.r); return `🌊 <b>${r[1]}</b>: ${r[2]}.`; }
+        if (d.naam) { const p = stadVan(d.naam); return p ? `📍 <b>${d.naam}</b>: hoofdstad van de provincie ${p.n} (${gew(p.g)[1]}).` : `📍 <b>Brussel</b>: hoofdstad van België (en van Vlaanderen), in het Brussels Hoofdstedelijk Gewest. Geen provinciehoofdstad.`; }
+        if (d.bru) return `🏙️ <b>Brussels Hoofdstedelijk Gewest</b>: geen provincie.`;
+        const p = prov(d.p); return `🗺️ Provincie <b>${p.n}</b> · hoofdstad <b>${p.hst}</b> · ${gew(p.g)[1]}`;
+      },
+      modes: [
+        { id: "prov", naam: "🗺️ Provincies", items: PR.map(p => [p.k, p.n, ...P(...p.lbl)]), need: 10, attr: "p", miss: "Dat is het Brussels Hoofdstedelijk Gewest: dat is geen provincie!",
+          vraag: c => `Tik op de provincie <b>${c[1]}</b>.`, wrong: (el, k) => `dat is <b>${prov(k).n}</b>.`, uitleg: c => `Hoofdstad: ${prov(c[0]).hst}.` },
+        { id: "hst", naam: "📍 Hoofdsteden", items: PR.map(p => [p.k, p.hst, B.stad[p.hst][0], B.stad[p.hst][1] - 11]), need: 10, attr: "s", miss: "Dat is Brussel: de hoofdstad van België, maar geen provinciehoofdstad.",
+          vraag: c => `Tik op de hoofdstad van de provincie <b>${prov(c[0]).n}</b>.`, wrong: (el, k) => `dat is <b>${prov(k).hst}</b>, de hoofdstad van ${prov(k).n}.`, uitleg: c => `${c[1]} is de hoofdstad van ${prov(c[0]).n}.` },
+        { id: "gew", naam: "🏛️ Gewesten", items: GEO.gewesten.map(([k, n, lon, lat]) => [k, n, ...P(lon, lat)]), need: 3, attr: "g", miss: "",
+          vraag: c => `Tik op het <b>${c[1]}</b>.`, wrong: (el, k) => `dat hoort bij het <b>${gew(k)[1]}</b>.` },
+        { id: "riv", naam: "🌊 Rivieren", items: GEO.rivieren.map(([k, n, , lon, lat]) => [k, n, ...P(lon, lat)]), need: 4, attr: "r", miss: "Tik precies op een blauwe rivier.",
+          vraag: c => `Tik op de <b>${c[1]}</b>.`, wrong: (el, k) => `dat is de <b>${GEO.rivieren.find(x => x[0] === k)[1]}</b>.`, uitleg: c => `De ${c[1]} ${GEO.rivieren.find(x => x[0] === c[0])[2]}.` }
+      ]
+    });
+  };
+
   /* --- 6. Stappenplan --- */
   GAMES.stappen = (box, finish) => {
     box.appendChild(h(`<div>

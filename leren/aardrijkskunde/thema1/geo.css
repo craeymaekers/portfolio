@@ -253,3 +253,44 @@
 .hm-s { min-height: 4.2em; font-size: 1.05rem; }
 .hm-a .answer { text-align: left; }
 [hidden] { display: none !important; }
+
+/* Kaartspel (wereld & België) */
+.mg-wrap { border: 2px solid #23324a; border-radius: 12px; overflow: hidden; background: #fff; }
+.mg-svg { width: 100%; display: block; font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+.mg-svg [data-hit] { cursor: pointer; }
+.mg-prog { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.mg-pill { padding: 3px 10px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; }
+.mg-pill.done { background: var(--green-soft); border-color: var(--green); }
+.mg-l { font: 800 12px var(--sans); fill: #111827; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; pointer-events: none; }
+#wmap .mg-l { font-size: 11px; }
+.miss { animation: shake .35s; }
+.mg-svg .miss { fill: var(--red) !important; stroke: var(--red) !important; }
+.pulse { opacity: .6; }
+/* wereld */
+#wmap .sea { fill: #bfdbfe; }
+#wmap .lake { fill: #a5c8f0; stroke: #64748b; stroke-width: .4; }
+#wmap .land { fill: #e7e5e4; stroke: #a8a29e; stroke-width: .35; }
+#wmap.m-oce .sea:hover { fill: #93c5fd; }
+#wmap .sea.found { fill: #86efac; }
+#wmap.m-cont .c-ea { fill: #fca5a5; } #wmap.m-cont .c-af { fill: #fde68a; } #wmap.m-cont .c-am { fill: #a7f3d0; } #wmap.m-cont .c-au { fill: #f9a8d4; } #wmap.m-cont .c-an { fill: #f8fafc; }
+#wmap.m-wd .w-eu, #wmap.m-ver .w-eu { fill: #fca5a5; } #wmap.m-wd .w-az, #wmap.m-ver .w-az { fill: #fdba74; } #wmap.m-wd .w-af, #wmap.m-ver .w-af { fill: #fde68a; }
+#wmap.m-wd .w-na, #wmap.m-ver .w-na { fill: #a7f3d0; } #wmap.m-wd .w-za, #wmap.m-ver .w-za { fill: #93c5fd; } #wmap.m-wd .w-oc, #wmap.m-ver .w-oc { fill: #f9a8d4; } #wmap.m-wd .w-an, #wmap.m-ver .w-an { fill: #f8fafc; }
+#wmap .land.found { fill: #22c55e !important; }
+/* België */
+#bmap .bg { fill: #f8fafc; }
+#bmap .prov { fill: #fef3c7; stroke: #57534e; stroke-width: 1.2; }
+#bmap .prov:hover { fill: #fde68a; }
+#bmap.m-ver .g-vl { fill: #fde68a; } #bmap.m-ver .g-wa { fill: #fecaca; } #bmap.m-ver .g-br { fill: #c7d2fe; }
+#bmap .prov.found { fill: #86efac; }
+#bmap .riv { fill: none; stroke: #2563eb; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#bmap .riv-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: none; }
+#bmap.m-riv .riv-hit, #bmap.m-ver .riv-hit { pointer-events: stroke; }
+#bmap.m-riv .riv { stroke-width: 4.5; }
+#bmap .riv.found { stroke: #16a34a; stroke-width: 5; }
+#bmap .stad { display: none; }
+#bmap.m-hst .stad, #bmap.m-ver .stad { display: inline; }
+#bmap .stad-hit { fill: transparent; }
+#bmap .stad-dot { fill: #23324a; stroke: #fff; stroke-width: 2; }
+#bmap .stad.bxl .stad-dot { fill: #7c3aed; }
+#bmap .stad.found .stad-dot { fill: #16a34a; }
+#bmap.m-hst .prov { pointer-events: none; }

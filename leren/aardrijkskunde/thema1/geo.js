@@ -247,8 +247,8 @@
         <div class="ask" id="grid-q"></div><div class="answers grid-ans" id="grid-a"></div><p class="small muted">Juist: <b id="grid-n">0</b>/5</p></div>
     </div>`));
     let roseOk = 0, gridOk = 0, roseDone = false, gridDone = false;
-    let oriDoneRef = () => false;
-    const check = el => { if (roseDone && gridDone && oriDoneRef()) finish(el); };
+    let oriDoneRef = () => false, extraDoneRef = () => false;
+    const check = el => { if (roseDone && gridDone && oriDoneRef() && extraDoneRef()) finish(el); };
 
     // Windroos
     const rose = $("#rose", box);
@@ -404,6 +404,214 @@
     }));
     $$("#or-m button", box).forEach(b => b.addEventListener("click", () => { orMode = b.dataset.m; $$("#or-m button", box).forEach(x => x.setAttribute("aria-pressed", x === b)); nextOri(); }));
     nextOri();
+
+    /* ---- Manieren van oriënteren ---- */
+    const mp = { kaart: false, zon: false, uur: false, hulp: false };
+    extraDoneRef = () => mp.kaart && mp.zon && mp.uur && mp.hulp;
+    const W4 = ["noorden", "oosten", "zuiden", "westen"];
+    const W8 = ["noorden", "noordoosten", "oosten", "zuidoosten", "zuiden", "zuidwesten", "westen", "noordwesten"];
+    const md = a => ((a % 360) + 360) % 360;
+    const svgPt = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+    box.appendChild(h(`<div class="mo-head"><h3>🧭 Manieren van oriënteren</h3><p class="muted small">Met een <b>kaart</b> (+ kompas of herkenbare landschapselementen), met de <b>zon</b> of met een <b>uurwerk</b>. En welk <b>hulpmiddel</b> kies je om de weg te vinden?</p></div>`));
+    box.appendChild(h(`<div class="two mo-two">
+      <div class="card sub"><h3>🗺️ Kaart oriënteren</h3><p class="muted small">Draai de kaart tot ze juist ligt. Druk dan op <b>Klaar</b>. 5 juist = ✔</p>
+        <div class="ask" id="ok-q"></div>
+        <div class="ok-wrap"><svg id="ok-svg" viewBox="0 0 320 320" aria-label="Kaart om te draaien"></svg><div id="ok-side"></div></div>
+        <div class="row ok-btns"><button class="btn ghost" id="ok-l" aria-label="Draai links">⟲ links</button><button class="btn ghost" id="ok-r" aria-label="Draai rechts">rechts ⟳</button><button class="btn" id="ok-go">✔ Klaar</button></div>
+        <div class="feedback" id="ok-f" aria-live="polite"></div><p class="small muted">Juist: <b id="ok-n">0</b>/5</p></div>
+      <div class="card sub"><h3>☀️ Oriënteren met de zon</h3><p class="muted small">’s Ochtends staat de zon in het <b>oosten</b>, om 12 uur zonnetijd in het <b>zuiden</b>, ’s avonds in het <b>westen</b>. Je schaduw valt aan de andere kant. 6 juist = ✔</p>
+        <div class="ask" id="zs-q"></div><svg id="zs-svg" viewBox="0 0 280 280" aria-label="Zon en schaduw"></svg>
+        <div class="row zs-btns" id="zs-a">${W4.map(w => `<button class="btn ghost" data-w="${w}">${w}</button>`).join("")}</div>
+        <div class="feedback" id="zs-f" aria-live="polite"></div><p class="small muted">Juist: <b id="zs-n">0</b>/6</p></div>
+    </div>`));
+    box.appendChild(h(`<div class="two mo-two">
+      <div class="card sub"><h3>⌚ Oriënteren met een uurwerk</h3><p class="muted small"><b>Stap 1:</b> draai het uurwerk tot de <b>kleine wijzer naar de zon</b> wijst. <b>Stap 2:</b> tik op de rand <b>halverwege</b> tussen de kleine wijzer en de <b>12</b> (wintertijd ❄️) of de <b>1</b> (zomertijd 🌞). Daar ligt het <b>zuiden</b>. 5 juist = ✔</p>
+        <div class="ask" id="uw-q"></div><svg id="uw-svg" viewBox="0 0 320 320" aria-label="Uurwerk en zon"></svg>
+        <div class="row ok-btns" id="uw-rb"><button class="btn ghost" id="uw-l" aria-label="Draai links">⟲ links</button><button class="btn ghost" id="uw-r" aria-label="Draai rechts">rechts ⟳</button><button class="btn" id="uw-go">✔ Wijst naar de zon</button></div>
+        <div class="feedback" id="uw-f" aria-live="polite"></div><p class="small muted">Juist: <b id="uw-n">0</b>/5</p></div>
+      <div class="card sub"><h3>🧳 Welk hulpmiddel is het best?</h3><p class="muted small">Papieren kaart, routeplanner of gps? Tip: <b>vooraf</b> plannen = routeplanner, <b>onderweg</b> live = gps, <b>overzicht</b> zonder batterij = papieren kaart. 8 juist = ✔</p>
+        <div class="ask hm-s" id="hm-q"></div>
+        <div class="answers hm-a" id="hm-a"><button class="answer" data-a="k">🗺️ Papieren kaart</button><button class="answer" data-a="r">💻 Routeplanner</button><button class="answer" data-a="g">🛰️ Gps</button></div>
+        <div class="feedback" id="hm-f" aria-live="polite"></div><button class="btn small-btn" id="hm-next" hidden>Volgende →</button><p class="small muted">Juist: <b id="hm-n">0</b>/8</p></div>
+    </div>`));
+
+    // 1. Kaart oriënteren (kompas of landschapselementen)
+    const EL = [["⛪", "kerk"], ["🏰", "kasteel"], ["🌲", "bos"], ["🌉", "brug"], ["🏭", "fabriek"], ["🚉", "station"], ["🗼", "toren"], ["🏡", "boerderij"]];
+    const okSvg = $("#ok-svg", box);
+    let okRot = 0, okRound = 0, okOk = 0, okQ = null, okLock = false;
+    function okNew() {
+      okLock = false; okRound++;
+      const mode = okRound % 2 ? "kompas" : "land";
+      const els = shuffle(EL).slice(0, 4), base = pick([0, 45, 90, 135, 180, 225, 270, 315]);
+      const angs = [base, base + 90, base + 270, base + pick([135, 180, 225])].map(md);
+      okQ = { mode, items: els.map((e, i) => ({ e, a: angs[i] })), C: pick([0, 45, 90, 135, 180, 225, 270, 315]) };
+      do { okRot = pick([0, 45, 90, 135, 180, 225, 270, 315]); } while (okIsRight());
+      const side = $("#ok-side", box);
+      if (mode === "kompas") {
+        $("#ok-q", box).innerHTML = `🧭 <b>Met een kompas:</b> draai de kaart tot de <b>noordpijl op de kaart</b> dezelfde kant op wijst als de <b>rode kompasnaald</b>.`;
+        side.innerHTML = `<svg viewBox="-50 -50 100 100" class="ok-comp" aria-label="Kompas"><circle r="46" fill="#fff" stroke="#23324a" stroke-width="3"/><g transform="rotate(${okQ.C})"><path d="M0 -38 L7 0 L-7 0 Z" fill="#d6334a"/><path d="M0 38 L7 0 L-7 0 Z" fill="#cbd5e1"/></g><circle r="4" fill="#23324a"/></svg><div class="small muted">jouw kompas</div>`;
+      } else {
+        const [f, r, l] = okQ.items;
+        $("#ok-q", box).innerHTML = `👀 <b>Met landschapselementen:</b> vóór je zie je de <b>${f.e[1]}</b>, rechts de <b>${r.e[1]}</b> en links de <b>${l.e[1]}</b>. Draai de kaart zodat ze klopt met wat je ziet.`;
+        side.innerHTML = `<div class="ok-view" aria-label="Wat je ziet"><span><i>${l.e[0]}</i>links</span><span class="front"><i>${f.e[0]}</i>vóór je</span><span><i>${r.e[0]}</i>rechts</span></div><div class="small muted">wat je ziet</div>`;
+      }
+      $("#ok-f", box).textContent = ""; okDraw();
+    }
+    function okIsRight() { return okQ.mode === "kompas" ? md(okRot) === md(okQ.C) : md(okQ.items[0].a + okRot) === 0; }
+    function okDraw() {
+      okSvg.innerHTML = "";
+      const g = sv("g", { class: "ok-map", style: `transform: rotate(${okRot}deg)` }, okSvg);
+      sv("rect", { x: 50, y: 50, width: 220, height: 220, rx: 6, fill: "#fef9c3", stroke: "#23324a", "stroke-width": 3 }, g);
+      sv("path", { d: "M60 230 Q120 200 160 215 T262 190", fill: "none", stroke: "#60a5fa", "stroke-width": 5 }, g);
+      sv("path", { d: "M160 60 L160 262", stroke: "#94a3b8", "stroke-width": 4, "stroke-dasharray": "2 0" }, g);
+      sv("path", { d: "M248 60 L256 84 L248 78 L240 84 Z", fill: "#23324a" }, g);
+      sv("text", { x: 248, y: 98, "text-anchor": "middle", class: "ok-n" }, g).textContent = "N";
+      okQ.items.forEach(({ e, a }) => {
+        const r = a * Math.PI / 180, x = 160 + 78 * Math.sin(r), y = 160 - 78 * Math.cos(r);
+        sv("text", { x, y: y + 9, "text-anchor": "middle", class: "ok-e" }, g).textContent = e[0];
+        sv("text", { x, y: y + 26, "text-anchor": "middle", class: "ok-l" }, g).textContent = e[1];
+      });
+      sv("circle", { cx: 160, cy: 160, r: 9, fill: "#d6334a", stroke: "#fff", "stroke-width": 3 }, g);
+      sv("text", { x: 160, y: 146, "text-anchor": "middle", class: "ok-l" }, g).textContent = "jij";
+      sv("path", { d: "M160 8 L170 26 L150 26 Z", fill: "#16a34a" }, okSvg);
+      sv("text", { x: 160, y: 42, "text-anchor": "middle", class: "ok-l" }, okSvg).textContent = "vóór je";
+    }
+    const okTurn = d => { if (okLock) return; okRot += d; $(".ok-map", okSvg).style.transform = `rotate(${okRot}deg)`; };
+    $("#ok-l", box).addEventListener("click", () => okTurn(-45));
+    $("#ok-r", box).addEventListener("click", () => okTurn(45));
+    $("#ok-go", box).addEventListener("click", e => {
+      if (okLock) return;
+      if (okIsRight()) {
+        okLock = true; okOk++; addStars(1, e.target); $("#ok-n", box).textContent = Math.min(okOk, 5);
+        $("#ok-f", box).innerHTML = `<span class="good">✔ De kaart ligt juist!</span> ` + (okQ.mode === "kompas" ? "Noordpijl en kompasnaald wijzen dezelfde kant op." : `De ${okQ.items[0].e[1]} ligt nu vóór je op de kaart.`);
+        if (okOk >= 5 && !mp.kaart) { mp.kaart = true; check(e.target); }
+        setTimeout(okNew, 2000);
+      } else {
+        bump($("#ok-q", box));
+        $("#ok-f", box).innerHTML = `<span class="bad">✘ Nog niet juist.</span> ` + (okQ.mode === "kompas" ? "Kijk naar de zwarte noordpijl op de kaart: wijst hij naar dezelfde kant als de rode naald?" : `De ${okQ.items[0].e[1]} moet op de kaart <b>boven</b> (vóór je) liggen.`);
+      }
+    });
+    okNew();
+
+    // 2. Zon en schaduw
+    const ZT = [{ t: "’s ochtends (± 7 uur)", a: 90, z: "oosten" }, { t: "om 12 uur zonnetijd", a: 180, z: "zuiden" }, { t: "’s avonds (± 19 uur, zomer)", a: 270, z: "westen" }];
+    const zsSvg = $("#zs-svg", box);
+    let zsOk = 0, zq = null;
+    function zsNew() {
+      const t = pick(ZT), s = pick([0, 90, 180, 270]);
+      let q; do { q = pick([0, 90, 180, 270]); } while (q === s);
+      const shadow = q === md(s + 180) && Math.random() < .7;
+      zq = { t, s, q, shadow, ans: W4[md(t.a - s + q) / 90] };
+      $("#zs-q", box).innerHTML = `Het is <b>${t.t}</b>. ` + (shadow ? `Naar welke windrichting valt je <b>schaduw</b>?` : `Welke windrichting ligt bij het <b>vraagteken</b>?`);
+      $("#zs-f", box).textContent = ""; $$("#zs-a button", box).forEach(b => { b.disabled = false; b.classList.remove("correct", "wrong"); });
+      zsDraw(false);
+    }
+    function zsDraw(show) {
+      zsSvg.innerHTML = ""; const c = 140, P = (a, r) => [c + r * Math.sin(a * Math.PI / 180), c - r * Math.cos(a * Math.PI / 180)];
+      sv("rect", { x: 1, y: 1, width: 278, height: 278, rx: 14, fill: "#dcfce7", stroke: "#86efac" }, zsSvg);
+      const [sx, sy] = P(zq.s, 105), [hx, hy] = P(zq.s + 180, 70);
+      sv("line", { x1: c, y1: c, x2: hx, y2: hy, stroke: "#475569", "stroke-width": 14, "stroke-linecap": "round", opacity: .45 }, zsSvg);
+      if (!zq.shadow) sv("text", { x: sx, y: sy + 14, "text-anchor": "middle", class: "zs-sun" }, zsSvg).textContent = "☀️";
+      else sv("text", { x: sx, y: sy + 6, "text-anchor": "middle", class: "zs-lbl muted" }, zsSvg).textContent = "(zon)";
+      sv("text", { x: c, y: c + 12, "text-anchor": "middle", class: "zs-kid" }, zsSvg).textContent = "🧍";
+      if (!zq.shadow) { const [qx, qy] = P(zq.q, 112); sv("text", { x: qx, y: qy + 10, "text-anchor": "middle", class: "zs-q" }, zsSvg).textContent = show ? "" : "?"; }
+      else { sv("text", { x: hx, y: hy + (Math.abs(hy - c) < 5 ? 26 : (hy > c ? 26 : -12)), "text-anchor": "middle", class: "zs-lbl" }, zsSvg).textContent = "schaduw"; }
+      if (show) [0, 90, 180, 270].forEach(q => { const [x, y] = P(q, 120); sv("text", { x, y: y + 6, "text-anchor": "middle", class: "zs-w" + (q === zq.q ? " hit" : "") }, zsSvg).textContent = W4[md(zq.t.a - zq.s + q) / 90][0].toUpperCase(); });
+    }
+    $$("#zs-a button", box).forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.w === zq.ans) {
+        $$("#zs-a button", box).forEach(x => x.disabled = true); b.classList.add("correct");
+        zsOk++; addStars(1, b); $("#zs-n", box).textContent = Math.min(zsOk, 6);
+        $("#zs-f", box).innerHTML = `<span class="good">✔ Juist!</span> ${zq.t.t[0].toUpperCase() + zq.t.t.slice(1)} staat de zon in het ${zq.t.z}.`;
+        zsDraw(true);
+        if (zsOk >= 6 && !mp.zon) { mp.zon = true; check(b); }
+        setTimeout(zsNew, 2200);
+      } else {
+        b.classList.add("wrong"); b.disabled = true;
+        $("#zs-f", box).innerHTML = `<span class="bad">✘</span> Tip: ${zq.t.t} staat de zon in het <b>${zq.t.z}</b>.` + (zq.shadow ? " Je schaduw valt aan de <b>andere kant</b>." : " Zoek dan het vraagteken: rechts, links of tegenover de zon?");
+      }
+    }));
+    zsNew();
+
+    // 3. Uurwerk
+    const uwSvg = $("#uw-svg", box);
+    let uwOk = 0, uq = null;
+    function uwNew() {
+      const zomer = Math.random() < .5, hr = zomer ? pick([8, 9, 10, 11, 13, 14, 15, 16, 17, 18]) : pick([7, 8, 9, 10, 11, 13, 14, 15, 16, 17]);
+      const hA = (hr % 12) * 30, ref = zomer ? 30 : 0, d = md(hA - ref + 180) - 180;
+      uq = { zomer, hr, hA, ref, mid: md(ref + d / 2), S: pick([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]), phase: 1 };
+      do { uq.R = pick([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]); } while (md(uq.R + hA) === uq.S);
+      $("#uw-q", box).innerHTML = `Het is <b>${hr}:00</b> · ${zomer ? "zomertijd 🌞 → gebruik de <b>1</b>" : "wintertijd ❄️ → gebruik de <b>12</b>"}. <b>Stap 1:</b> draai de kleine wijzer naar de zon.`;
+      $("#uw-f", box).textContent = ""; $("#uw-rb", box).hidden = false; uwDraw();
+    }
+    function uwDraw(click) {
+      uwSvg.innerHTML = ""; const c = 160, P = (a, r) => [c + r * Math.sin(a * Math.PI / 180), c - r * Math.cos(a * Math.PI / 180)];
+      sv("rect", { x: 1, y: 1, width: 318, height: 318, rx: 14, fill: "#f0f9ff", stroke: "#bae6fd" }, uwSvg);
+      const [sx, sy] = P(uq.S, 138); sv("text", { x: sx, y: sy + 12, "text-anchor": "middle", class: "zs-sun" }, uwSvg).textContent = "☀️";
+      const g = sv("g", { class: "uw-clock", style: `transform: rotate(${uq.R}deg)` }, uwSvg);
+      sv("circle", { cx: c, cy: c, r: 98, fill: "#fff", stroke: "#23324a", "stroke-width": 5 }, g);
+      for (let i = 1; i <= 12; i++) {
+        const [x, y] = P(i * 30, 80), hl = (uq.zomer && i === 1) || (!uq.zomer && i === 12);
+        sv("text", { x, y: y + 6, "text-anchor": "middle", class: "uw-num" + (hl ? " hl" : "") }, g).textContent = i;
+      }
+      const [hx, hy] = P(uq.hA, 56); sv("line", { x1: c, y1: c, x2: hx, y2: hy, stroke: "#23324a", "stroke-width": 8, "stroke-linecap": "round" }, g);
+      sv("line", { x1: c, y1: c, x2: c, y2: c - 78, stroke: "#64748b", "stroke-width": 4, "stroke-linecap": "round" }, g);
+      sv("circle", { cx: c, cy: c, r: 6, fill: "#d6334a" }, g);
+      if (uq.phase === 3) {
+        const zA = uq.R + uq.mid, [zx, zy] = P(zA, 112), [nx, ny] = P(zA + 180, 112);
+        sv("line", { x1: nx, y1: ny, x2: zx, y2: zy, stroke: "#16a34a", "stroke-width": 3, "stroke-dasharray": "6 4" }, uwSvg);
+        sv("text", { x: zx, y: zy + 7, "text-anchor": "middle", class: "uw-dir" }, uwSvg).textContent = "Z";
+        sv("text", { x: nx, y: ny + 7, "text-anchor": "middle", class: "uw-dir" }, uwSvg).textContent = "N";
+      }
+      if (click) sv("circle", { cx: click[0], cy: click[1], r: 8, fill: "#d6334a", opacity: .6 }, uwSvg);
+    }
+    const uwTurn = d => { if (uq.phase !== 1) return; uq.R = md(uq.R + d); $(".uw-clock", uwSvg).style.transform = `rotate(${uq.R}deg)`; };
+    $("#uw-l", box).addEventListener("click", () => uwTurn(-30));
+    $("#uw-r", box).addEventListener("click", () => uwTurn(30));
+    $("#uw-go", box).addEventListener("click", e => {
+      if (uq.phase !== 1) return;
+      if (md(uq.R + uq.hA) === uq.S) {
+        uq.phase = 2; $("#uw-rb", box).hidden = true;
+        $("#uw-q", box).innerHTML = `<b>${uq.hr}:00</b> · ${uq.zomer ? "zomertijd 🌞" : "wintertijd ❄️"}. <b>Stap 2:</b> tik op de rand van het uurwerk halverwege tussen de kleine wijzer en de <b>${uq.zomer ? 1 : 12}</b>.`;
+        $("#uw-f", box).innerHTML = `<span class="good">✔ De kleine wijzer wijst naar de zon.</span>`;
+      } else { bump($("#uw-q", box)); $("#uw-f", box).innerHTML = `<span class="bad">✘</span> De <b>kleine (dikke) wijzer</b> moet naar de ☀️ wijzen.`; }
+    });
+    uwSvg.addEventListener("pointerdown", e => {
+      if (uq.phase !== 2) return;
+      const p = svgPt(uwSvg, e), dx = p.x - 160, dy = p.y - 160; if (Math.hypot(dx, dy) < 30) return;
+      const ang = md(Math.atan2(dx, -dy) * 180 / Math.PI), want = md(uq.R + uq.mid), off = Math.abs(md(ang - want + 180) - 180);
+      if (off <= 16) {
+        uq.phase = 3; uwOk++; addStars(1, uwSvg); $("#uw-n", box).textContent = Math.min(uwOk, 5); uwDraw();
+        $("#uw-f", box).innerHTML = `<span class="good">✔ Juist! Daar ligt het zuiden.</span> Het noorden ligt er recht tegenover.`;
+        if (uwOk >= 5 && !mp.uur) { mp.uur = true; check(uwSvg); }
+        setTimeout(uwNew, 2600);
+      } else {
+        uwDraw([p.x, p.y]);
+        $("#uw-f", box).innerHTML = `<span class="bad">✘ Nog niet.</span> Zoek de kortste weg van de kleine wijzer naar de <b>${uq.zomer ? 1 : 12}</b> en tik precies in het midden.`;
+      }
+    });
+    uwNew();
+
+    // 4. Welk hulpmiddel?
+    const HN = { k: "papieren kaart", r: "routeplanner", g: "gps" };
+    let hmDeck = [], hmOk = 0, hq = null;
+    function hmNew() {
+      if (!hmDeck.length) hmDeck = shuffle(GEO.hulp);
+      hq = hmDeck.pop();
+      $("#hm-q", box).textContent = hq.s; $("#hm-f", box).textContent = ""; $("#hm-next", box).hidden = true;
+      $$("#hm-a .answer", box).forEach(b => { b.disabled = false; b.classList.remove("correct", "wrong"); });
+    }
+    $$("#hm-a .answer", box).forEach(b => b.addEventListener("click", () => {
+      $$("#hm-a .answer", box).forEach(x => { x.disabled = true; if (x.dataset.a === hq.a) x.classList.add("correct"); });
+      if (b.dataset.a === hq.a) {
+        hmOk++; addStars(1, b); $("#hm-n", box).textContent = Math.min(hmOk, 8);
+        $("#hm-f", box).innerHTML = `<span class="good">✔ Juist: ${HN[hq.a]}!</span> ${hq.w}`;
+        if (hmOk >= 8 && !mp.hulp) { mp.hulp = true; check(b); }
+      } else { b.classList.add("wrong"); $("#hm-f", box).innerHTML = `<span class="bad">✘ Het best is: ${HN[hq.a]}.</span> ${hq.w}`; }
+      $("#hm-next", box).hidden = false;
+    }));
+    $("#hm-next", box).addEventListener("click", hmNew);
+    hmNew();
 
   };
 

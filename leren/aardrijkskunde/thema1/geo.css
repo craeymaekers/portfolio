@@ -216,3 +216,40 @@
 #or-svg { width: 100%; display: block; font-family: var(--sans); }
 #or-svg .or-lbl { font: 800 13px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; }
 #or-svg .or-lbl.muted { fill: var(--muted); font-weight: 600; }
+
+/* Manieren van oriënteren */
+.mo-head { margin: 22px 0 6px; }
+.mo-head h3 { margin: 0; font-family: var(--hand); font-size: 1.5rem; }
+.mo-two { margin-top: 16px; }
+.ok-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 10px; align-items: center; }
+@media (max-width: 520px) { .ok-wrap { grid-template-columns: 1fr; justify-items: center; } }
+#ok-svg, #uw-svg, #zs-svg { width: 100%; max-width: 320px; display: block; margin: 0 auto; font-family: var(--sans); touch-action: manipulation; }
+#ok-side { text-align: center; }
+.ok-map, .uw-clock { transform-box: view-box; transform-origin: 50% 50%; transition: transform .35s ease; }
+.ok-e { font-size: 26px; }
+.ok-l { font: 800 11px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #fef9c3; stroke-width: 3px; }
+.ok-n { font: 800 13px var(--sans); fill: #23324a; }
+.ok-comp { width: 110px; }
+.ok-view { display: flex; gap: 4px; justify-content: center; }
+.ok-view span { display: grid; justify-items: center; font-size: .72rem; font-weight: 700; color: var(--muted); padding: 6px 4px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; min-width: 38px; }
+.ok-view span.front { border-color: var(--green); }
+.ok-view i { font-style: normal; font-size: 1.5rem; }
+.ok-btns { margin-top: 8px; gap: 8px; flex-wrap: wrap; }
+.zs-btns { gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.zs-btns .btn.correct { background: var(--green); color: #fff; }
+.zs-btns .btn.wrong { background: var(--red-soft); }
+#zs-svg { max-width: 280px; }
+.zs-sun { font-size: 34px; }
+.zs-kid { font-size: 34px; }
+.zs-q { font: 800 30px var(--sans); fill: var(--red); }
+.zs-lbl { font: 800 12px var(--sans); fill: var(--ink); }
+.zs-lbl.muted { fill: var(--muted); font-weight: 600; }
+.zs-w { font: 800 18px var(--sans); fill: #23324a; }
+.zs-w.hit { fill: var(--green); font-size: 24px; }
+.uw-num { font: 800 17px var(--sans); fill: #23324a; }
+.uw-num.hl { fill: var(--red); font-size: 21px; }
+.uw-dir { font: 800 22px var(--sans); fill: var(--green); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+#uw-svg { cursor: pointer; }
+.hm-s { min-height: 4.2em; font-size: 1.05rem; }
+.hm-a .answer { text-align: left; }
+[hidden] { display: none !important; }

@@ -146,6 +146,9 @@
 .scape-tree { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 14px; align-items: start; }
 @media (max-width: 760px) { .scape-tree { grid-template-columns: 1fr; } }
 .scape-col.cult { border: 2px dashed var(--orange); border-radius: 16px; padding: 10px; background: var(--orange-soft); }
-.scape-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; position: relative; }
-.scape-sub::before { content: "3 soorten cultuurlandschap ↓"; position: absolute; top: -8px; left: 50%; transform: translate(-50%, -100%); font: 700 .8rem var(--sans); color: var(--orange); white-space: nowrap; }
+.scape-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; position: relative; }
+.scape-sub::before { content: "6 soorten cultuurlandschap ↓"; position: absolute; top: -8px; left: 50%; transform: translate(-50%, -100%); font: 700 .8rem var(--sans); color: var(--orange); white-space: nowrap; }
 .scape-col.cult > .scape { width: 100%; margin-bottom: 30px; }
+.scape-sub { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .scape-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .scape-sub { grid-template-columns: 1fr; } }

@@ -48,8 +48,8 @@ GEO.onderwerpen = [
     begrippen: ["landschap", "natuurlijk", "menselijk", "observatie"], spel: "speurtocht" },
   { id: "lagen", nr: 2, emoji: "🍰", titel: "Landschapsvormende lagen", kort: "De fysische laag en het landgebruik door de mens, en hun relaties",
     begrippen: ["lagen", "fysisch", "ondergrond", "landgebruik", "infrastructuur", "wisselwerking", "verticaal", "horizontaal"], spel: "lagen" },
-  { id: "soorten", nr: 3, emoji: "🏞️", titel: "Soorten landschappen", kort: "Natuurlandschap en cultuurlandschap (landelijk, stedelijk, industrieel)",
-    begrippen: ["natuurlandschap", "cultuurlandschap", "landelijk", "stedelijk", "industrieel"], spel: "soorten" },
+  { id: "soorten", nr: 3, emoji: "🏞️", titel: "Soorten landschappen", kort: "Natuurlandschap en cultuurlandschap (landelijk, stedelijk, industrieel, haven, verkeer, toeristisch)",
+    begrippen: ["natuurlandschap", "cultuurlandschap", "landelijk", "stedelijk", "industrieel", "havenlandschap", "verkeerslandschap", "toeristisch"], spel: "soorten" },
   { id: "orient", nr: 4, emoji: "🧭", titel: "Oriënteren of situeren", kort: "Windrichtingen, kompas, wereldgradennet, ligging",
     begrippen: ["orienteren", "windrichtingen", "zon", "kompas", "gnss", "situeren", "wereldgradennet", "parallel", "evenaar", "meridiaan", "nulmeridiaan", "keerkringen", "sterrenkundig", "relatief"], spel: "kompas" },
   { id: "kaart", nr: 5, emoji: "🗺️", titel: "Kaart en schaal", kort: "Hulpbronnen, kaartonderdelen, breukschaal en lijnschaal",
@@ -75,10 +75,13 @@ GEO.begrippen = {
   horizontaal: { titel: "Horizontale relatie", def: "Een horizontale relatie is een verband tussen verschillende plaatsen: er is uitwisseling over een afstand.", uitleg: "Mensen, goederen of water verplaatsen zich van de ene plek naar de andere.", vb: ["pendelaars reizen naar de stad", "groenten van het platteland naar de supermarkt in de stad"], tip: "HORIZONTAAL = tussen plaatsen ↔ (zoals de horizon).", bron: ["les"] },
 
   natuurlandschap: { titel: "Natuurlandschap", def: "Een natuurlandschap is een landschap zonder menselijke ingrepen: alleen de natuur (reliëf, vegetatie, bodem, ondergrond) bepaalt hoe het eruitziet.", uitleg: "In België bestaat er bijna geen echt natuurlandschap meer: bijna overal heeft de mens iets veranderd. Denk aan het regenwoud of de poolgebieden.", vb: ["tropisch regenwoud", "Antarctica", "hooggebergte"], tip: "Geen mens te bekennen!", bron: ["les"] },
-  cultuurlandschap: { titel: "Cultuurlandschap", def: "Een cultuurlandschap is een landschap dat door de mens veranderd of ingericht is.", uitleg: "Bijna alle landschappen in België zijn cultuurlandschappen. Er zijn drie soorten: het landelijk, het stedelijk en het industrieel landschap. Ook een park of een aangeplant bos is cultuurlandschap!", vb: ["landelijk: akkers en weiden", "stedelijk: een stadscentrum", "industrieel: een haven"], tip: "CULTUUR = gemaakt door mensen. Natuur ↔ cultuur.", bron: ["les"] },
+  cultuurlandschap: { titel: "Cultuurlandschap", def: "Een cultuurlandschap is een landschap dat door de mens veranderd of ingericht is.", uitleg: "Bijna alle landschappen in België zijn cultuurlandschappen. Er zijn zes soorten: het landelijk, stedelijk, industrieel, haven-, verkeers- en toeristisch landschap. Ook een park of een aangeplant bos is cultuurlandschap!", vb: ["landelijk: akkers en weiden", "stedelijk: een stadscentrum", "industrieel: een industriezone", "havenlandschap: de haven van Zeebrugge", "verkeerslandschap: een snelwegknooppunt", "toeristisch: de dijk van Blankenberge"], tip: "CULTUUR = gemaakt door mensen. Natuur ↔ cultuur.", bron: ["les"] },
   landelijk: { titel: "Landelijk landschap", def: "In een landelijk landschap overheersen landbouw en natuur.", uitleg: "Een soort cultuurlandschap. Weinig huizen, veel akkers, weiden en bossen. Ook ‘platteland’ genoemd.", vb: ["de Polders", "de Kempen met bossen en weiden", "een dorp tussen akkers"], tip: "Landelijk = landbouw.", bron: ["les"] },
   stedelijk: { titel: "Stedelijk landschap", def: "Een stedelijk landschap heeft dichte bebouwing en veel diensten.", uitleg: "Een soort cultuurlandschap. Diensten zijn bv. winkels, scholen, ziekenhuizen, banken. Veel mensen op een kleine oppervlakte.", vb: ["het centrum van Gent", "Brussel", "Antwerpen"], tip: "Stedelijk = stad.", bron: ["les"] },
-  industrieel: { titel: "Industrieel landschap", def: "In een industrieel landschap overheersen fabrieken, havens en transportwegen.", uitleg: "Een soort cultuurlandschap. Grote gebouwen, schoorstenen, kranen, containers, spoorlijnen en brede wegen.", vb: ["de haven van Antwerpen", "een industriezone langs het Albertkanaal"], tip: "Industrieel = industrie = fabrieken.", bron: ["les"] },
+  industrieel: { titel: "Industrieel landschap", def: "In een industrieel landschap overheersen fabrieken en bedrijven.", uitleg: "Een soort cultuurlandschap. Grote fabrieksgebouwen, schoorstenen, opslagtanks en loodsen, vaak langs een kanaal, spoorlijn of snelweg. Industrie en havens liggen vaak naast elkaar: kijk wat het meest opvalt. Zie je vooral fabrieken, dan is het industrieel.", vb: ["een industriezone langs het Albertkanaal", "een staalbedrijf met hoogovens in Gent"], tip: "Industrieel = industrie = fabrieken.", bron: ["les"] },
+  havenlandschap: { titel: "Havenlandschap", def: "In een havenlandschap overheersen de haven en wat erbij hoort: dokken, kaaien, kranen, sluizen en schepen.", uitleg: "Een soort cultuurlandschap. Hier worden goederen van schepen geladen en gelost en verder vervoerd met vrachtwagens, treinen en binnenschepen.", vb: ["de haven van Antwerpen", "de haven van Zeebrugge", "de haven van Gent"], tip: "Haven = schepen + kranen + containers.", bron: ["les"] },
+  verkeerslandschap: { titel: "Verkeerslandschap", def: "In een verkeerslandschap overheerst de infrastructuur voor verkeer en vervoer: snelwegen, knooppunten, spoorwegen, stations en luchthavens.", uitleg: "Een soort cultuurlandschap. Veel ruimte wordt ingenomen door wegen, sporen of startbanen, en alles draait om het verplaatsen van mensen en goederen.", vb: ["het knooppunt van de Brusselse ring", "de luchthaven van Zaventem", "een groot rangeerstation"], tip: "Verkeerslandschap = alles draait om verplaatsen.", bron: ["les"] },
+  toeristisch: { titel: "Toeristisch landschap", def: "In een toeristisch landschap overheersen voorzieningen voor toeristen en recreatie: hotels, vakantiewoningen, campings, pretparken en strandvoorzieningen.", uitleg: "Een soort cultuurlandschap. Het landschap is ingericht voor mensen die er op vakantie komen of zich ontspannen.", vb: ["de dijk van Blankenberge met hotels", "een pretpark zoals Plopsaland", "een skigebied in de Alpen"], tip: "Toeristisch = vakantie en vrije tijd.", bron: ["les"] },
 
   orienteren: { titel: "Oriënteren", def: "Oriënteren is bepalen in welke richting (windrichting) iets ligt of hoe je moet gaan.", uitleg: "Je gebruikt windrichtingen, de zon, een kompas of GPS.", vb: ["‘De school ligt ten noorden van mijn huis.’"], tip: "Oriënteren = RICHTING.", bron: ["les", "golp"] },
   windrichtingen: { titel: "Windrichtingen", def: "De hoofdwindstreken zijn noord (N), oost (O), zuid (Z) en west (W). Daartussen liggen de tussenstreken: NO, ZO, ZW en NW.", uitleg: "Kloksgewijs: N → O → Z → W. In het Nederlands schrijf je O voor oost (in het Engels E).", vb: ["NO = noordoost", "ZW = zuidwest"], tip: "‘Nooit Oefenen Zonder Woordenlijst’ = N, O, Z, W met de klok mee.", bron: ["les"] },
@@ -132,7 +135,11 @@ GEO.quiz = [
   { q: "Wat is een cultuurlandschap?", a: ["Een landschap dat door de mens veranderd of ingericht is", "Een landschap zonder mensen", "Een landschap met musea", "Alleen een stad"], c: 0, e: "Cultuurlandschap = door de mens veranderd. Landelijk, stedelijk en industrieel zijn allemaal cultuurlandschappen." },
   { q: "Een landelijk landschap is een …", a: ["cultuurlandschap", "natuurlandschap"], c: 0, e: "Akkers en weiden zijn door de mens aangelegd, dus cultuurlandschap." },
   { q: "Welk landschap komt in België bijna niet meer voor?", a: ["natuurlandschap", "cultuurlandschap", "stedelijk landschap", "landelijk landschap"], c: 0, e: "Bijna overal in België heeft de mens het landschap veranderd." },
-  { q: "De haven van Antwerpen is een voorbeeld van een …", a: ["industrieel landschap", "natuurlandschap", "landelijk landschap"], c: 0, e: "Fabrieken, havens en transportwegen = industrieel." },
+  { q: "De haven van Antwerpen met kranen, dokken en containerschepen is een …", a: ["havenlandschap", "toeristisch landschap", "landelijk landschap", "natuurlandschap"], c: 0, e: "Dokken, kaaien, kranen en schepen = havenlandschap." },
+  { q: "Een industriezone met fabrieken en schoorstenen is een …", a: ["industrieel landschap", "verkeerslandschap", "stedelijk landschap", "havenlandschap"], c: 0, e: "Fabrieken en bedrijven overheersen = industrieel landschap." },
+  { q: "De luchthaven van Zaventem met startbanen en een snelweg ernaast is een …", a: ["verkeerslandschap", "havenlandschap", "industrieel landschap", "stedelijk landschap"], c: 0, e: "Alles draait om verplaatsen: verkeerslandschap." },
+  { q: "De dijk van Blankenberge met hotels, terrasjes en strandcabines is een …", a: ["toeristisch landschap", "stedelijk landschap", "havenlandschap", "natuurlandschap"], c: 0, e: "Ingericht voor vakantie en vrije tijd: toeristisch landschap." },
+  { q: "Hoeveel soorten cultuurlandschap leer je?", a: ["6", "3", "4", "2"], c: 0, e: "Landelijk, stedelijk, industrieel, haven-, verkeers- en toeristisch landschap." },
   { q: "Dichte bebouwing en veel diensten: welk landschap?", a: ["stedelijk", "landelijk", "industrieel", "natuur"], c: 0, e: "Stedelijk landschap = stad." },
   { q: "Welke windrichting ligt tegenover noordoost?", a: ["zuidwest", "zuidoost", "noordwest", "west"], c: 0, e: "Tegenover NO ligt ZW." },
   { q: "Waar staat de zon om 12 uur zonnetijd?", a: ["in het zuiden", "in het noorden", "in het oosten", "in het westen"], c: 0, e: "Om 12u zonnetijd staat de zon in het zuiden." },
@@ -195,15 +202,20 @@ GEO.sorteer = {
   },
   soorten: {
     label: "Welk soort landschap?",
-    manden: [{ id: "na", naam: "Natuur", emoji: "🌋" }, { id: "la", naam: "Landelijk", emoji: "🚜" }, { id: "st", naam: "Stedelijk", emoji: "🏙️" }, { id: "in", naam: "Industrieel", emoji: "🏭" }],
+    manden: [{ id: "na", naam: "Natuur", emoji: "🌋" }, { id: "la", naam: "Landelijk", emoji: "🚜" }, { id: "st", naam: "Stedelijk", emoji: "🏙️" }, { id: "in", naam: "Industrieel", emoji: "🏭" },
+      { id: "ha", naam: "Haven", emoji: "⚓" }, { id: "ve", naam: "Verkeer", emoji: "🛣️" }, { id: "to", naam: "Toeristisch", emoji: "🏖️" }],
     items: [
       ["tropisch regenwoud", "na"], ["Antarctica", "na"], ["ongerepte berggletsjer", "na"],
       ["akkers en weiden in de Polders", "la"], ["boerderij tussen velden", "la"], ["klein dorp met kerk tussen akkers", "la"],
       ["winkelstraat met appartementen", "st"], ["stadscentrum met ziekenhuis en scholen", "st"], ["drukke stad met tram en metro", "st"],
-      ["haven met containerkranen", "in"], ["fabrieken met schoorstenen", "in"], ["industriezone langs een kanaal", "in"]
+      ["fabrieken met schoorstenen", "in"], ["industriezone langs een kanaal", "in"], ["staalbedrijf met hoogovens", "in"],
+      ["containerkranen aan de kade", "ha"], ["dokken met zeeschepen", "ha"], ["sluizen en ligplaatsen voor schepen", "ha"],
+      ["groot knooppunt van snelwegen", "ve"], ["luchthaven met startbanen", "ve"], ["rangeerstation met veel sporen", "ve"],
+      ["dijk met hotels aan de kust", "to"], ["pretpark met achtbanen", "to"], ["skipistes met skiliften", "to"], ["camping aan een meer", "to"]
     ],
-    uitleg: { na: "Geen menselijke ingrepen.", la: "Landbouw en natuur overheersen.", st: "Dichte bebouwing en diensten.", in: "Fabrieken, havens, transport." }
+    uitleg: { na: "Geen menselijke ingrepen.", la: "Landbouw en natuur overheersen.", st: "Dichte bebouwing en diensten.", in: "Fabrieken en bedrijven.", ha: "Dokken, kranen en schepen.", ve: "Wegen, sporen, luchthavens.", to: "Vakantie en vrije tijd." }
   },
+
   ligging: {
     label: "Sterrenkundig of relatief?",
     manden: [{ id: "s", naam: "Sterrenkundig", emoji: "🌐" }, { id: "r", naam: "Relatief", emoji: "📍" }],

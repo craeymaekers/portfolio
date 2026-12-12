@@ -221,7 +221,7 @@
 
   /* --- 3. Soorten landschappen --- */
   GAMES.soorten = (box, finish) => {
-    const kaarten = [["natuurlandschap", "🏔️🌲🦌🌲", "#dcfce7"], ["cultuurlandschap", "🏘️🛣️🌾", "#fde68a"], ["landelijk", "🌾🚜🐄🏡", "#fef9c3"], ["stedelijk", "🏢🏬🚋🏥", "#e0e7ff"], ["industrieel", "🏭🏗️🚢🚛", "#e5e7eb"]];
+    const kaarten = [["natuurlandschap", "🏔️🌲🦌🌲", "#dcfce7"], ["cultuurlandschap", "🏘️🛣️🌾", "#fde68a"], ["landelijk", "🌾🚜🐄🏡", "#fef9c3"], ["stedelijk", "🏢🏬🚋🏥", "#e0e7ff"], ["industrieel", "🏭🏭🛢️", "#e5e7eb"], ["havenlandschap", "⚓🚢🏗️📦", "#cffafe"], ["verkeerslandschap", "🛣️🚗🚆✈️", "#f3e8ff"], ["toeristisch", "🏖️🏨🎢⛷️", "#ffe4e6"]];
     const card = ([k, e, c]) => `<button class="scape" style="--bg:${c}" data-k="${k}"><span class="se">${e}</span><b>${esc(B[k].titel)}</b><span class="small muted">${esc(B[k].def)}</span></button>`;
     box.appendChild(h(`<div><p>🖼️ Tik op een kaart om het soort landschap te bekijken.</p>
       <div class="scape-tree"><div class="scape-col">${card(kaarten[0])}</div>
@@ -232,7 +232,7 @@
     mountSort($("#sort-nc", box), ["natcult"], el => { ncDone = true; if (sDone) finish(el); }, 8);
     $$(".scape", box).forEach(b => b.addEventListener("click", () => openDetail(b.dataset.k, kaarten.map(x => x[0]))));
     const sb = document.createElement("div"); box.appendChild(sb);
-    mountSort(sb, ["soorten"], el => { sDone = true; if (ncDone) finish(el); }, 8);
+    mountSort(sb, ["soorten"], el => { sDone = true; if (ncDone) finish(el); }, 10);
   };
 
   /* --- 4. Kompas + wereldgradennet --- */

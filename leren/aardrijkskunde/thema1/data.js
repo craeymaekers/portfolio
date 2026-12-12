@@ -35,6 +35,11 @@ GEO.bronnen = {
     url: "https://pro.katholiekonderwijs.vlaanderen/download/content/1be10cfe-b1cb-4ea0-aff6-f826152088ab/attachments/LPD4.pdf",
     land: "BE"
   },
+  plantyn: {
+    naam: "Plantyn: Algemene Wereldatlas (de atlas uit de klas: gebruik de uitleg vooraan over register en kaartvakken)",
+    url: "https://www.plantyn.com",
+    land: "BE"
+  },
   decreet: {
     naam: "Vlaamse overheid: decreet onderwijsdoelen eerste graad secundair onderwijs (eindtermen)",
     url: "https://themis.vlaanderen.be/files/1c4821b0-d653-11e9-99f3-0242ac1b0003/download",
@@ -52,9 +57,11 @@ GEO.onderwerpen = [
     begrippen: ["natuurlandschap", "cultuurlandschap", "landelijk", "stedelijk", "industrieel", "havenlandschap", "verkeerslandschap", "toeristisch"], spel: "soorten" },
   { id: "orient", nr: 4, emoji: "🧭", titel: "Oriënteren of situeren", kort: "Windrichtingen, kompas, wereldgradennet, ligging",
     begrippen: ["orienteren", "windrichtingen", "zon", "kompas", "gnss", "situeren", "wereldgradennet", "parallel", "evenaar", "meridiaan", "nulmeridiaan", "keerkringen", "sterrenkundig", "relatief"], spel: "kompas" },
-  { id: "kaart", nr: 5, emoji: "🗺️", titel: "Kaart en schaal", kort: "Hulpbronnen, kaartonderdelen, breukschaal en lijnschaal",
-    begrippen: ["hulpbronnen", "gis", "atlas", "titel", "legende", "schaal", "orientatie", "hoogtelijnen", "breukschaal", "lijnschaal", "groteschaal"], spel: "kaart" },
-  { id: "stappen", nr: 6, emoji: "🪜", titel: "Het aardrijkskundig stappenplan", kort: "Vraag stellen, situeren, onderzoeken, besluiten",
+  { id: "naarkaart", nr: 5, emoji: "🛩️", titel: "Van landschap naar kaart", kort: "Luchtfoto’s, kaartsymbolen en plaatsen zoeken in de atlas",
+    begrippen: ["hulpbronnen", "luchtfoto", "kaartbegrip", "vannaarkaart", "symbolen", "puntsymbool", "lijnsymbool", "vlaksymbool", "gis", "atlas", "register", "kaartvak"], spel: "naarkaart" },
+  { id: "kaart", nr: 6, emoji: "🗺️", titel: "Kaart en schaal", kort: "Kaartonderdelen, breukschaal en lijnschaal",
+    begrippen: ["titel", "legende", "schaal", "orientatie", "hoogtelijnen", "breukschaal", "lijnschaal", "groteschaal"], spel: "kaart" },
+  { id: "stappen", nr: 7, emoji: "🪜", titel: "Het aardrijkskundig stappenplan", kort: "Vraag stellen, situeren, onderzoeken, besluiten",
     begrippen: ["stappenplan", "stap1", "stap2", "stap3", "stap4"], spel: "stappen" }
 ];
 
@@ -100,7 +107,16 @@ GEO.begrippen = {
 
   hulpbronnen: { titel: "Geografische hulpbronnen", def: "Geografische hulpbronnen zijn bronnen om informatie over de ruimte te vinden: kaarten, beeldmateriaal (luchtfoto’s, satellietbeelden) en de atlas.", uitleg: "Een luchtfoto wordt gemaakt vanuit een vliegtuig of drone, een satellietbeeld vanuit de ruimte.", vb: ["papieren kaart", "Google Earth", "atlas"], tip: "Kaart, beeld, atlas: KBA.", bron: ["les"] },
   gis: { titel: "Digitale kaart (GIS)", def: "Een GIS (geografisch informatiesysteem) is een digitale kaart waarop je lagen met informatie aan of uit kan zetten.", uitleg: "In Vlaanderen kan je bv. Geopunt gebruiken. Je kan in- en uitzoomen en lagen tonen (wegen, rivieren, bodem…).", vb: ["Geopunt Vlaanderen", "Google Maps"], tip: "GIS = kaart met lagen, net als de landschapsvormende lagen!", bron: ["les"] },
-  atlas: { titel: "Atlas", def: "Een atlas is een boek met kaarten. Je zoekt erin met de inhoudstafel, het register en de kaartwijzer.", uitleg: "Inhoudstafel: kaarten per onderwerp/gebied met paginanummer. Register: alfabetische lijst van plaatsnamen met pagina en zoekvak. Kaartwijzer: overzichtskaart die toont op welke pagina een gebied staat.", vb: ["‘Luik’ opzoeken in het register"], tip: "Register = alfabetisch, achteraan in de atlas.", bron: ["les"] },
+  atlas: { titel: "Atlas", def: "Een atlas is een boek met kaarten. Je zoekt erin met de inhoudstafel, het register en de kaartwijzer.", uitleg: "Inhoudstafel: kaarten per onderwerp/gebied met paginanummer. Register: alfabetische lijst van plaatsnamen met pagina en zoekvak. Kaartwijzer: overzichtskaart die toont op welke pagina een gebied staat.", vb: ["‘Luik’ opzoeken in het register"], tip: "Register = alfabetisch, achteraan in de atlas.", bron: ["les", "plantyn"] },
+  register: { titel: "Register", def: "Het register is de alfabetische lijst van namen achteraan in de atlas. Achter elke naam staan het paginanummer en het kaartvak.", uitleg: "Zo zoek je: 1) zoek de naam alfabetisch in het register; 2) noteer de pagina en het kaartvak; 3) sla de atlas open op die pagina; 4) zoek het kaartvak (letter + cijfer langs de rand van de kaart); 5) zoek de naam in dat vakje. Kijk in de uitleg vooraan in jouw atlas hoe het register precies werkt.", vb: ["een regel in het register: naam → pagina → kaartvak"], tip: "Register = REgister = REcht naar de juiste pagina.", bron: ["les", "plantyn"] },
+  kaartvak: { titel: "Kaartvak", def: "Een kaartvak is een vakje van het rooster op een atlaskaart. Je vindt het met een letter en een cijfer langs de rand van de kaart, bv. C4.", uitleg: "De letters en cijfers staan langs de randen van de kaart. Volg de kolom van de letter en de rij van het cijfer: waar ze elkaar kruisen, ligt het kaartvak. Daarbinnen zoek je de naam.", vb: ["C4: kolom C, rij 4"], tip: "Zoals bij zeeslag: letter + cijfer.", bron: ["les", "plantyn"] },
+  luchtfoto: { titel: "Luchtfoto", def: "Een luchtfoto is een foto van het aardoppervlak, genomen vanuit een vliegtuig, helikopter of drone.", uitleg: "Een verticale luchtfoto is recht van boven genomen (zoals een kaart). Een schuine luchtfoto is schuin genomen: je ziet ook de zijkanten van gebouwen. Een satellietbeeld wordt vanuit de ruimte gemaakt en toont een veel groter gebied.", vb: ["verticale luchtfoto van je dorp", "Google Earth"], tip: "Luchtfoto = foto uit de lucht.", bron: ["les"] },
+  kaartbegrip: { titel: "Kaart", def: "Een kaart is een verkleinde en vereenvoudigde voorstelling van (een deel van) het aardoppervlak, van bovenaf gezien, met symbolen en kleuren.", uitleg: "Verkleind: met een schaal. Vereenvoudigd: alleen wat belangrijk is staat erop. Met symbolen: in de legende staat wat ze betekenen.", vb: ["wandelkaart", "atlaskaart", "stadsplan"], tip: "Kaart = Kleiner + Simpeler + Symbolen.", bron: ["les"] },
+  vannaarkaart: { titel: "Van luchtfoto naar kaart", def: "Om van een luchtfoto een kaart te maken, verklein je, vereenvoudig je en stel je landschapselementen voor met symbolen en kleuren. Je voegt namen, een legende, een schaal en een noordpijl toe.", uitleg: "Details zoals auto’s, schaduwen en losse bomen laat je weg. Een bos wordt een groen vlak, een weg een rode lijn, een kerk een kruisje.", vb: ["bos op de foto → groen vlak op de kaart", "kerk op de foto → kruisje op de kaart"], tip: "Weglaten, vereenvoudigen, symbolen.", bron: ["les"] },
+  symbolen: { titel: "Kaartsymbolen", def: "Op een kaart worden landschapselementen voorgesteld door symbolen: punt-, lijn- en vlaksymbolen. De legende verklaart ze.", uitleg: "Puntsymbool: één plaats (kerk, station). Lijnsymbool: iets langs (weg, rivier, spoorweg). Vlaksymbool: een oppervlakte (bos, meer, bebouwing).", vb: ["✝ kerk", "rode lijn = autosnelweg", "groen vlak = bos"], tip: "Punt · Lijn · Vlak, de legende zegt wat het is.", bron: ["les"] },
+  puntsymbool: { titel: "Puntsymbool", def: "Een puntsymbool stelt een element op één plaats voor, bv. een kerk, station, kasteel of vuurtoren.", uitleg: "Meestal een klein tekentje: een kruisje, een stip, een vierkantje.", vb: ["✝ kerk", "■ station", "★ hoofdstad"], tip: "Punt = één plek.", bron: ["les"] },
+  lijnsymbool: { titel: "Lijnsymbool", def: "Een lijnsymbool stelt een element voor dat lang en smal is, bv. een weg, rivier, spoorweg, kanaal of grens.", uitleg: "De kleur en de soort lijn (vol, streepjes, dubbel) tonen wat het is.", vb: ["rode lijn = autosnelweg", "blauwe lijn = rivier", "streep-stip = grens"], tip: "Lijn = iets langs.", bron: ["les"] },
+  vlaksymbool: { titel: "Vlaksymbool", def: "Een vlaksymbool stelt een oppervlakte voor, bv. een bos, meer, akker of bebouwing.", uitleg: "Meestal een gekleurd vlak, soms met een patroontje (boompjes voor bos).", vb: ["groen = bos", "blauw = meer", "rood/roze = bebouwing"], tip: "Vlak = een stuk oppervlakte.", bron: ["les"] },
   titel: { titel: "Titel", def: "De titel vertelt het onderwerp en het gebied van de kaart.", uitleg: "Bv. ‘België: bevolkingsdichtheid’: gebied = België, onderwerp = bevolkingsdichtheid.", vb: ["Europa: reliëf"], tip: "WAT en WAAR.", bron: ["les"] },
   legende: { titel: "Legende", def: "De legende verklaart de kleuren en symbolen op de kaart.", uitleg: "Zonder legende weet je niet wat een blauwe lijn of een rood vierkantje betekent.", vb: ["blauw = water", "✈ = luchthaven"], tip: "Legende = de ‘vertaling’ van de kaart.", bron: ["les"] },
   schaal: { titel: "Schaal", def: "De schaal is de verhouding tussen de afstand op de kaart en de afstand in werkelijkheid.", uitleg: "Er zijn twee soorten: de breukschaal (1 : 50 000) en de lijnschaal (een balkje met afstanden).", vb: ["1 : 50 000", "0 — 5 km"], tip: "Schaal = hoeveel keer kleiner.", bron: ["les"] },
@@ -157,6 +173,13 @@ GEO.quiz = [
   { q: "Welke 5 kaartonderdelen leer je?", a: ["titel, legende, schaal, oriëntatie, hoogtelijnen", "titel, register, prijs, kleur, schaal", "legende, kompas, zon, GPS, atlas", "titel, auteur, datum, schaal, bladzijde"], c: 0, e: "Titel, legende, schaal, oriëntatie (noordpijl) en hoogtelijnen." },
   { q: "Wat verklaart de kleuren en symbolen op een kaart?", a: ["de legende", "de titel", "de schaal", "de noordpijl"], c: 0, e: "De legende." },
   { q: "Hoogtelijnen liggen heel dicht bij elkaar. Het terrein is daar …", a: ["steil", "vlak", "nat", "bebost"], c: 0, e: "Dicht bij elkaar = steil." },
+  { q: "Wat is een luchtfoto?", a: ["Een foto van het aardoppervlak genomen vanuit een vliegtuig of drone", "Een kaart met symbolen", "Een foto van wolken", "Een tekening van een landschap"], c: 0, e: "Luchtfoto = foto uit de lucht." },
+  { q: "Wat doe je NIET als je van een luchtfoto een kaart maakt?", a: ["Alle details zoals auto’s en schaduwen tekenen", "Verkleinen", "Vereenvoudigen", "Symbolen en kleuren gebruiken"], c: 0, e: "Een kaart is vereenvoudigd: details laat je weg." },
+  { q: "Een kerk op een kaart is meestal een …", a: ["puntsymbool", "lijnsymbool", "vlaksymbool"], c: 0, e: "Eén plaats = puntsymbool." },
+  { q: "Een autosnelweg op een kaart is een …", a: ["lijnsymbool", "puntsymbool", "vlaksymbool"], c: 0, e: "Lang en smal = lijnsymbool." },
+  { q: "Een bos op een kaart is een …", a: ["vlaksymbool", "lijnsymbool", "puntsymbool"], c: 0, e: "Een oppervlakte = vlaksymbool." },
+  { q: "Achter een naam in het register vind je …", a: ["de pagina en het kaartvak", "de hoofdstad en het aantal inwoners", "de schaal en de legende", "de breedtegraad"], c: 0, e: "Register: naam → pagina + kaartvak." },
+  { q: "Kaartvak C4 betekent …", a: ["kolom C en rij 4", "pagina C, lijn 4", "4 km ten oosten van C", "het 4de land op pagina C"], c: 0, e: "Letter + cijfer langs de rand van de kaart." },
   { q: "In de atlas zoek je een plaatsnaam alfabetisch op in …", a: ["het register", "de inhoudstafel", "de legende", "de kaartwijzer"], c: 0, e: "Het register is een alfabetische lijst met plaatsnamen." },
   { q: "Schaal 1 : 50 000. 1 cm op de kaart is in het echt …", a: ["500 m", "50 m", "5 km", "50 km"], c: 0, e: "50 000 cm = 500 m." },
   { q: "Schaal 1 : 100 000. 4 cm op de kaart is in het echt …", a: ["4 km", "40 km", "400 m", "40 m"], c: 0, e: "1 cm = 100 000 cm = 1 km, dus 4 cm = 4 km." },
@@ -170,6 +193,14 @@ GEO.quiz = [
 
 /* ---------- Sorteerspel ---------- */
 GEO.sorteer = {
+  symbolen: {
+    label: "Punt-, lijn- of vlaksymbool?",
+    manden: [{ id: "p", naam: "Puntsymbool", emoji: "📍" }, { id: "l", naam: "Lijnsymbool", emoji: "〰️" }, { id: "v", naam: "Vlaksymbool", emoji: "🟩" }],
+    items: [["kerk", "p"], ["station", "p"], ["kasteel", "p"], ["vuurtoren", "p"], ["windmolen", "p"], ["hoofdstad op een wereldkaart", "p"],
+      ["rivier", "l"], ["autosnelweg", "l"], ["spoorweg", "l"], ["landsgrens", "l"], ["kanaal", "l"], ["hoogtelijn", "l"],
+      ["bos", "v"], ["meer", "v"], ["bebouwing", "v"], ["akker", "v"], ["weiland", "v"], ["zee", "v"]],
+    uitleg: { p: "Eén plaats.", l: "Iets langs en smal.", v: "Een oppervlakte." }
+  },
   natmens: {
     label: "Natuurlijk of menselijk?",
     manden: [{ id: "n", naam: "Natuurlijk", emoji: "🌳" }, { id: "m", naam: "Menselijk", emoji: "🏘️" }],
@@ -228,6 +259,26 @@ GEO.sorteer = {
 };
 
 /* ---------- Wereldgradennet: steden ---------- */
+/* ---------- Atlasoefening: plaatsen zoeken (zelfcontrole) ----------
+   land = juiste land; ook = andere schrijfwijzen die we goedkeuren */
+GEO.plaatsen = [
+  { naam: "Brugge", land: "België", deel: "België" }, { naam: "Luik", land: "België", deel: "België" }, { naam: "Hasselt", land: "België", deel: "België" },
+  { naam: "Aarlen", land: "België", deel: "België" }, { naam: "Oostende", land: "België", deel: "België" }, { naam: "Mechelen", land: "België", deel: "België" },
+  { naam: "Lissabon", land: "Portugal", deel: "Europa" }, { naam: "Wenen", land: "Oostenrijk", deel: "Europa" }, { naam: "Praag", land: "Tsjechië", ook: ["Tsjechische Republiek", "Czechia"], deel: "Europa" },
+  { naam: "Kopenhagen", land: "Denemarken", deel: "Europa" }, { naam: "Barcelona", land: "Spanje", deel: "Europa" }, { naam: "München", land: "Duitsland", deel: "Europa" },
+  { naam: "Napels", land: "Italië", deel: "Europa" }, { naam: "Rotterdam", land: "Nederland", deel: "Europa" }, { naam: "Lyon", land: "Frankrijk", deel: "Europa" },
+  { naam: "Krakau", land: "Polen", deel: "Europa" }, { naam: "Marrakech", land: "Marokko", deel: "Afrika" }, { naam: "Kaapstad", land: "Zuid-Afrika", deel: "Afrika" },
+  { naam: "Toronto", land: "Canada", deel: "Noord-Amerika" }, { naam: "Rio de Janeiro", land: "Brazilië", deel: "Zuid-Amerika" }, { naam: "Sydney", land: "Australië", deel: "Oceanië" },
+  { naam: "Mumbai", land: "India", deel: "Azië" }, { naam: "Shanghai", land: "China", deel: "Azië" }, { naam: "Mexico-Stad", land: "Mexico", deel: "Noord-Amerika" }
+];
+
+/* ---------- Oefeneiland: fictieve atlaskaart om kaartvakken te oefenen ---------- */
+GEO.eiland = [
+  { naam: "Bergdorp", vak: "B1", x: 160, y: 70 }, { naam: "Rotsstad", vak: "C2", x: 250, y: 150 }, { naam: "Vissersdorp", vak: "A3", x: 70, y: 240 },
+  { naam: "Weidegem", vak: "D2", x: 350, y: 120 }, { naam: "Zandhaven", vak: "E4", x: 460, y: 330 }, { naam: "Bosrode", vak: "C3", x: 270, y: 260 },
+  { naam: "Kaapdorp", vak: "F2", x: 540, y: 170 }, { naam: "Molenstad", vak: "D4", x: 360, y: 350 }, { naam: "Meerkerke", vak: "B3", x: 150, y: 280 }
+];
+
 GEO.steden = [
   { naam: "Brussel", lat: 51, lon: 4 }, { naam: "New York", lat: 41, lon: -74 }, { naam: "Rio de Janeiro", lat: -23, lon: -43 },
   { naam: "Sydney", lat: -34, lon: 151 }, { naam: "Kaapstad", lat: -34, lon: 18 }, { naam: "Tokio", lat: 36, lon: 140 },
@@ -242,4 +293,33 @@ GEO.stappen = [
   { naam: "Situeren", uitleg: "Plaats bepalen op verschillende schaalniveaus.", vb: "Europa → België → provincie Antwerpen → aan de Schelde, ± 80 km van de Noordzee (51°13' NB, 4°24' OL)." },
   { naam: "Onderzoeken", uitleg: "Bronnen en relaties analyseren.", vb: "Kaart: de Schelde verbindt Antwerpen met de zee (horizontale relatie). Vlak reliëf → ruimte voor dokken en fabrieken (verticale relatie). Wegen en spoorlijnen naar Duitsland en Frankrijk." },
   { naam: "Besluiten", uitleg: "Antwoord formuleren op de vraag.", vb: "Antwerpen heeft een grote haven omdat het via de Schelde met de zee verbonden is, op vlak land ligt en goede verbindingen heeft met het binnenland van Europa." }
+];
+
+/* ---------- Oriënteren: "X ligt ten ___ van Y" ----------
+   Belgische steden: richting wordt berekend uit de coördinaten (alleen duidelijke gevallen).
+   Europese landen: vaste lijst; ok = goedgekeurde antwoorden (windrichtingen). */
+GEO.belgie = [
+  { naam: "Brussel", lat: 50.85, lon: 4.35 }, { naam: "Antwerpen", lat: 51.22, lon: 4.40 }, { naam: "Gent", lat: 51.05, lon: 3.72 },
+  { naam: "Brugge", lat: 51.21, lon: 3.22 }, { naam: "Oostende", lat: 51.23, lon: 2.92 }, { naam: "Leuven", lat: 50.88, lon: 4.70 },
+  { naam: "Mechelen", lat: 51.03, lon: 4.48 }, { naam: "Hasselt", lat: 50.93, lon: 5.34 }, { naam: "Luik", lat: 50.63, lon: 5.57 },
+  { naam: "Namen", lat: 50.47, lon: 4.87 }, { naam: "Charleroi", lat: 50.41, lon: 4.44 }, { naam: "Bergen", lat: 50.45, lon: 3.95 },
+  { naam: "Aarlen", lat: 49.68, lon: 5.82 }, { naam: "Kortrijk", lat: 50.83, lon: 3.26 }, { naam: "Genk", lat: 50.97, lon: 5.50 },
+  { naam: "Turnhout", lat: 51.32, lon: 4.94 }, { naam: "Bastenaken", lat: 50.00, lon: 5.72 }, { naam: "Doornik", lat: 50.61, lon: 3.39 },
+  { naam: "Ieper", lat: 50.85, lon: 2.89 }
+];
+GEO.landen = {
+  "Zweden": [62, 15], "Noorwegen": [61, 9], "Spanje": [40, -4], "Frankrijk": [46.5, 2.5], "Portugal": [39.5, -8], "Italië": [42.8, 12.5],
+  "Zwitserland": [46.8, 8.2], "Duitsland": [51, 10.4], "België": [50.6, 4.6], "Nederland": [52.2, 5.3], "Luxemburg": [49.8, 6.1], "Polen": [52, 19.4],
+  "Oostenrijk": [47.6, 14.1], "Denemarken": [56, 9.5], "Finland": [64, 26], "Griekenland": [39, 22], "Bulgarije": [42.7, 25.5], "Ierland": [53.2, -8],
+  "Verenigd Koninkrijk": [53, -2], "Tsjechië": [49.8, 15.5], "Hongarije": [47.2, 19.5], "Kroatië": [45.1, 15.2], "Roemenië": [45.9, 25],
+  "IJsland": [64.9, -18.6], "Estland": [58.6, 25], "Letland": [56.9, 24.6], "Oekraïne": [49, 31.5], "Slovakije": [48.7, 19.7]
+};
+GEO.landParen = [
+  ["Zweden", "Noorwegen", ["O"]], ["Noorwegen", "Zweden", ["W"]], ["Portugal", "Spanje", ["W"]], ["Italië", "Zwitserland", ["Z"]],
+  ["Duitsland", "België", ["O"]], ["Nederland", "België", ["N"]], ["Frankrijk", "België", ["Z", "ZW"]], ["Luxemburg", "België", ["ZO"]],
+  ["Polen", "Duitsland", ["O"]], ["Oostenrijk", "Duitsland", ["ZO", "Z"]], ["Denemarken", "Duitsland", ["N"]], ["Finland", "Zweden", ["O"]],
+  ["Griekenland", "Bulgarije", ["Z"]], ["Ierland", "Verenigd Koninkrijk", ["W"]], ["Verenigd Koninkrijk", "Frankrijk", ["N", "NW"]],
+  ["Tsjechië", "Duitsland", ["O", "ZO"]], ["Hongarije", "Oostenrijk", ["O"]], ["Kroatië", "Hongarije", ["Z", "ZW"]], ["Roemenië", "Hongarije", ["O"]],
+  ["IJsland", "Noorwegen", ["W"]], ["Estland", "Letland", ["N"]], ["Oekraïne", "Polen", ["O"]], ["Slovakije", "Polen", ["Z"]],
+  ["Spanje", "Frankrijk", ["ZW", "Z"]], ["België", "Nederland", ["Z"]], ["Zwitserland", "Duitsland", ["Z"]], ["Bulgarije", "Roemenië", ["Z"]]
 ];

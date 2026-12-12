@@ -107,7 +107,7 @@
     $("#t-chips").innerHTML = o.begrippen.map(k => `<button class="chip-btn" data-k="${k}">${esc(B[k].titel)}</button>`).join("");
     $$("#t-chips .chip-btn").forEach(c => c.addEventListener("click", () => openDetail(c.dataset.k, o.begrippen)));
     refreshChips();
-    const box = $("#t-game"); box.innerHTML = "";
+    const box = document.createElement("div"); box.id = "t-game"; $("#t-game").replaceWith(box);
     GAMES[o.spel](box, el => markDone(o.id, el));
     $("#t-prev").disabled = i === 0; $("#t-next").disabled = i === GEO.onderwerpen.length - 1;
   }
@@ -247,7 +247,8 @@
         <div class="ask" id="grid-q"></div><div class="answers grid-ans" id="grid-a"></div><p class="small muted">Juist: <b id="grid-n">0</b>/5</p></div>
     </div>`));
     let roseOk = 0, gridOk = 0, roseDone = false, gridDone = false;
-    const check = el => { if (roseDone && gridDone) finish(el); };
+    let oriDoneRef = () => false;
+    const check = el => { if (roseDone && gridDone && oriDoneRef()) finish(el); };
 
     // Windroos
     const rose = $("#rose", box);
@@ -350,6 +351,60 @@
       });
     }
     nextCity();
+
+    // Oriënteren: "X ligt ten ___ van Y"
+    box.appendChild(h(`<div class="card sub" style="margin-top:16px"><h3>🗺️ Ligt het ten noorden, zuiden, oosten of westen?</h3>
+      <p class="muted small">Vul de windrichting in. Tip: vertrek in gedachten vanuit de <b>tweede</b> plaats en kijk in welke richting de eerste ligt. 8 juist = ✔</p>
+      <div class="row sort-modes" id="or-m"><button class="btn ghost small-btn" data-m="be" aria-pressed="true">🇧🇪 België</button><button class="btn ghost small-btn" data-m="eu" aria-pressed="false">🇪🇺 Europa</button><button class="btn ghost small-btn" data-m="mix" aria-pressed="false">🔀 Gemengd</button></div>
+      <div class="or-grid"><div><p class="or-zin" id="or-q"></p>
+        <div class="or-rose" id="or-a">${["NW", "N", "NO", "W", "", "O", "ZW", "Z", "ZO"].map(d => d ? `<button class="btn ghost" data-d="${d}">${full[d]}en</button>` : `<span class="or-c">🧭</span>`).join("")}</div>
+        <div class="feedback" id="or-f" aria-live="polite"></div><p class="small muted">Juist: <b id="or-n">0</b>/8 · Reeks: <b id="or-s">0</b> 🔥</p></div>
+        <svg id="or-svg" viewBox="0 0 260 260" aria-label="Schets van de ligging"></svg></div></div>`));
+    let oriOk = 0, oriDone = false; oriDoneRef = () => oriDone; let oriStreak = 0, orMode = "be", oq = null;
+    const bearing = (a, b) => { const dx = (a.lon - b.lon) * Math.cos(b.lat * Math.PI / 180), dy = a.lat - b.lat; return { ang: (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360, dist: Math.hypot(dx, dy), dx, dy }; };
+    function beQ() {
+      for (let k = 0; k < 200; k++) {
+        const [a, b] = shuffle(GEO.belgie).slice(0, 2); const r = bearing(a, b);
+        const sec = Math.round(r.ang / 45) % 8, off = Math.abs(((r.ang - sec * 45) + 540) % 360 - 180);
+        if (off <= 14 && r.dist > .25) return { x: a, y: b, ok: [dirs[sec]], r };
+      }
+    }
+    function euQ() { const [x, y, ok] = pick(GEO.landParen); const X = { naam: x, lat: GEO.landen[x][0], lon: GEO.landen[x][1] }, Y = { naam: y, lat: GEO.landen[y][0], lon: GEO.landen[y][1] }; return { x: X, y: Y, ok, r: bearing(X, Y) }; }
+    function nextOri() {
+      oq = (orMode === "be" || (orMode === "mix" && Math.random() < .5)) ? beQ() : euQ();
+      $("#or-q", box).innerHTML = `<b>${oq.x.naam}</b> ligt ten <span class="blank">______</span> van <b>${oq.y.naam}</b>.`;
+      $("#or-f", box).textContent = ""; $$("#or-a button", box).forEach(b => { b.disabled = false; b.classList.remove("correct", "wrong"); });
+      drawOri(false);
+    }
+    function drawOri(show) {
+      const s = $("#or-svg", box); s.innerHTML = "";
+      sv("rect", { x: 1, y: 1, width: 258, height: 258, rx: 12, fill: "#f8fafc", stroke: "#cbd5e1" }, s);
+      sv("path", { d: "M230 18 L238 42 L230 37 L222 42 Z", fill: "#23324a" }, s); sv("text", { x: 230, y: 56, "text-anchor": "middle", "font-weight": 800, "font-size": 12 }, s).textContent = "N";
+      const c = 130, R = 85, nx = oq.r.dx / oq.r.dist, ny = oq.r.dy / oq.r.dist;
+      sv("circle", { cx: c, cy: c, r: 7, fill: "#2563eb" }, s); sv("text", { x: c, y: c + 22, "text-anchor": "middle", class: "or-lbl" }, s).textContent = oq.y.naam;
+      if (!show) { sv("text", { x: c, y: 40, "text-anchor": "middle", class: "or-lbl muted" }, s).textContent = "Waar ligt " + oq.x.naam + "?"; return; }
+      const X = c + nx * R, Y = c - ny * R;
+      sv("line", { x1: c, y1: c, x2: X, y2: Y, stroke: "#d6334a", "stroke-width": 3, "stroke-dasharray": "6 4" }, s);
+      sv("circle", { cx: X, cy: Y, r: 7, fill: "#d6334a" }, s); sv("text", { x: X, y: Y + (ny > 0 ? -12 : 22), "text-anchor": "middle", class: "or-lbl" }, s).textContent = oq.x.naam;
+    }
+    $$("#or-a button", box).forEach(b => b.addEventListener("click", () => {
+      const ok = oq.ok.includes(b.dataset.d);
+      if (ok) {
+        $$("#or-a button", box).forEach(x => x.disabled = true); b.classList.add("correct");
+        oriOk++; oriStreak++; addStars(1, b); $("#or-n", box).textContent = Math.min(oriOk, 8); $("#or-s", box).textContent = oriStreak;
+        $("#or-q", box).innerHTML = `<b>${oq.x.naam}</b> ligt ten <span class="fill">${full[b.dataset.d]}en</span> van <b>${oq.y.naam}</b>.`;
+        $("#or-f", box).innerHTML = `<span class="good">✔ Juist!</span>${oq.ok.length > 1 ? ` (${oq.ok.map(d => full[d] + "en").join(" of ")} is allebei goed)` : ""}`;
+        drawOri(true);
+        if (oriOk >= 8 && !oriDone) { oriDone = true; check(b); }
+        setTimeout(nextOri, 2200);
+      } else {
+        b.classList.add("wrong"); b.disabled = true; oriStreak = 0; $("#or-s", box).textContent = 0;
+        $("#or-f", box).innerHTML = `<span class="bad">✘ Nog niet.</span> Sta in gedachten in <b>${oq.y.naam}</b>. In welke richting moet je gaan om in <b>${oq.x.naam}</b> te komen?`;
+      }
+    }));
+    $$("#or-m button", box).forEach(b => b.addEventListener("click", () => { orMode = b.dataset.m; $$("#or-m button", box).forEach(x => x.setAttribute("aria-pressed", x === b)); nextOri(); }));
+    nextOri();
+
   };
 
   /* --- 5. Kaartonderdelen + schaal --- */
@@ -453,6 +508,221 @@
     }
     $("#sc-next", box).addEventListener("click", newQ);
     newQ();
+  };
+
+  /* --- 5. Van landschap naar kaart --- */
+  // Kleine SVG-tekening van een kaartsymbool
+  function symbolSVG(id, w = 90, hgt = 56) {
+    const s = sv("svg", { viewBox: "0 0 90 56", width: w, height: hgt, class: "sym" });
+    sv("rect", { x: 1, y: 1, width: 88, height: 54, rx: 6, fill: "#fffef5", stroke: "#cbd5e1" }, s);
+    const D = {
+      kerk: () => { sv("path", { d: "M45 14 L45 42 M35 24 L55 24", stroke: "#111", "stroke-width": 4 }, s); },
+      station: () => { sv("path", { d: "M5 34 L85 22", stroke: "#111", "stroke-width": 3 }, s); sv("rect", { x: 38, y: 20, width: 14, height: 14, fill: "#111" }, s); },
+      spoorweg: () => { sv("path", { d: "M5 28 L85 28", stroke: "#111", "stroke-width": 3 }, s); for (let x = 10; x < 85; x += 10) sv("path", { d: `M${x} 22 L${x} 34`, stroke: "#111", "stroke-width": 2 }, s); },
+      autosnelweg: () => { sv("path", { d: "M5 28 L85 28", stroke: "#dc2626", "stroke-width": 9 }, s); sv("path", { d: "M5 28 L85 28", stroke: "#fde047", "stroke-width": 3 }, s); },
+      rivier: () => { sv("path", { d: "M5 32 C 25 14, 40 44, 60 24 S 80 22, 85 26", stroke: "#2563eb", "stroke-width": 4, fill: "none" }, s); },
+      grens: () => { sv("path", { d: "M5 28 L85 28", stroke: "#7c3aed", "stroke-width": 3, "stroke-dasharray": "12 4 3 4" }, s); },
+      hoogtelijn: () => { sv("path", { d: "M5 40 C 25 10, 60 10, 85 38", stroke: "#a16207", "stroke-width": 2, fill: "none" }, s); sv("text", { x: 40, y: 22, "font-size": 9, fill: "#a16207" }, s).textContent = "50"; },
+      bos: () => { sv("rect", { x: 10, y: 10, width: 70, height: 36, fill: "#86c98a" }, s); [[22, 22], [40, 30], [58, 20], [68, 36], [28, 38]].forEach(([x, y]) => sv("circle", { cx: x, cy: y, r: 3, fill: "#166534" }, s)); },
+      bebouwing: () => { sv("rect", { x: 10, y: 10, width: 70, height: 36, fill: "#f9a8a8" }, s); [[18, 16], [40, 16], [58, 28], [24, 32]].forEach(([x, y]) => sv("rect", { x, y, width: 12, height: 8, fill: "#7f1d1d" }, s)); },
+      meer: () => { sv("ellipse", { cx: 45, cy: 28, rx: 34, ry: 17, fill: "#93c5fd", stroke: "#2563eb", "stroke-width": 1.5 }, s); },
+      akker: () => { sv("rect", { x: 10, y: 10, width: 70, height: 36, fill: "#fde68a" }, s); for (let y = 16; y < 46; y += 7) sv("path", { d: `M10 ${y} L80 ${y}`, stroke: "#d97706", "stroke-width": 1 }, s); },
+      weiland: () => { sv("rect", { x: 10, y: 10, width: 70, height: 36, fill: "#d9f99d" }, s); [[20, 20], [45, 18], [65, 26], [30, 36], [58, 40]].forEach(([x, y]) => sv("path", { d: `M${x - 3} ${y} L${x} ${y - 5} L${x + 3} ${y}`, stroke: "#4d7c0f", fill: "none" }, s)); }
+    };
+    D[id](); return s;
+  }
+  const SYM = { kerk: ["kerk", "p"], station: ["station", "p"], spoorweg: ["spoorweg", "l"], autosnelweg: ["autosnelweg", "l"], rivier: ["rivier", "l"], grens: ["grens", "l"], hoogtelijn: ["hoogtelijn", "l"], bos: ["bos", "v"], bebouwing: ["bebouwing", "v"], meer: ["meer", "v"], akker: ["akker", "v"], weiland: ["weiland", "v"] };
+
+  GAMES.naarkaart = (box, finish) => {
+    box.appendChild(h(`<div>
+      <div class="card sub"><h3>🛩️ Van luchtfoto naar kaart</h3>
+        <p class="muted small">Sleep de schuifbalk. Links zie je de luchtfoto, rechts de kaart van <b>hetzelfde</b> gebied.</p>
+        <div class="ph-wrap"><svg id="ph" viewBox="0 0 600 340" aria-label="Luchtfoto en kaart van hetzelfde gebied"></svg></div>
+        <input type="range" id="ph-r" min="0" max="600" value="300" aria-label="Schuif tussen luchtfoto en kaart">
+        <div class="row ph-legend" id="ph-leg"></div>
+        <details class="howto" open><summary>Wat verandert er van luchtfoto naar kaart?</summary>
+          <ul><li><b>Verkleinen</b> met een schaal.</li><li><b>Vereenvoudigen:</b> auto’s, schaduwen en losse bomen laat je weg.</li><li><b>Symbolen en kleuren</b> voor de landschapselementen, verklaard in de <b>legende</b>.</li><li><b>Namen</b>, een <b>titel</b> en een <b>noordpijl</b> toevoegen.</li></ul></details>
+      </div>
+      <div class="two" style="margin-top:16px">
+        <div class="card sub"><h3>🔣 Symbolenspel</h3><p class="muted small">Welk landschapselement hoort bij het symbool? 6 juist = ✔</p>
+          <div class="sym-q" id="sy-q"></div><div class="answers sym-ans" id="sy-a"></div><div class="feedback" id="sy-f"></div><p class="small muted">Juist: <b id="sy-n">0</b>/6</p></div>
+        <div class="card sub"><h3>🏝️ Oefeneiland: register en kaartvak</h3><p class="muted small">Gebruik het register en tik op het juiste kaartvak. 5 juist = ✔</p>
+          <div class="isl-wrap"><svg id="isl" viewBox="0 0 640 450" aria-label="Fictieve atlaskaart Oefeneiland"></svg>
+            <div class="reg card"><b>Register</b><ul id="reg"></ul></div></div>
+          <div class="ask" id="is-q"></div><p class="small muted">Juist: <b id="is-n">0</b>/5</p></div>
+      </div>
+      <div class="card sub" style="margin-top:16px"><h3>📕 Zoek in je atlas (Plantyn Algemene Wereldatlas)</h3>
+        <p class="small">Neem je atlas. Zoek elke plaats in het <b>register</b> en vul de <b>pagina</b>, het <b>kaartvak</b> en het <b>land</b> in. Het land wordt meteen nagekeken. Pagina en kaartvak kijkt mama of papa na met de knop onderaan.</p>
+        <div class="atlas-tbl" id="at"></div>
+        <div class="row" style="margin-top:10px"><button class="btn yellow small-btn" id="at-new">🔀 Nieuwe lijst</button><button class="btn ghost small-btn" id="at-parent">👨‍👩‍👦 Ouder-controle</button></div>
+        <div id="at-p" hidden></div>
+      </div></div>`));
+    let syOk = 0, isOk = 0, syDone = false, isDone = false, sortDone = false;
+    const check = el => { if (syDone && isDone && sortDone) finish(el); };
+
+    /* Luchtfoto ↔ kaart */
+    const ph = $("#ph", box);
+    const defs = sv("defs", {}, ph);
+    const cp = sv("clipPath", { id: "mapclip" }, defs); const cr = sv("rect", { x: 300, y: 0, width: 300, height: 340 }, cp);
+    const pa = sv("pattern", { id: "ph-akker", width: 10, height: 10, patternUnits: "userSpaceOnUse", patternTransform: "rotate(25)" }, defs);
+    sv("rect", { width: 10, height: 10, fill: "#c9b46a" }, pa); sv("rect", { width: 10, height: 3, fill: "#a8914c" }, pa);
+    const pw = sv("pattern", { id: "ph-wei", width: 12, height: 12, patternUnits: "userSpaceOnUse" }, defs);
+    sv("rect", { width: 12, height: 12, fill: "#6f9a4b" }, pw); sv("circle", { cx: 3, cy: 4, r: 1.5, fill: "#5d8a3d" }, pw); sv("circle", { cx: 9, cy: 9, r: 1.5, fill: "#82ad5c" }, pw);
+    const shapes = {
+      weiland: "M0 0 L260 0 L230 150 L0 170 Z", akker: "M260 0 L600 0 L600 120 L380 140 L230 150 Z", bos: "M0 170 L230 150 L210 340 L0 340 Z",
+      dorp: "M380 140 L600 120 L600 250 L420 260 Z", akker2: "M230 150 L380 140 L420 260 L600 250 L600 340 L210 340 Z"
+    };
+    const river = "M0 235 C 100 222, 150 262, 250 250 S 420 300, 600 290", road = "M260 0 C 280 80, 330 130, 400 200 S 520 300, 560 340", rail = "M0 120 L600 200";
+    // Foto-laag
+    const P = sv("g", {}, ph);
+    sv("path", { d: shapes.weiland, fill: "url(#ph-wei)" }, P); sv("path", { d: shapes.akker, fill: "url(#ph-akker)" }, P);
+    sv("path", { d: shapes.akker2, fill: "#9fae5a" }, P); sv("path", { d: shapes.dorp, fill: "#8c9a7a" }, P); sv("path", { d: shapes.bos, fill: "#2f5d2a" }, P);
+    for (let i = 0; i < 90; i++) { const x = (i * 37) % 210 + 5, y = 160 + (i * 53) % 175; if (y > 170 - x * 0.09) sv("circle", { cx: x, cy: y, r: 7 + (i % 4), fill: i % 3 ? "#244d20" : "#3b7432", opacity: .9 }, P); }
+    sv("ellipse", { cx: 120, cy: 70, rx: 60, ry: 32, fill: "#3a6f7d" }, P); sv("ellipse", { cx: 112, cy: 64, rx: 40, ry: 14, fill: "#5d93a0", opacity: .6 }, P);
+    sv("path", { d: river, stroke: "#2f5f6b", "stroke-width": 13, fill: "none" }, P);
+    sv("path", { d: rail, stroke: "#6b6b6b", "stroke-width": 6 }, P); sv("path", { d: rail, stroke: "#3f3f3f", "stroke-width": 2, "stroke-dasharray": "2 3" }, P);
+    sv("path", { d: road, stroke: "#7d7d7d", "stroke-width": 12, fill: "none" }, P); sv("path", { d: road, stroke: "#e5e5e5", "stroke-width": 1.5, "stroke-dasharray": "8 8", fill: "none" }, P);
+    [[300, 72], [355, 150], [470, 262]].forEach(([x, y], i) => sv("rect", { x, y, width: 8, height: 5, fill: ["#e11d48", "#1d4ed8", "#facc15"][i], transform: `rotate(55 ${x} ${y})` }, P));
+    for (let i = 0; i < 16; i++) { const x = 420 + (i % 6) * 28 + (i % 2) * 6, y = 150 + Math.floor(i / 6) * 32 + (i % 3) * 4; sv("rect", { x: x + 3, y: y + 3, width: 18, height: 14, fill: "#000", opacity: .25 }, P); sv("rect", { x, y, width: 18, height: 14, fill: i % 3 ? "#a3392f" : "#6b6b6b" }, P); sv("path", { d: `M${x} ${y + 7} L${x + 18} ${y + 7}`, stroke: "#5a1f19", "stroke-width": 1 }, P); }
+    sv("rect", { x: 500, y: 172, width: 12, height: 26, fill: "#9ca3af" }, P); sv("rect", { x: 494, y: 196, width: 24, height: 14, fill: "#6b7280" }, P);
+    // Kaart-laag
+    const M = sv("g", { "clip-path": "url(#mapclip)" }, ph);
+    sv("rect", { width: 600, height: 340, fill: "#fffef5" }, M);
+    sv("path", { d: shapes.weiland, fill: "#d9f99d" }, M); sv("path", { d: shapes.akker, fill: "#fde68a" }, M); sv("path", { d: shapes.akker2, fill: "#fde68a" }, M);
+    sv("path", { d: shapes.dorp, fill: "#f9a8a8" }, M); sv("path", { d: shapes.bos, fill: "#86c98a" }, M);
+    for (let i = 0; i < 30; i++) { const x = (i * 41) % 190 + 12, y = 185 + (i * 29) % 145; sv("circle", { cx: x, cy: y, r: 2.5, fill: "#166534" }, M); }
+    sv("ellipse", { cx: 120, cy: 70, rx: 60, ry: 32, fill: "#93c5fd", stroke: "#2563eb", "stroke-width": 1.5 }, M);
+    sv("path", { d: river, stroke: "#2563eb", "stroke-width": 5, fill: "none" }, M);
+    sv("path", { d: rail, stroke: "#111", "stroke-width": 3 }, M); for (let x = 10; x < 600; x += 16) { const y = 120 + x * 80 / 600; sv("path", { d: `M${x} ${y - 5} L${x} ${y + 5}`, stroke: "#111", "stroke-width": 1.5 }, M); }
+    sv("path", { d: road, stroke: "#dc2626", "stroke-width": 8, fill: "none" }, M); sv("path", { d: road, stroke: "#fde047", "stroke-width": 2.5, fill: "none" }, M);
+    sv("path", { d: "M506 172 L506 200 M496 182 L516 182", stroke: "#111", "stroke-width": 4 }, M);
+    sv("rect", { x: 462, y: 175, width: 12, height: 12, fill: "#111" }, M);
+    const lab = (x, y, t, st = "") => { const e = sv("text", { x, y, class: "ph-t " + st }, M); e.textContent = t; };
+    lab(120, 74, "Blauwmeer", "it"); lab(510, 240, "MEERDORP"); lab(90, 300, "Donkerbos", "it"); lab(330, 30, "N12", "rd"); lab(150, 225, "Kleibeek", "it bl");
+    sv("path", { d: "M570 20 L580 50 L570 44 L560 50 Z", fill: "#111" }, M); lab(570, 64, "N");
+    const div = sv("g", {}, ph); const dl = sv("line", { x1: 300, x2: 300, y1: 0, y2: 340, stroke: "#fff", "stroke-width": 4 }, div);
+    const tl = sv("text", { x: 10, y: 22, class: "ph-tag" }, ph); tl.textContent = "LUCHTFOTO";
+    const tr = sv("text", { x: 590, y: 22, class: "ph-tag", "text-anchor": "end" }, ph); tr.textContent = "KAART";
+    $("#ph-r", box).addEventListener("input", e => { const v = +e.target.value; cr.setAttribute("x", v); cr.setAttribute("width", 600 - v); dl.setAttribute("x1", v); dl.setAttribute("x2", v); });
+    const leg = $("#ph-leg", box);
+    ["meer", "rivier", "bos", "weiland", "akker", "bebouwing", "autosnelweg", "spoorweg", "kerk", "station"].forEach(k => { const d = document.createElement("span"); d.className = "leg-i"; d.appendChild(symbolSVG(k, 46, 28)); d.append(" " + SYM[k][0]); leg.appendChild(d); });
+
+    /* Symbolenspel */
+    const keys = Object.keys(SYM); let last = null;
+    function nextSym() {
+      let k; do { k = pick(keys); } while (k === last); last = k;
+      const reverse = Math.random() < .4;
+      const q = $("#sy-q", box), a = $("#sy-a", box); q.innerHTML = ""; a.innerHTML = ""; $("#sy-f", box).textContent = "";
+      const opts = shuffle([k, ...shuffle(keys.filter(x => x !== k)).slice(0, 3)]);
+      if (!reverse) {
+        q.append("Wat stelt dit symbool voor?"); const w = document.createElement("div"); w.className = "sym-big"; w.appendChild(symbolSVG(k, 180, 112)); q.appendChild(w);
+        opts.forEach(o => { const b = document.createElement("button"); b.className = "answer"; b.textContent = SYM[o][0]; b.addEventListener("click", () => ans(o === k, b, k)); a.appendChild(b); });
+      } else {
+        q.innerHTML = `Welk symbool hoort bij <b>${SYM[k][0]}</b>?`;
+        opts.forEach(o => { const b = document.createElement("button"); b.className = "answer sym-opt"; b.setAttribute("aria-label", SYM[o][0]); b.appendChild(symbolSVG(o, 90, 56)); b.addEventListener("click", () => ans(o === k, b, k)); a.appendChild(b); });
+      }
+    }
+    function ans(ok, b, k) {
+      $$("#sy-a .answer", box).forEach(x => x.disabled = true);
+      const soort = { p: "puntsymbool", l: "lijnsymbool", v: "vlaksymbool" }[SYM[k][1]];
+      if (ok) { b.classList.add("correct"); syOk++; addStars(1, b); $("#sy-n", box).textContent = Math.min(syOk, 6); $("#sy-f", box).innerHTML = `<span class="good">✔ Juist!</span> ${SYM[k][0]} is een <b>${soort}</b>.`; if (syOk >= 6 && !syDone) { syDone = true; check(b); } }
+      else { b.classList.add("wrong"); $("#sy-f", box).innerHTML = `<span class="bad">✘</span> Het was <b>${SYM[k][0]}</b> (${soort}).`; }
+      setTimeout(nextSym, ok ? 1300 : 2400);
+    }
+    nextSym();
+
+    /* Oefeneiland */
+    const isl = $("#isl", box); const C = "ABCDEF";
+    sv("rect", { x: 40, y: 30, width: 600, height: 400, fill: "#bfdbfe" }, isl);
+    sv("path", { d: "M90 90 C 120 40, 250 40, 330 70 S 560 60, 600 150 S 580 330, 520 380 S 330 410, 250 390 S 80 380, 60 300 S 60 140, 90 90 Z", fill: "#e7f5c9", stroke: "#4d7c0f", "stroke-width": 2 }, isl);
+    sv("path", { d: "M260 160 C 300 220, 330 260, 380 300 S 450 360, 470 400", stroke: "#2563eb", "stroke-width": 4, fill: "none" }, isl);
+    sv("ellipse", { cx: 200, cy: 140, rx: 50, ry: 26, fill: "#a16207", opacity: .25 }, isl);
+    for (let i = 0; i <= 6; i++) sv("line", { x1: 40 + i * 100, x2: 40 + i * 100, y1: 30, y2: 430, class: "isl-gl" }, isl);
+    for (let j = 0; j <= 4; j++) sv("line", { x1: 40, x2: 640, y1: 30 + j * 100, y2: 30 + j * 100, class: "isl-gl" }, isl);
+    for (let i = 0; i < 6; i++) { const t = sv("text", { x: 90 + i * 100, y: 22, class: "isl-ax" }, isl); t.textContent = C[i]; }
+    for (let j = 0; j < 4; j++) { const t = sv("text", { x: 22, y: 86 + j * 100, class: "isl-ax" }, isl); t.textContent = j + 1; }
+    const cells = sv("g", {}, isl);
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const r = sv("rect", { x: 40 + i * 100, y: 30 + j * 100, width: 100, height: 100, class: "isl-cell", "data-v": C[i] + (j + 1), tabindex: 0, role: "button", "aria-label": "kaartvak " + C[i] + (j + 1) }, cells); }
+    GEO.eiland.forEach(t => { sv("circle", { cx: t.x + 40, cy: t.y + 30, r: 6, fill: "#111", "pointer-events": "none" }, isl); const e = sv("text", { x: t.x + 50, y: t.y + 34, class: "isl-t" }, isl); e.textContent = t.naam; });
+    $("#reg", box).innerHTML = [...GEO.eiland].sort((a, b) => a.naam.localeCompare(b.naam)).map(t => `<li><span>${t.naam}</span><span>24 ${t.vak}</span></li>`).join("");
+    let iq = null, lastT = null;
+    function nextIsl() {
+      let t; do { t = pick(GEO.eiland); } while (t === lastT); lastT = t;
+      iq = Math.random() < .6 ? { type: "find", t } : { type: "which", t };
+      $$(".isl-cell", isl).forEach(c => c.classList.remove("hit", "miss"));
+      if (iq.type === "find") $("#is-q", box).innerHTML = `Zoek <b>${t.naam}</b> in het register en tik op het juiste <b>kaartvak</b>.`;
+      else {
+        $("#is-q", box).innerHTML = `Welke plaats ligt in kaartvak <b>${t.vak}</b>?<div class="row" style="margin-top:8px">${shuffle([t, ...shuffle(GEO.eiland.filter(x => x !== t)).slice(0, 3)]).map(o => `<button class="btn ghost small-btn" data-n="${o.naam}">${o.naam}</button>`).join("")}</div>`;
+        $$("#is-q button", box).forEach(b => b.addEventListener("click", () => islRes(b.dataset.n === t.naam, b, t)));
+      }
+    }
+    function islRes(ok, el, t) {
+      if (ok) { isOk++; addStars(1, el); $("#is-n", box).textContent = Math.min(isOk, 5); $("#is-q", box).innerHTML = `<span class="good">✔ Juist!</span> ${t.naam} ligt in kaartvak ${t.vak} (kolom ${t.vak[0]}, rij ${t.vak[1]}).`; if (isOk >= 5 && !isDone) { isDone = true; check(el); } setTimeout(nextIsl, 1500); }
+      else { bump($("#is-q", box)); if (iq.type === "which") { el.disabled = true; el.classList.add("wrong-btn"); } }
+    }
+    $$(".isl-cell", isl).forEach(c => {
+      const go = () => {
+        if (!iq || iq.type !== "find") return;
+        if (c.dataset.v === iq.t.vak) { c.classList.add("hit"); islRes(true, c, iq.t); iq = null; }
+        else { c.classList.add("miss"); setTimeout(() => c.classList.remove("miss"), 600); bump($("#is-q", box)); $("#is-q", box).innerHTML = `Dat is kaartvak <b>${c.dataset.v}</b>. Kijk in het register: ${iq.t.naam} → <b>24 ${iq.t.vak}</b>. Zoek letter ${iq.t.vak[0]} boven en cijfer ${iq.t.vak[1]} links.`; }
+      };
+      c.addEventListener("click", go); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    nextIsl();
+
+    /* Atlasoefening (zelfcontrole) */
+    const norm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "");
+    let atlas = store.get("atlas", {});
+    let list = store.get("atlasList", null);
+    const newList = () => { list = shuffle(GEO.plaatsen).slice(0, 8).map(p => p.naam); store.set("atlasList", list); };
+    if (!list) newList();
+    function renderAtlas() {
+      const t = $("#at", box);
+      t.innerHTML = `<div class="at-row at-h"><span>Plaats</span><span>Pagina</span><span>Kaartvak</span><span>Land</span><span></span></div>` + list.map(n => {
+        const a = atlas[n] || {};
+        return `<div class="at-row" data-n="${esc(n)}"><b>${esc(n)}</b>
+          <input inputmode="numeric" data-f="p" value="${esc(a.p || "")}" aria-label="Pagina voor ${esc(n)}" placeholder="blz.">
+          <input data-f="v" value="${esc(a.v || "")}" aria-label="Kaartvak voor ${esc(n)}" placeholder="bv. C4" maxlength="5">
+          <input data-f="l" value="${esc(a.l || "")}" aria-label="Land voor ${esc(n)}" placeholder="land">
+          <span class="at-st"></span><button class="at-hint" type="button" title="Tip" aria-label="Tip voor ${esc(n)}">💡</button></div>`;
+      }).join("");
+      $$(".at-row[data-n]", t).forEach(row => {
+        const n = row.dataset.n, pl = GEO.plaatsen.find(p => p.naam === n);
+        const st = $(".at-st", row);
+        const evalLand = (award) => {
+          const v = $("[data-f=l]", row).value; if (!v.trim()) { st.textContent = ""; row.classList.remove("ok", "bad"); return; }
+          const ok = [pl.land, ...(pl.ook || [])].some(x => norm(x) === norm(v));
+          st.textContent = ok ? "✔" : "✘"; row.classList.toggle("ok", ok); row.classList.toggle("bad", !ok);
+          if (ok && award && !(atlas[n] || {}).landOk) { atlas[n] = { ...(atlas[n] || {}), landOk: true }; store.set("atlas", atlas); addStars(1, row); }
+        };
+        $$("input", row).forEach(inp => inp.addEventListener("change", () => {
+          atlas[n] = { ...(atlas[n] || {}), [inp.dataset.f]: inp.dataset.f === "v" ? inp.value.toUpperCase().trim() : inp.value.trim() };
+          if (inp.dataset.f === "v") inp.value = atlas[n].v;
+          store.set("atlas", atlas); if (inp.dataset.f === "l") evalLand(true);
+        }));
+        $(".at-hint", row).addEventListener("click", () => { st.innerHTML = `<span class="small">${esc(pl.deel === "België" ? "in België" : "in " + pl.deel)}</span>`; });
+        evalLand(false);
+      });
+    }
+    renderAtlas();
+    $("#at-new", box).addEventListener("click", () => { newList(); renderAtlas(); $("#at-p", box).hidden = true; });
+    $("#at-parent", box).addEventListener("click", () => {
+      const p = $("#at-p", box); p.hidden = !p.hidden; if (p.hidden) return;
+      p.innerHTML = `<div class="parent card"><p><b>Voor mama of papa:</b> controleer pagina en kaartvak in de atlas en vink aan wat juist is (+1 ⭐ per plaats).</p>` + list.map(n => {
+        const a = atlas[n] || {}, pl = GEO.plaatsen.find(x => x.naam === n);
+        return `<label class="par-row"><input type="checkbox" data-n="${esc(n)}" ${a.ok ? "checked" : ""}> <b>${esc(n)}</b>: blz. ${esc(a.p || "–")}, vak ${esc(a.v || "–")}, land ${esc(a.l || "–")} <span class="muted small">(juist land: ${esc(pl.land)})</span></label>`;
+      }).join("") + `</div>`;
+      $$("input[type=checkbox]", p).forEach(cb => cb.addEventListener("change", () => {
+        const n = cb.dataset.n; const was = !!(atlas[n] || {}).ok;
+        atlas[n] = { ...(atlas[n] || {}), ok: cb.checked }; store.set("atlas", atlas);
+        if (cb.checked && !was) addStars(1, cb);
+      }));
+    });
+
+    // Sorteerspel punt / lijn / vlak
+    box.appendChild(h(`<p style="margin-top:18px">🧩 <b>Opdracht:</b> is het een punt-, lijn- of vlaksymbool?</p>`));
+    const sb = document.createElement("div"); box.appendChild(sb);
+    mountSort(sb, ["symbolen"], el => { sortDone = true; check(el); }, 9);
   };
 
   /* --- 6. Stappenplan --- */

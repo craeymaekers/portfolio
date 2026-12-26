@@ -1,6 +1,6 @@
 # Christophe Raeymaekers: interactive CV
 
-A single-page portfolio, built with plain HTML, CSS and JavaScript (no build step).
+A single-file CV and portfolio: everything (HTML, CSS and JavaScript) lives in `index.html`, with no build step.
 
 ## Run locally
 
@@ -12,15 +12,16 @@ Then open http://localhost:8000.
 
 ## Publish on GitHub Pages
 
-Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)`.
+Settings → Pages → Build and deployment → Source: **Deploy from a branch**, then pick the branch to publish## Edit the content
 
-## Add your photo
+Everything is in `index.html`:
 
-Put a photo at `assets/photo.jpg`, then in `index.html` replace the `<div class="monogram">` inside `.portrait` with:
+- **Role cards** are plain HTML in the Experience section. Each bullet has `data-tags` with the lenses it belongs to: `pmo`, `prog`, `ai`, `fin`, `people`. Lens counts update automatically.
+- **Metric cards** list the role cards (`data-roles`) and timeline rows (`data-rows`) they light up.
+- **The timeline** is the `rows` list in the script. Dates are decimal years (`ym(2024, 10)` is October 2024), `"now"` means ongoing, `est: true` draws a hatched bar for approximate timing, and `role` links a row to its card.
+- **Print / Save as PDF** uses the `@media print` rules at the end of the stylesheet.
 
-```html
-<img src="assets/photo.jpg" alt="Christophe Raeymaekers">
-```
+stophe-Raeymaekers-CV.pdf`.
 
 ## Leerhoek (educational pages)
 

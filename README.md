@@ -14,6 +14,14 @@ Then open http://localhost:8000.
 
 Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)`.
 
-## Edit the career plan
+## Add your photo
 
-The Gantt chart at the top of `index.html` is plain HTML. Each row sets its start and end year with `--s` and `--e` (decimals for months, so October 2024 is `2024.75`), and each milestone diamond sets `--m`. Bars marked `data-live` and the amber today line follow the current date automatically.
+Put a photo at `assets/photo.jpg`, then in `index.html` replace the `<div class="monogram">` inside `.portrait` with:
+
+```html
+<img src="assets/photo.jpg" alt="Christophe Raeymaekers">
+```
+
+## Leerhoek (educational pages)
+
+The Leerhoek study pages moved to their own repository, [craeymaekers/leren](https://github.com/craeymaekers/leren), hosted at https://craeymaekers.github.io/leren/. The `leren/` folder here only holds redirect pages so old links keep working.

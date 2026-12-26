@@ -1,6 +1,6 @@
 # Christophe Raeymaekers: interactive CV
 
-A single-page portfolio, built with plain HTML, CSS and JavaScript (no build step).
+A single-file CV and portfolio: everything (HTML, CSS and JavaScript) lives in `index.html`, with no build step.
 
 ## Run locally
 
@@ -12,19 +12,16 @@ Then open http://localhost:8000.
 
 ## Publish on GitHub Pages
 
-Settings → Pages → Build and deployment → Source: **Deploy from a branch**, then pick the branch to publish and the `/ (root)` folder.
+Settings → Pages → Build and deployment → Source: **Deploy from a branch**, then pick the branch to publish## Edit the content
 
-## Edit the career chart
+Everything is in `index.html`:
 
-The page is the CV drawn as a Gantt chart. All rows live in the `groups` list at the top of `script.js`:
+- **Role cards** are plain HTML in the Experience section. Each bullet has `data-tags` with the lenses it belongs to: `pmo`, `prog`, `ai`, `fin`, `people`. Lens counts update automatically.
+- **Metric cards** list the role cards (`data-roles`) and timeline rows (`data-rows`) they light up.
+- **The timeline** is the `rows` list in the script. Dates are decimal years (`ym(2024, 10)` is October 2024), `"now"` means ongoing, `est: true` draws a hatched bar for approximate timing, and `role` links a row to its card.
+- **Print / Save as PDF** uses the `@media print` rules at the end of the stylesheet.
 
-- `type`: `task` (a bar), `summary` (a bar that opens into `kids`), `ms` (a milestone diamond) or `msgroup` (a row of milestones).
-- `s` and `e`: start and end as decimal years, so October 2024 is `ym(2024, 10)`. Use `"now"` for work that is still going on.
-- `m`: the date of a milestone.
-- `est: true` draws a hatched bar for approximate timing; `fade: true` fades the start for things in use whose start date isn't listed.
-- `details`, `note` and `play` fill the details panel; `status` and `team` feed the readout that follows the blue line.
-
-The downloadable CV is `assets/Christophe-Raeymaekers-CV.pdf`.
+stophe-Raeymaekers-CV.pdf`.
 
 ## Leerhoek (educational pages)
 

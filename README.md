@@ -12,15 +12,19 @@ Then open http://localhost:8000.
 
 ## Publish on GitHub Pages
 
-Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)`.
+Settings → Pages → Build and deployment → Source: **Deploy from a branch**, then pick the branch to publish and the `/ (root)` folder.
 
-## Add your photo
+## Edit the career chart
 
-Put a photo at `assets/photo.jpg`, then in `index.html` replace the `<div class="monogram">` inside `.portrait` with:
+The page is the CV drawn as a Gantt chart. All rows live in the `groups` list at the top of `script.js`:
 
-```html
-<img src="assets/photo.jpg" alt="Christophe Raeymaekers">
-```
+- `type`: `task` (a bar), `summary` (a bar that opens into `kids`), `ms` (a milestone diamond) or `msgroup` (a row of milestones).
+- `s` and `e`: start and end as decimal years, so October 2024 is `ym(2024, 10)`. Use `"now"` for work that is still going on.
+- `m`: the date of a milestone.
+- `est: true` draws a hatched bar for approximate timing; `fade: true` fades the start for things in use whose start date isn't listed.
+- `details`, `note` and `play` fill the details panel; `status` and `team` feed the readout that follows the blue line.
+
+The downloadable CV is `assets/Christophe-Raeymaekers-CV.pdf`.
 
 ## Leerhoek (educational pages)
 

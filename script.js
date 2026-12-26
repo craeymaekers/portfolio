@@ -5,7 +5,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ================= Time ================= */
-  const FROM = 2002, TO = 2027, SPAN = TO - FROM;
+  const FROM = 2002, TO = 2027, SPAN = TO - FROM, START = 2003; // START: first listed role
   const today = new Date();
   const NOW = today.getFullYear() + today.getMonth() / 12 + (today.getDate() - 1) / 365;
   const ym = (y, m) => y + (m - 1) / 12;
@@ -50,9 +50,28 @@
 
   const groups = [
     { name: "Experience", items: [
-      { id: "deloitte", type: "task", label: "IT support and technical service", sub: "Deloitte and Kodak, Brussels", s: 2002, e: 2014,
-        status: "EMEA support, incident management and company-wide technology rollouts.", team: null,
-        details: ["EMEA support with SLA-based incident management.", "Training, mentoring and company-wide technology rollouts."] },
+      { id: "kodak", type: "summary", label: "Technical engineer", sub: "Eastman Kodak, Brussels", s: 2003, e: ym(2007, 4), open: false,
+        details: ["Repaired digital cameras and kept spare parts in stock.",
+          "Started as a service engineer on the technical side and moved to stock management (logistics) after three years."],
+        kids: [
+          { id: "kodak-svc", type: "task", est: true, label: "Service engineer", sub: "Eastman Kodak", s: 2003, e: 2006,
+            status: "Repairing digital cameras and lenses, and tracing faults to the failing part.", team: null,
+            note: "The move to stock management came after about three years, so it is placed in 2006.",
+            details: ["Repaired digital cameras and lenses and replaced fuses on power boards.",
+              "Troubleshot faulty units to find which part was causing the fault."] },
+          { id: "kodak-stock", type: "task", est: true, label: "Stock management (logistics)", sub: "Eastman Kodak", s: 2006, e: ym(2007, 4),
+            status: "Managing spare-parts stock and reporting on parts cost.", team: null,
+            note: "The move to stock management came after about three years, so it is placed in 2006.",
+            details: ["Managed the spare-parts stock.",
+              "Supplied external repair centres with parts salvaged from dead-on-arrival units, to cut repair costs.",
+              "Ran reports and statistics on which parts were used most and cost most: a cost and revenue analysis."] },
+        ] },
+      { id: "deloitte", type: "task", label: "Front office IT officer", sub: "Deloitte Belgium", s: ym(2007, 4), e: ym(2012, 5),
+        status: "Supporting Deloitte Belgium's staff and training new IT colleagues.", team: null,
+        details: ["IT support for Deloitte Belgium's internal staff, hardware and software: Windows problems from blue screens to failed updates, Microsoft Office, AuditSystem 2.0, printers, iPhones, fax, connectivity and viruses.",
+          "Repaired laptops, from replacing keyboards to troubleshooting water damage.",
+          "Managed the Phoenix 2.0 call-handling system: users, categories and set-up.",
+          "Trained newly hired IT colleagues."] },
       { id: "gkg-po", type: "task", label: "Product owner and project manager", sub: "Global Kapital Group, Istanbul", s: 2014, e: 2019,
         status: "Shipping CRM, partner, risk and trading platforms end to end.", team: null,
         details: ["End-to-end delivery: discovery, process modelling, backlog, release management, UAT and adoption.",
@@ -142,7 +161,7 @@
     if (it.kids) walk(it.kids, it);
   });
   groups.forEach((g) => walk(g.items, null));
-  const roles = ["deloitte", "gkg-po", "gkg-pmo", "taurex-hpm", "taurex-dir"].map((id) => byId.get(id));
+  const roles = ["kodak-svc", "kodak-stock", "deloitte", "gkg-po", "gkg-pmo", "taurex-hpm", "taurex-dir"].map((id) => byId.get(id));
   const certs = all.filter((i) => i.cert);
 
   /* ================= Render rows ================= */
@@ -266,18 +285,18 @@
       r.classList.toggle("now", on);
     });
     // status readout
-    const role = roles.find((r) => r.s <= t && t < (r.live ? NOW + 1 : r.e)) || roles[0];
+    const role = roles.find((r) => r.s <= t && t < (r.live ? NOW + 1 : r.e));
     st.date.textContent = atNow ? "Today, " + longDate(t) : longDate(t);
-    st.role.textContent = `${role.label.charAt(0).toUpperCase() + role.label.slice(1)}, ${role.sub.split(",")[0]}`;
+    st.role.textContent = role ? `${role.label.charAt(0).toUpperCase() + role.label.slice(1)}, ${role.sub.split(",")[0]}` : "No role listed for this date";
     const astro = byId.get("astro"), launch = byId.get("astro-launch").m;
-    let line = role.status;
+    let line = role ? role.status : t < START ? "The CV starts in 2003, at Eastman Kodak." : "Between Deloitte Belgium (to May 2012) and Global Kapital Group (from 2014).";
     if (t >= launch) line += " Astro live since April 2026: $12M through its first release.";
     else if (t >= MIG0) line += " Migrating 150K+ client records to Astro.";
     else if (t >= astro.s) line += " Leading the Astro programme.";
     st.line.textContent = line;
-    st.years.textContent = Math.max(0, Math.floor(t - FROM));
+    st.years.textContent = Math.max(0, Math.floor(t - START));
     st.certs.textContent = certs.filter((c) => c.m <= t).length;
-    st.team.textContent = role.team ?? "–";
+    st.team.textContent = role?.team ?? "–";
     if (follow) {
       const x = labelW + frac(t) * tw(), view = chart.clientWidth;
       if (x > chart.scrollLeft + view - 60) chart.scrollLeft = x - view + 120;
@@ -391,7 +410,8 @@
     ["team\\w*|hiring|people management|mentor\\w*", "People leadership", "In Istanbul he recruited, mentored and led about 15 QA specialists, business analysts and product owners.", ["gkg-pmo"]],
     ["risk|reporting|executive|stakeholders?", "Executive reporting", "At Taurex he reports weekly on delivery, monthly on risk and budget and quarterly on objectives.", ["taurex-dir"]],
     ["location|based|belgium|hybrid|contact|email", "Location and contact", "Meise, Belgium. Open to remote or hybrid roles. Email craeym@gmail.com.", []],
-    ["career|background|experience|who|years|history", "Career", "He started in IT support in 2002, moved into product and project delivery in 2014 and became PMO director in 2023.", ["deloitte", "gkg-po", "gkg-pmo", "taurex"]],
+    ["career|background|experience|who|years|history", "Career", "He started as a technical engineer at Eastman Kodak in 2003, moved to IT support at Deloitte Belgium in 2007, into product and project delivery in 2014, and became PMO director in 2023.", ["kodak", "deloitte", "gkg-po", "gkg-pmo", "taurex"]],
+    ["kodak|deloitte|support|repair\\w*|engineer\\w*|logistics|stock|spare parts?", "Early career", "Technical engineer at Eastman Kodak from 2003: repaired digital cameras, then managed spare-parts stock with cost reporting. From April 2007 to May 2012, front office IT officer at Deloitte Belgium: staff support, laptop repair, the Phoenix call-handling system and training new IT colleagues.", ["kodak", "deloitte"]],
     ["jira|confluence|okr\\w*", "Tools and objectives", "He implemented Jira and OKRs at Taurex and connected Confluence to his reporting assistant.", ["taurex-hpm", "ai-copilot"]],
     ["iso 27001|certifications?|certified", "Selected credentials", "PSPO I, Scrum Fundamentals Certified and ISO 27001 Foundation, among six certifications.", ["cert-pspo", "cert-sfc", "cert-iso"]],
     ["mba", "MBA", null, []],
